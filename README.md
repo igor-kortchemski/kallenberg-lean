@@ -9,7 +9,8 @@ This is an independent project. It is not affiliated with the author or the publ
 and it does not reproduce the book's text: the book is needed to read the library beside it.
 
 - [Web site](https://igor-kortchemski.github.io/kallenberg-lean/): the results in the order of the
-  book, linked to the documentation of every declaration.
+  book, each with a statement in English written from the Lean statement, and linked to the
+  documentation of every declaration.
 - [Result index](docs/RESULT_INDEX.md): for each numbered result, the Lean theorems, what they cover
   and how they differ from the book.
 - [How the mathematics is written in Lean](docs/ENCODINGS.md): the definitions and conventions to

@@ -1,5 +1,13 @@
 # Changelog
 
+## Web site (25 December 2026)
+
+No change in the library.
+
+- The web site gives a statement in English for every entry of the result index that has a
+  declaration. These texts were written from the Lean statements, and are not quotations from the
+  book ([`docs/statements.json`](docs/statements.json)).
+
 ## 0.1.0 (25 December 2026)
 
 First version, for Lean `v4.35.0` and Mathlib `v4.35.0`.
