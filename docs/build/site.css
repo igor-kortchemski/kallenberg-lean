@@ -1,0 +1,60 @@
+/* Result index and guide, in the frame and with the colours of doc-gen4's style.css. */
+main.site {
+    --rule: color-mix(in srgb, var(--text-color) 18%, transparent);
+    --muted: color-mix(in srgb, var(--text-color) 68%, var(--body-bg));
+    padding-inline: 1ex;
+    margin-bottom: 6rem;
+    overflow-wrap: break-word;
+}
+.site h1 { font-size: 1.8em; line-height: 1.2; margin-top: 0.6em; text-wrap: balance; }
+.site h2 { font-size: 1.3em; margin-top: 2em; text-wrap: balance; }
+.site [id] { scroll-margin-top: var(--fragment-offset); }
+.site .note { color: var(--muted); }
+.site .wide { overflow-x: auto; }
+.site table { border-collapse: collapse; font-size: 0.9em; }
+.site th, .site td { border-bottom: 1px solid var(--rule); padding: 0.35em 0.7em; }
+.site th { text-align: left; vertical-align: bottom; }
+.site td { font-variant-numeric: tabular-nums; }
+.site code { font-size: 0.86em; }
+
+.filter {
+    position: sticky;
+    top: var(--header-height);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 1.2em;
+    align-items: baseline;
+    background: var(--body-bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.7em 0;
+    margin-top: 2em;
+}
+.filter input { width: 15em; }
+.filter input, .filter select { font-size: 1em; padding: 0.2em 0.4em; }
+.filter output { color: var(--muted); }
+
+section.chapter[hidden], article.result[hidden] { display: none; }
+.chapter [id], section.chapter > h2 { scroll-margin-top: calc(var(--header-height) + 5.5em); }
+.result { border-top: 1px solid var(--rule); padding: 0.8em 0; scroll-margin-top: calc(var(--header-height) + 5.5em); }
+.result h3 { font-size: 1em; margin: 0 0 0.4em; }
+.result h3 .self { color: inherit; text-decoration: none; font-weight: bold; }
+.result h3 .self:hover { text-decoration: underline; }
+.result:target h3 .self { background: color-mix(in srgb, var(--structure-and-inductive-color) 45%, transparent); }
+.result .status { color: var(--muted); font-size: 0.85em; white-space: nowrap; }
+.result .status::before { content: "● "; color: var(--theorem-color); }
+.result .status.part::before { content: "◐ "; color: var(--structure-and-inductive-color); }
+.result .status.counterexample::before { content: "✕ "; color: inherit; }
+.result .status.open::before { content: "○ "; color: inherit; }
+.result dl { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0.45em 1em; margin: 0; font-size: 0.94em; }
+.result dt { color: var(--muted); }
+.result dt .part { color: var(--text-color); }
+.result dd { margin: 0; }
+.result dd ul { list-style: none; margin: 0; padding: 0; }
+.result dd p { margin: 0.15em 0 0; }
+.result .origin { color: var(--muted); font-size: 0.85em; }
+@media screen and (max-width: 700px) {
+    .result dl { grid-template-columns: minmax(0, 1fr); gap: 0.1em; }
+    .result dd { margin-bottom: 0.6em; }
+    .filter { position: static; }
+    .chapter [id], section.chapter > h2, .result { scroll-margin-top: var(--fragment-offset); }
+}

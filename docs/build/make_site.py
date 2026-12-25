@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Build the web site of the library: result index, guide, and one page per module.
+
+    python3 docs/build/make_site.py [--ref REF] [--out DIR]
+
+Run it after `lake build`, from anywhere in the repository. It needs the Python package `markdown`.
+The site is written to DIR (default `docs/build/.lake/site`); nothing is published. REF is the tag or
+commit that the source links name (default: `v` and the version in `lakefile.toml`).
+
+The pages of the modules come from doc-gen4, through the program `apipages` of this folder. Links to
+Mathlib and to Lean go to the public Mathlib documentation, which follows the latest Mathlib: a name
+changed since the version used here leads to the top of the page, or to a missing page.
+"""
+import argparse
+import html
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import markdown
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+LIBRARY = "Kallenberg"
+REPOSITORY = "https://github.com/igor-kortchemski/kallenberg-lean"
+MATHLIB = "https://leanprover-community.github.io/mathlib4_docs/"
+TITLE = "Foundations of Modern Probability in Lean"
+CHAPTERS = {
+    "1": "Sets and functions, measures and integration", "2": "Measure extension and decomposition",
+    "3": "Kernels, disintegration, and invariance", "4": "Processes, distributions, and independence",
+    "5": "Random sequences, series, and averages", "6": "Gaussian and Poisson convergence",
+    "7": "Infinite divisibility and general null arrays", "8": "Conditioning and disintegration",
+    "9": "Optional times and martingales", "A": "Appendices A1 to A4"}
+STATUS = {"full": "In full", "part": "In part", "counterexample": "With a counterexample",
+          "open": "Not covered"}
+RELATION = {"equivalent": "Same statement", "generalization": "More general",
+            "special_case": "Special case", "partial": "In part", "counterexample": "Counterexample",
+            "unassessed": "Stated only", "none": "Not covered"}
+VARIANT = {"modified": "modified statement", "alternative": "other reading"}
+
+
+def run(*command, cwd):
+    print("+ " + " ".join(command[:4]) + (" …" if len(command) > 4 else ""), flush=True)
+    subprocess.run(command, cwd=cwd, check=True)
+
+
+def page_of(module):
+    return module.replace(".", "/") + ".html"
+
+
+def code(name):
+    """A declaration name that may break after its dots."""
+    return "<code>" + html.escape(name).replace(".", ".<wbr>").replace("_", "_<wbr>") + "</code>"
+
+
+def link(name, module):
+    base = "./" if module.split(".")[0] == LIBRARY else MATHLIB
+    note = "" if base == "./" else ' <span class="origin">Mathlib</span>'
+    return f'<a href="{base}{page_of(module)}#{html.escape(name)}">{code(name)}</a>{note}'
+
+
+class Names:
+    """The declarations that have a page here, found by full name or by an unambiguous ending."""
+
+    def __init__(self, site):
+        data = json.loads((site / "declarations/declaration-data.bmp").read_text())["declarations"]
+        self.link = {n: d["docLink"] for n, d in data.items()}
+        self.ending = {}
+        for name in self.link:
+            parts = name.split(".")
+            for i in range(len(parts)):
+                self.ending.setdefault(".".join(parts[i:]), set()).add(name)
+
+    def linked(self, text):
+        """`text`, HTML with <code> elements, with links on the names of declarations."""
+        def one(m):
+            name = html.unescape(m[1])
+            found = {name} if name in self.link else self.ending.get(name, set())
+            if len(found) != 1:
+                return m[0]
+            return f'<a href="{html.escape(self.link[next(iter(found))])}">{m[0]}</a>'
+        return re.sub(r"<code>([^<]*)</code>", one, text)
+
+
+def remark(text, names):
+    return names.linked(re.sub(r"`([^`]*)`", r"<code>\1</code>", html.escape(text)))
+
+
+def results_html(items, names):
+    out, chapter = [], None
+    for item in items:
+        number = item["item"]
+        c = "A" if number.startswith("A") else number.split(".")[0]
+        if c != chapter:
+            if chapter:
+                out.append("</section>")
+            chapter = c
+            head = CHAPTERS[c] if c == "A" else f"Chapter {c}. {CHAPTERS[c]}"
+            out.append(f'<section class="chapter"><h2 id="chapter-{c}">{head}</h2>')
+        status = item["status"]
+        out.append(f'<article class="result" id="{number}" data-status="{status}"><h3>'
+                   f'<a class="self" href="#{number}">{item["kind"].capitalize()} {number}</a> '
+                   f'<span class="topic">{html.escape(item["topic"])}</span> '
+                   f'<span class="status {status}">{STATUS[status]}</span></h3><dl>')
+        for row in item["rows"]:
+            relation = RELATION[row["relationship"]]
+            if row["variant"] in VARIANT:
+                relation += f" ({VARIANT[row['variant']]})"
+            part = f'<span class="part">{html.escape(row["part"])}</span> ' if row["part"] else ""
+            decls = "".join(f"<li>{link(d['name'], d['module'])}</li>" for d in row["declarations"])
+            text = f"<p>{remark(row['qualification'], names)}</p>" if row["qualification"] else ""
+            out.append(f"<dt>{part}{relation}</dt><dd>{f'<ul>{decls}</ul>' if decls else ''}{text}</dd>")
+        out.append("</dl></article>")
+    return "\n".join(out + ["</section>"])
+
+
+def home(items, names, readme, version):
+    table = re.search(r"<!-- coverage -->\n(.*?)<!-- /coverage -->", readme, re.S)[1]
+    table = markdown.markdown(table, extensions=["tables"])
+    for c, title in CHAPTERS.items():
+        label = title if c == "A" else f"{c}. {title}"
+        table = table.replace(f"<td>{label}</td>", f'<td><a href="#chapter-{c}">{label}</a></td>')
+    options = "".join(f'<option value="{k}">{v}</option>' for k, v in STATUS.items())
+    return f"""<main class="site"><a id="top"></a>
+<h1>{TITLE}</h1>
+<p>A <a href="https://lean-lang.org">Lean</a> library that follows the numbered results of Chapters 1
+to 9 of O. Kallenberg, <cite>Foundations of Modern Probability</cite> (third edition, Springer, 2021).
+This page lists them in the order of the book, with the Lean declarations and what they cover. The
+statements themselves are in the book.</p>
+<p>Before reading a Lean statement, see <a href="./guide.html">how the mathematics is written</a>. The
+<a href="{REPOSITORY}">repository</a> says how to install the library and how to check it. Version
+{version}.</p>
+<p class="note">This is an independent project, not affiliated with the author or the publisher of the
+book.</p>
+<h2 id="coverage">What is covered</h2>
+<div class="wide">{table}</div>
+<p><strong>In full</strong>: every part is proved, as stated or more generally. <strong>In part</strong>:
+some part is missing, or proved in a special case or a modified form. <strong>With a
+counterexample</strong>: some part, in the reading that the entry describes, has a counterexample in
+Lean. It concerns that reading only, and is not a claim about what the author meant (see
+<a href="./guide.html#two-readings-of-a-statement">two readings of a statement</a>).</p>
+<form class="filter" role="search" onsubmit="return false">
+<label>Find a result <input type="search" id="filter-text" placeholder="7.5, Skorohod, coupling…"
+autocomplete="off"></label>
+<label>Coverage <select id="filter-status"><option value="">All</option>{options}</select></label>
+<output id="filter-count" aria-live="polite"></output></form>
+{results_html(items, names)}
+<script src="./results.js"></script></main>"""
+
+
+def guide(names):
+    text = (ROOT / "docs/ENCODINGS.md").read_text()
+    body = markdown.markdown(text.replace(" [kallenberg2021]", ""), extensions=["toc", "sane_lists"])
+    return f'<main class="site"><a id="top"></a>{names.linked(body)}</main>'
+
+
+def wrap(template, title, main):
+    """A page of the site, in the frame of a page of doc-gen4."""
+    title = html.escape(title)
+    page = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>", template, count=1)
+    page = re.sub(r'(<h2 class="header_filename break_within">).*?</h2>',
+                  lambda m: f"{m[1]}{title}</h2>", page, count=1)
+    page = page.replace("</head>", '<link rel="stylesheet" href="./site.css"></link></head>', 1)
+    page, n = re.subn(r"<main>.*?</main>", lambda _: main, page, count=1, flags=re.S)
+    if n != 1:
+        sys.exit("doc-gen4's index page has changed: <main> not found")
+    return page if page.startswith("<!DOCTYPE") else "<!DOCTYPE html>\n" + page
+
+
+def main():
+    version = re.search(r'^version = "(.*)"', (ROOT / "lakefile.toml").read_text(), re.M)[1]
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--ref", default=f"v{version}", help="tag or commit of the source links")
+    parser.add_argument("--out", type=Path, default=HERE / ".lake/site")
+    args = parser.parse_args()
+    out, work = args.out.resolve(), HERE / ".lake/pages"
+    modules = [LIBRARY] + sorted(".".join(p.relative_to(ROOT).with_suffix("").parts)
+                                 for p in (ROOT / LIBRARY).rglob("*.lean"))
+    run("lake", "build", "apipages", cwd=HERE)
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    run("lake", "env", str(HERE / ".lake/build/bin/apipages"), str(work),
+        f"{REPOSITORY}/blob/{args.ref}", *modules, cwd=ROOT)
+    site = work / "doc"
+    template = (site / "index.html").read_text()
+    names = Names(site)
+
+    # links to modules without a page here
+    external = re.compile(r'(href=")(?:\.{1,2}/)*((?!Kallenberg)[A-Z]\w*(?:/[^"#]*)?\.html)')
+    known = {page_of(m) for m in modules}
+    for page in site.rglob("*.html"):
+        text = page.read_text()
+        page.write_text(external.sub(lambda m: m[0] if m[2] in known else m[1] + MATHLIB + m[2], text))
+
+    index = json.loads((ROOT / "docs/result-index.json").read_text())["items"]
+    for item in index:
+        for row in item["rows"]:
+            for d in row["declarations"]:
+                if d["module"].split(".")[0] == LIBRARY and d["name"] not in names.link:
+                    sys.exit(f"{item['item']}: {d['name']} has no page")
+    readme = (ROOT / "README.md").read_text()
+    (site / "index.html").write_text(wrap(template, TITLE, home(index, names, readme, version)))
+    (site / "guide.html").write_text(wrap(template, "Guide to the definitions", guide(names)))
+    nav = (site / "navbar.html").read_text()
+    pages = (f'<h3>Library {version}</h3><div class="nav_link"><a href="./">results</a></div>'
+             f'<div class="nav_link"><a href="./guide.html">guide</a></div>'
+             f'<div class="nav_link"><a href="{REPOSITORY}">source code</a></div><h3>Modules</h3>')
+    nav, n = re.subn(r"<h3>General documentation</h3>.*?<h3>Library</h3>", lambda _: pages, nav,
+                     count=1, flags=re.S)
+    if n != 1:
+        sys.exit("doc-gen4's navigation has changed")
+    (site / "navbar.html").write_text(nav)
+    for f in ("site.css", "results.js"):
+        shutil.copy(HERE / f, site / f)
+    for f in ("tactics.html", "references.html", "references.bib"):
+        (site / f).unlink(missing_ok=True)
+    shutil.rmtree(site / "src", ignore_errors=True)
+    for f in [*site.glob("declarations/declaration-data-*.bmp"), *site.glob("declarations/backrefs-*")]:
+        f.unlink()  # work files of doc-gen4, merged in declaration-data.bmp
+    (site / ".nojekyll").touch()
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(site, out)
+    size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file()) / 1e6
+    print(f"{len(index)} results, {len(modules)} modules, {size:.0f} MB in {out}")
+
+
+if __name__ == "__main__":
+    main()
