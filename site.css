@@ -10,7 +10,8 @@ main.site {
 .site h2 { font-size: 1.3em; margin-top: 2em; text-wrap: balance; }
 .site [id] { scroll-margin-top: var(--fragment-offset); }
 .site .note { color: var(--muted); }
-.site .wide { overflow-x: auto; }
+.site .chapters { columns: 23em; column-gap: 2em; list-style: none; margin: 1.6em 0; padding: 0; }
+.site .chapters li { break-inside: avoid; margin: 0 0 0.35em; }
 .site table { border-collapse: collapse; font-size: 0.9em; }
 .site th, .site td { border-bottom: 1px solid var(--rule); padding: 0.35em 0.7em; }
 .site th { text-align: left; vertical-align: bottom; }
