@@ -22,6 +22,8 @@ from pathlib import Path
 
 import markdown
 
+import statements
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 LIBRARY = "Kallenberg"
@@ -89,7 +91,57 @@ def remark(text, names):
     return names.linked(re.sub(r"`([^`]*)`", r"<code>\1</code>", html.escape(text)))
 
 
-def results_html(items, names):
+def english(text):
+    """HTML of an English statement: Markdown, with the formulas kept for MathJax."""
+    formulas = []
+
+    def keep(m):
+        formulas.append(html.escape(m[0]))
+        return f"\ue000{len(formulas) - 1}\ue001"
+    body = markdown.markdown(re.sub(r"\$\$.+?\$\$|\$[^$]+?\$", keep, text, flags=re.S))
+    body, n = re.subn("\ue000(\\d+)\ue001", lambda m: formulas[int(m[1])], body)
+    if n != len(formulas) or "$" in re.sub(r"\$\$.+?\$\$|\$[^$]+?\$", "", body, flags=re.S):
+        sys.exit(f"a formula was lost in: {text[:80]}")
+    return body
+
+
+def lean_html(d, record, site):
+    """A Lean statement: its header on its page, with the links, or else as Lean prints it."""
+    s = record["statement"]
+    if s["theorem"] and d["module"].split(".")[0] == LIBRARY:
+        page = (site / page_of(d["module"])).read_text()
+        start = page.index('<div class="decl_header">', page.index(f'id="{html.escape(d["name"])}"'))
+        depth = 0
+        for m in re.finditer(r"<(/?)div\b", page[start:]):
+            depth += -1 if m[1] else 1
+            if depth == 0:
+                header = page[start:start + m.start()] + "</div>"
+                return re.sub(r'(href=")(?:\.\.?/)+', r"\1./", header)
+    return f"<pre><code>{html.escape(s['text'])}</code></pre>"
+
+
+def group_html(rows, text, records, names, site):
+    """The rows of a result that have the same declarations: one text, the Lean, the remarks."""
+    relation = RELATION[rows[0]["relationship"]]
+    if rows[0]["variant"] in VARIANT:
+        relation += f" ({VARIANT[rows[0]['variant']]})"
+    parts = ", ".join(html.escape(r["part"]) for r in rows if r["part"])
+    decls = rows[0]["declarations"]
+    shown = ""
+    if text:
+        lean = "".join(f"<li>{link(d['name'], d['module'])}{lean_html(d, records[d['name']], site)}</li>"
+                       for d in decls)
+        shown = (f'<div class="english">{english(text)}</div>'
+                 f'<details class="lean"><summary>Lean</summary><ul>{lean}</ul></details>')
+    elif decls:
+        shown = "<ul>" + "".join(f"<li>{link(d['name'], d['module'])}</li>" for d in decls) + "</ul>"
+    remarks = list(dict.fromkeys(r["qualification"] for r in rows if r["qualification"]))
+    shown += "".join(f'<p class="remark">{remark(r, names)}</p>' for r in remarks)
+    part = f'<span class="part">{parts}</span> ' if parts else ""
+    return f"<dt>{part}{relation}</dt><dd>{shown}</dd>"
+
+
+def results_html(items, names, settings, texts, records, site):
     out, chapter = [], None
     for item in items:
         number = item["item"]
@@ -104,20 +156,18 @@ def results_html(items, names):
         out.append(f'<article class="result" id="{number}" data-status="{status}"><h3>'
                    f'<a class="self" href="#{number}">{item["kind"].capitalize()} {number}</a> '
                    f'<span class="topic">{html.escape(item["topic"])}</span> '
-                   f'<span class="status {status}">{STATUS[status]}</span></h3><dl>')
-        for row in item["rows"]:
-            relation = RELATION[row["relationship"]]
-            if row["variant"] in VARIANT:
-                relation += f" ({VARIANT[row['variant']]})"
-            part = f'<span class="part">{html.escape(row["part"])}</span> ' if row["part"] else ""
-            decls = "".join(f"<li>{link(d['name'], d['module'])}</li>" for d in row["declarations"])
-            text = f"<p>{remark(row['qualification'], names)}</p>" if row["qualification"] else ""
-            out.append(f"<dt>{part}{relation}</dt><dd>{f'<ul>{decls}</ul>' if decls else ''}{text}</dd>")
+                   f'<span class="status {status}">{STATUS[status]}</span></h3>')
+        if number in settings:
+            out.append(f'<div class="english setting">{english(settings[number])}</div>')
+        out.append("<dl>")
+        for rows in statements.groups(item):
+            text = texts.get(statements.label(item, rows))
+            out.append(group_html(rows, text, records, names, site))
         out.append("</dl></article>")
     return "\n".join(out + ["</section>"])
 
 
-def home(items, names, readme, version):
+def home(items, results, readme, version):
     table = re.search(r"<!-- coverage -->\n(.*?)<!-- /coverage -->", readme, re.S)[1]
     table = markdown.markdown(table, extensions=["tables"])
     for c, title in CHAPTERS.items():
@@ -128,8 +178,10 @@ def home(items, names, readme, version):
 <h1>{TITLE}</h1>
 <p>A <a href="https://lean-lang.org">Lean</a> library that follows the numbered results of Chapters 1
 to 9 of O. Kallenberg, <cite>Foundations of Modern Probability</cite> (third edition, Springer, 2021).
-This page lists them in the order of the book, with the Lean declarations and what they cover. The
-statements themselves are in the book.</p>
+This page lists them in the order of the book, with the Lean declarations and what they cover.</p>
+<p>The statements in English were written from the Lean statements by this project. They are not
+quotations from the book: the numbers refer to its third edition. Under each of them, <em>Lean</em>
+opens the statement that is proved. Where there is no English text, the declaration leads to it.</p>
 <p>Before reading a Lean statement, see <a href="./guide.html">how the mathematics is written</a>. The
 <a href="{REPOSITORY}">repository</a> says how to install the library and how to check it. Version
 {version}.</p>
@@ -147,7 +199,7 @@ Lean. It concerns that reading only, and is not a claim about what the author me
 autocomplete="off"></label>
 <label>Coverage <select id="filter-status"><option value="">All</option>{options}</select></label>
 <output id="filter-count" aria-live="polite"></output></form>
-{results_html(items, names)}
+{results}
 <script src="./results.js"></script></main>"""
 
 
@@ -201,8 +253,10 @@ def main():
             for d in row["declarations"]:
                 if d["module"].split(".")[0] == LIBRARY and d["name"] not in names.link:
                     sys.exit(f"{item['item']}: {d['name']} has no page")
+    settings, texts, records = statements.load(index)
+    results = results_html(index, names, settings, texts, records, site)
     readme = (ROOT / "README.md").read_text()
-    (site / "index.html").write_text(wrap(template, TITLE, home(index, names, readme, version)))
+    (site / "index.html").write_text(wrap(template, TITLE, home(index, results, readme, version)))
     (site / "guide.html").write_text(wrap(template, "Guide to the definitions", guide(names)))
     nav = (site / "navbar.html").read_text()
     pages = (f'<h3>Library {version}</h3><div class="nav_link"><a href="./">results</a></div>'
