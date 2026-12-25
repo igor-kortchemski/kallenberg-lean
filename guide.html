@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></meta><meta name="viewport" content="width=device-width, initial-scale=1"></meta><link rel="stylesheet" href="./style.css"></link><link rel="icon" href="./favicon.svg"></link><link rel="mask-icon" href="./favicon.svg" color="#000000"></link><link rel="prefetch" href=".//declarations/declaration-data.bmp" as="image"></link><title>Guide to the definitions</title><script defer="true" src="./mathjax-config.js"></script><script defer="true" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="true" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script>const SITE_ROOT="./";</script><script type="module" src="./jump-src.js"></script><script type="module" src="./search.js"></script><script type="module" src="./expand-nav.js"></script><script type="module" src="./how-about.js"></script><script type="module" src="./instances.js"></script><script type="module" src="./importedBy.js"></script><link rel="stylesheet" href="./site.css"></link></head><body><input id="nav_toggle" type="checkbox"></input><header><h1><label for="nav_toggle"></label><span>Documentation</span></h1><h2 class="header_filename break_within">Guide to the definitions</h2><form id="search_form"><input type="text" name="q" autocomplete="off"></input>&#32;<button id="search_button" onclick="javascript: form.action='./search.html';">Search</button></form></header><main class="site"><a id="top"></a><h1 id="how-the-mathematics-is-written-in-lean">How the mathematics is written in Lean</h1>
+<p>This guide lists the choices a probabilist should know before reading a statement of this library:
+which definition stands for a notion of the book, and where the two differ. "The
+book" always means O. Kallenberg, <em>Foundations of Modern Probability</em>, third edition, Springer,
+2021. Where no choice is described here, the library uses Mathlib's definition when there is one.</p>
+<h2 id="general-conventions">General conventions</h2>
+<ul>
+<li><strong>Borel spaces</strong> are Mathlib's <code>StandardBorelSpace</code>.</li>
+<li><strong>Random elements</strong> are measurable maps from a probability space. Hypotheses are often weakened to
+  almost everywhere measurability, where the book assumes measurability.</li>
+<li><strong>Expectations.</strong> Mathlib's integral of a function that is not integrable is <code>0</code>. Statements in
+  which an expectation may be infinite therefore use integrals with values in <code>[0, ∞]</code>, or treat the
+  integrable and the non-integrable cases separately (for instance Jensen's inequality, 4.5).</li>
+<li><strong>Indices.</strong> Sequences start at <code>0</code>. A sum of the first <code>n</code> terms is a sum over <code>Finset.range n</code>.</li>
+<li><strong><code>ℝ^d</code></strong> is <code>EuclideanSpace ℝ (Fin d)</code> where the inner product or the Euclidean norm matters
+  (Chapters 5 to 7), and <code>Fin d → ℝ</code>, with the sup metric, for distribution functions and for the
+  continuity criterion of Chapter 4.</li>
+</ul>
+<h2 id="two-readings-of-a-statement">Two readings of a statement</h2>
+<p>Some printed statements can be read in more than one way, and a few do not hold under the most
+literal reading. The library then contains up to three declarations:</p>
+<ol>
+<li>the reading, written as a definition of type <code>Prop</code>. Such a definition asserts nothing;</li>
+<li>a theorem proving its negation, called a <em>counterexample to the displayed reading</em>;</li>
+<li>a modified statement, which is proved.</li>
+</ol>
+<p>A counterexample concerns exactly the Lean proposition displayed before it, with its hypotheses. It
+does not show what the author intended. For example, for Theorem 6.17 with <code>1 &lt; p &lt; 2</code> the
+counterexample is a nonzero constant variable, and the modified statement assumes mean zero.</p>
+<p>When a convention of the book excludes the reading, the theorem counts as the book's statement and
+the index only mentions the counterexample, which shows that the hypothesis is needed. For example,
+the rows of the triangular arrays in Theorem 6.13 are independent: <a href="./Kallenberg/LimitTheorems/NullArrays.html#Kallenberg.lindeberg_feller"><code>Kallenberg.lindeberg_feller</code></a>
+assumes it, and <a href="./Kallenberg/LimitTheorems/NullArrays.html#Kallenberg.not_lindebergFellerWithoutIndependence"><code>Kallenberg.not_lindebergFellerWithoutIndependence</code></a> concerns arrays without independence.</p>
+<p>The definition is named after the claim it makes, often with <code>Without</code> and the missing hypothesis, and
+the name of its counterexample usually starts with <code>not_</code>.</p>
+<h2 id="measures-and-kernels-chapters-1-to-3">Measures and kernels (Chapters 1 to 3)</h2>
+<ul>
+<li><strong>Localized spaces.</strong> A space with a class of bounded sets is a Mathlib <code>Bornology</code> with the class
+  <a href="./Kallenberg/Measure/Localized.html#MeasureTheory.LocalizedSpace"><code>LocalizedSpace</code></a> (a countable family of measurable bounded sets that is cofinal). A <em>locally
+  finite</em> measure of the book is one that is finite on bounded sets, <a href="./Kallenberg/Measure/Localized.html#MeasureTheory.Measure.IsBoundedlyFinite"><code>Measure.IsBoundedlyFinite</code></a>.
+  This is not Mathlib's <code>IsLocallyFiniteMeasure</code>, which concerns neighbourhoods.</li>
+<li><strong>Signed measures</strong> that are finite only on bounded sets have their own structure,
+  <a href="./Kallenberg/Measure/Localized.html#MeasureTheory.BoundedlyFiniteSignedMeasure"><code>BoundedlyFiniteSignedMeasure</code></a>, with value <code>0</code> outside the bounded measurable sets.</li>
+<li><strong>Point measures</strong> take integer values on bounded measurable sets and may have infinite total
+  mass.</li>
+<li><strong>Kernels</strong> are Mathlib's <code>ProbabilityTheory.Kernel</code>. A finite kernel in the book has finite mass
+  at every point (<a href="./Kallenberg/Measure/Definitions.html#ProbabilityTheory.Kernel.IsPointwiseFinite"><code>IsPointwiseFinite</code></a>); Mathlib's <code>IsFiniteKernel</code> asks for a uniform bound. A
+  σ-finite kernel in the book has a jointly measurable positive density making every row finite
+  (<a href="./Kallenberg/Measure/Definitions.html#ProbabilityTheory.Kernel.IsJointlySigmaFinite"><code>IsJointlySigmaFinite</code></a>). An s-finite kernel is a countable sum of finite kernels
+  (<code>IsSFiniteKernel</code>). The two are separate hypotheses, and products of kernels need the second:
+  Mathlib's product is <code>0</code> by definition when a factor is not s-finite.</li>
+<li><strong>Uniformly σ-finite kernels</strong> (3.2) use one countable measurable partition of the target for all
+  points. The book does not define the term; this is the property that its proof uses.</li>
+<li><strong>Factorial measures</strong> (2.20) count an atom with its multiplicity: they are built from tuples of
+  distinct indices, not of distinct points, and the sum in (iii) runs over sets of indices.</li>
+<li><strong>Inner contents</strong> (<a href="./Kallenberg/Measure/InnerContent.html#MeasureTheory.IsInnerContent"><code>IsInnerContent</code></a>, 2.27) are functions of the open sets, as in the book;
+  Mathlib's <code>Content</code> is a function of the compact sets.</li>
+<li><strong>Completion.</strong> The completion of a sub-σ-field adds the null sets of the ambient σ-field, not
+  only those of the sub-σ-field (<a href="./Kallenberg/Measure/Definitions.html#MeasureTheory.Measure.completionWithin"><code>completionWithin</code></a>).</li>
+<li><strong>Group actions</strong> are given by Mathlib's measurable classes, with the invariant measure as an
+  explicit argument, and need no topology unless a statement assumes one. An action is <em>proper</em> when
+  a normalizing function exists (<a href="./Kallenberg/Invariance/Groups.html#MeasureTheory.Measure.HasNormalizing"><code>Measure.HasNormalizing</code></a>).</li>
+</ul>
+<h2 id="distribution-functions-and-processes-chapter-4">Distribution functions and processes (Chapter 4)</h2>
+<ul>
+<li><strong>Box increments.</strong> <a href="./Kallenberg/Process/LawsAndPaths.html#MeasureTheory.boxIncrement"><code>MeasureTheory.boxIncrement</code></a> gives the sign <code>(-1)^k</code> to a vertex with <code>k</code>
+  coordinates at the <em>lower</em> corner. The increment of the distribution function of <code>μ</code> over <code>(x, y]</code>
+  is then <code>μ (x, y]</code> in every dimension.</li>
+<li><strong>Binary digits</strong> are Mathlib's <code>Real.digits</code>. They differ from non-terminating expansions only on
+  a null set, which is proved.</li>
+<li><strong>The continuity criterion</strong> (4.23) assumes that the distances between two values of the process
+  are measurable. This is automatic in a separable space.</li>
+</ul>
+<h2 id="limit-theorems-chapters-5-and-6">Limit theorems (Chapters 5 and 6)</h2>
+<ul>
+<li><strong>Convergence</strong> in probability is <code>TendstoInMeasure</code>, and convergence in distribution is
+  <code>TendstoInDistribution</code>, which allows every variable its own probability space.</li>
+<li><strong>Uniform integrability</strong> is Mathlib's; the equivalence with the uniform smallness of tail
+  expectations is proved.</li>
+<li><strong>Null arrays</strong> (<a href="./Kallenberg/LimitTheorems/NullArrays.html#ProbabilityTheory.IsNullArray"><code>IsNullArray</code></a>) have independent terms within each row, by definition; nothing is
+  assumed between different rows. The theorems concern finite rows, and countable rows when the
+  terms are nonnegative.</li>
+<li><strong>Slow variation</strong> (<a href="./Kallenberg/LimitTheorems/Attraction.html#MeasureTheory.MonotoneSlowlyVaryingAtTop"><code>MonotoneSlowlyVaryingAtTop</code></a>) also requires a nondecreasing, nonnegative and
+  eventually positive function, as in the results that use it. It is narrower than the usual notion.</li>
+<li><strong>Non-lattice laws</strong> (<a href="./Kallenberg/LimitTheorems/Attraction.html#MeasureTheory.IsNonLattice"><code>IsNonLattice</code></a>, 6.11) are not carried by a coset of a proper <em>closed</em>
+  subgroup of <code>ℝ^d</code>. The book does not say "closed"; with it, the hypothesis is weaker and the
+  theorem more general.</li>
+<li><strong>Vague convergence</strong> (<a href="./Kallenberg/LimitTheorems/Attraction.html#MeasureTheory.TendstoVaguelyEuclidean"><code>TendstoVaguelyEuclidean</code></a>) is defined on <code>ℝ^d</code> with continuous nonnegative test
+  functions of compact support.</li>
+</ul>
+<h2 id="infinitely-divisible-laws-chapter-7">Infinitely divisible laws (Chapter 7)</h2>
+<ul>
+<li><strong>Characteristics.</strong> <code>HasCharacteristics μ T</code> says that <code>μ</code> is the law of the sum of a drift, a
+  Gaussian vector and compensated Poisson integrals (the Lévy–Itô representation). The formula for
+  the characteristic function is a consequence, not the definition.</li>
+<li><strong>Compensation.</strong> Jumps of Euclidean norm at most <code>1</code> are compensated; the compensated integral is
+  a limit in <code>L²</code>.</li>
+<li><strong>Truncations</strong> at level <code>h</code> use the Euclidean norm. In Theorem 7.7 (iii) the cutoff can also be
+  read coordinate by coordinate; for that reading there is a counterexample in dimension <code>2</code>.</li>
+<li><strong>Vague convergence away from <code>0</code></strong> (<a href="./Kallenberg/InfinitelyDivisible/Definitions.html#MeasureTheory.TendstoPunctured"><code>TendstoPunctured</code></a>) uses test functions that vanish near <code>0</code>
+  and have a limit at infinity, so mass cannot escape to infinity.</li>
+<li><strong>Countable rows</strong> of nonnegative terms have sums in <code>[0, ∞]</code>, coordinate by coordinate, which are
+  not assumed finite; the limits in distribution are laws on <code>ℝ^d</code>. Recentered sums (7.11) are
+  limits in probability of finite sums (<a href="./Kallenberg/InfinitelyDivisible/CountableDefinitions.html#Kallenberg.IsExtSumInProbability"><code>IsExtSumInProbability</code></a>).</li>
+<li><strong>Extremes</strong> (7.15). The convergences of the row maximum and of the row minimum are separate
+  statements; joint convergence is not asserted.</li>
+</ul>
+<h2 id="conditioning-chapter-8">Conditioning (Chapter 8)</h2>
+<ul>
+<li><strong>Conditional independence</strong> is <a href="./Kallenberg/Conditioning/Definitions.html#ProbabilityTheory.CondIndepField"><code>CondIndepField</code></a>, defined by conditional probabilities of events
+  on an arbitrary probability space. It agrees with Mathlib's <code>CondIndep</code> when the latter applies.</li>
+<li><strong>Conditional distributions</strong> are kernels on the space of values, with Mathlib's <code>HasCondDistrib</code>.
+  Iterated conditioning (8.15) is also expressed on the spaces of values, by
+  <a href="./Kallenberg/Conditioning/IteratedDefinitions.html#ProbabilityTheory.IsIteratedCondDistrib"><code>IsIteratedCondDistrib</code></a>. The identities for events then hold almost surely for each event, with a
+  null set that may depend on it.</li>
+<li><strong>Extensions</strong> of a probability space are surjective measure-preserving maps onto it. The original
+  variables are composed with this map.</li>
+<li><strong>Randomization variables.</strong> The book assumes, before Theorem 8.17, that the probability space
+  carries the independent uniform variables it needs. The library writes such a variable as a
+  hypothesis, or builds it on an extension of the space.</li>
+</ul>
+<h2 id="martingales-chapter-9">Martingales (Chapter 9)</h2>
+<ul>
+<li><strong>The σ-field at an optional time</strong>, <a href="./Kallenberg/Martingale/Definitions.html#MeasureTheory.IsStoppingTime.ambientSpace"><code>IsStoppingTime.ambientSpace</code></a>, contains events of the ambient
+  σ-field. Mathlib's <code>IsStoppingTime.measurableSpace</code> can be smaller when the time takes the value
+  <code>∞</code>; the relation between the two is proved.</li>
+<li><strong>Optional times</strong> take values in the index set with a point <code>⊤</code> added. <em>Weakly optional</em> means
+  <code>{τ &lt; t} ∈ 𝓕 t</code> for every <code>t &gt; 0</code>.</li>
+<li><strong>Filtrations.</strong> Raw, right-continuous and completed filtrations are kept apart, and a theorem
+  states which one it needs.</li>
+<li><strong>Paths.</strong> Regularity for every outcome and almost sure regularity are different hypotheses. A
+  <em>version</em> agrees with the process almost surely at each fixed time.</li>
+<li><strong>Values at infinity.</strong> In optional sampling with unbounded times (9.30) the value at <code>⊤</code> is an
+  explicit integrable random variable.</li>
+</ul>
+<h2 id="appendices">Appendices</h2>
+<ul>
+<li><strong>Adjoints</strong> (A4.2, A4.3). <a href="./Kallenberg/Appendix/BanachAdjoint.html#ContinuousLinearMap.dualAdjoint"><code>ContinuousLinearMap.dualAdjoint</code></a> maps a bounded linear form <code>f</code> to
+  <code>f ∘ A</code>, between dual spaces. Mathlib's <code>ContinuousLinearMap.adjoint</code> is the adjoint on Hilbert
+  spaces.</li>
+</ul></main><nav class="nav"><iframe src="./navbar.html" class="navframe" frameBorder="0"></iframe></nav></body></html>
