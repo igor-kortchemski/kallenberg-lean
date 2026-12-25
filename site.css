@@ -51,6 +51,15 @@ section.chapter[hidden], article.result[hidden] { display: none; }
 .result dd { margin: 0; }
 .result dd ul { list-style: none; margin: 0; padding: 0; }
 .result dd p { margin: 0.15em 0 0; }
+.result dd .remark { color: var(--muted); margin-top: 0.4em; }
+.result .english { font-size: 1.06em; line-height: 1.5; max-width: 46em; }
+.result .setting { font-size: 1em; margin: 0.2em 0 0.8em; }
+.result .english p { margin: 0 0 0.5em; }
+.result .english mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; margin: 0.6em 0; }
+.result .lean summary { cursor: pointer; color: var(--muted); width: max-content; }
+.result .lean summary:hover { color: var(--text-color); }
+.result .lean li { margin: 0.5em 0 0.9em; }
+.result .lean pre, .result .lean .decl_header { margin: 0.35em 0 0; padding: 0.5em 0.7em; border-left: 2px solid var(--rule); overflow-x: auto; }
 .result .origin { color: var(--muted); font-size: 0.85em; }
 @media screen and (max-width: 700px) {
     .result dl { grid-template-columns: minmax(0, 1fr); gap: 0.1em; }
