@@ -181,7 +181,9 @@ to 9 of O. Kallenberg, <cite>Foundations of Modern Probability</cite> (third edi
 This page lists them in the order of the book, with the Lean declarations and what they cover.</p>
 <p>The statements in English were written from the Lean statements by this project. They are not
 quotations from the book: the numbers refer to its third edition. Under each of them, <em>Lean</em>
-opens the statement that is proved. Where there is no English text, the declaration leads to it.</p>
+opens the Lean statement. An entry without an English text is not covered: it has no declaration. Some
+Lean statements only ask a random element to be almost surely equal to a measurable map: the English
+texts do not mention it.</p>
 <p>Before reading a Lean statement, see <a href="./guide.html">how the mathematics is written</a>. The
 <a href="{REPOSITORY}">repository</a> says how to install the library and how to check it. Version
 {version}.</p>
@@ -200,7 +202,7 @@ autocomplete="off"></label>
 <label>Coverage <select id="filter-status"><option value="">All</option>{options}</select></label>
 <output id="filter-count" aria-live="polite"></output></form>
 {results}
-<script src="./results.js"></script></main>"""
+<script src="./results.js"></script><script src="./formulas.js"></script></main>"""
 
 
 def guide(names):
@@ -267,7 +269,7 @@ def main():
     if n != 1:
         sys.exit("doc-gen4's navigation has changed")
     (site / "navbar.html").write_text(nav)
-    for f in ("site.css", "results.js"):
+    for f in ("site.css", "results.js", "formulas.js"):
         shutil.copy(HERE / f, site / f)
     for f in ("tactics.html", "references.html", "references.bib"):
         (site / f).unlink(missing_ok=True)
