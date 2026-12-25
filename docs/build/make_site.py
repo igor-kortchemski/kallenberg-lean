@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import markdown
@@ -167,12 +168,12 @@ def results_html(items, names, settings, texts, records, site):
     return "\n".join(out + ["</section>"])
 
 
-def home(items, results, readme, version):
-    table = re.search(r"<!-- coverage -->\n(.*?)<!-- /coverage -->", readme, re.S)[1]
-    table = markdown.markdown(table, extensions=["tables"])
-    for c, title in CHAPTERS.items():
-        label = title if c == "A" else f"{c}. {title}"
-        table = table.replace(f"<td>{label}</td>", f'<td><a href="#chapter-{c}">{label}</a></td>')
+def home(items, results, version):
+    chapters = "".join(f'<li><a href="#chapter-{c}">{title if c == "A" else f"{c}. {title}"}</a></li>'
+                       for c, title in CHAPTERS.items())
+    count = Counter(item["status"] for item in items if not item["item"].startswith("A"))
+    if count["open"]:
+        sys.exit("the sentence on the coverage does not mention results that are not covered")
     options = "".join(f'<option value="{k}">{v}</option>' for k, v in STATUS.items())
     return f"""<main class="site"><a id="top"></a>
 <h1>{TITLE}</h1>
@@ -189,8 +190,10 @@ texts do not mention it.</p>
 {version}.</p>
 <p class="note">This is an independent project, not affiliated with the author or the publisher of the
 book.</p>
-<h2 id="coverage">What is covered</h2>
-<div class="wide">{table}</div>
+<ul class="chapters">{chapters}</ul>
+<p id="coverage">Of the {count.total()} numbered results of Chapters 1 to 9, {count["full"]} are covered in full,
+{count["part"]} in part, and {count["counterexample"]} have a counterexample; the
+<a href="{REPOSITORY}#what-is-covered">README</a> gives the numbers by chapter.</p>
 <p><strong>In full</strong>: every part is proved, as stated or more generally. <strong>In part</strong>:
 some part is missing, or proved in a special case or a modified form. <strong>With a
 counterexample</strong>: some part, in the reading that the entry describes, has a counterexample in
@@ -257,8 +260,7 @@ def main():
                     sys.exit(f"{item['item']}: {d['name']} has no page")
     settings, texts, records = statements.load(index)
     results = results_html(index, names, settings, texts, records, site)
-    readme = (ROOT / "README.md").read_text()
-    (site / "index.html").write_text(wrap(template, TITLE, home(index, results, readme, version)))
+    (site / "index.html").write_text(wrap(template, TITLE, home(index, results, version)))
     (site / "guide.html").write_text(wrap(template, "Guide to the definitions", guide(names)))
     nav = (site / "navbar.html").read_text()
     pages = (f'<h3>Library {version}</h3><div class="nav_link"><a href="./">results</a></div>'
