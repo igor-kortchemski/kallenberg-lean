@@ -5,7 +5,7 @@ Authors: Igor Kortchemski
 -/
 module
 
-public import Kallenberg.Internal.Martingale.Base
+public import Kallenberg.Martingale.Definitions
 public import Kallenberg.Internal.Martingale.OptionalTimes
 
 /-! # Auxiliary results ([kallenberg2021], 9.6, 9.8, 9.9)

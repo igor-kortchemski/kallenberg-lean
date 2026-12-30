@@ -7,13 +7,18 @@ module
 
 public import Kallenberg.Measure.Basic
 public import Kallenberg.Measure.Definitions
+public import Kallenberg.Measure.DefinitionsFactorialMeasure
+public import Kallenberg.Measure.DefinitionsRegularOuterMeasure
 public import Kallenberg.Measure.Extension
+public import Kallenberg.Measure.FactorialMeasures
+public import Kallenberg.Measure.FactorizationAndLimits
 public import Kallenberg.Measure.InnerContent
 public import Kallenberg.Measure.Integration
 public import Kallenberg.Measure.LebesgueStieltjes
 public import Kallenberg.Measure.Localized
 public import Kallenberg.Measure.LocallyFinite
 public import Kallenberg.Measure.PositiveFunctional
+public import Kallenberg.Measure.RegularOuterMeasures
 public import Kallenberg.Measure.StieltjesDecomposition
 public import Kallenberg.Measure.Supplements
 

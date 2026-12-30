@@ -7,8 +7,15 @@ module
 
 public import Kallenberg.Appendix.BanachAdjoint
 public import Kallenberg.Appendix.Basic
+public import Kallenberg.Appendix.ContinuousFunctions
+public import Kallenberg.Appendix.ConvexSeparation
+public import Kallenberg.Appendix.DefinitionsReflexive
+public import Kallenberg.Appendix.HilbertOperators
 public import Kallenberg.Appendix.HilbertSpace
+public import Kallenberg.Appendix.MeasurableSelections
 
 /-! # Appendix results
 
-Results of the appendices of [kallenberg2021] that the chapters use. -/
+[kallenberg2021], Appendices 1 to 6: Borel spaces and measurable selections, topology, functional
+analysis, operators on a Hilbert space, spaces of continuous functions. Other results of Appendices
+5 to 7 are in the folders of the chapters that use them. -/

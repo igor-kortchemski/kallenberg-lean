@@ -98,7 +98,7 @@ theorem jensen_of_integrable {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
 
 /-- [kallenberg2021], Lemma 4.5 (Jensen), branch where `f ∘ ξ` is not integrable: the negative part
 of `f ∘ ξ` is integrable and the integral of its positive part is `∞`, so `E f(ξ) = ∞` and the
-printed inequality holds in `(-∞, ∞]`. -/
+inequality holds in `(-∞, ∞]`. -/
 theorem jensen_of_not_integrable {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] {d : ℕ} {ξ : Ω → (Fin d → ℝ)} (hξm : Measurable ξ)
     (hξ : ∀ k, Integrable (fun ω ↦ ξ ω k) P) {f : (Fin d → ℝ) → ℝ} (hf : ConvexOn ℝ univ f)

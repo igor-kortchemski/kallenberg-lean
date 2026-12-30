@@ -514,9 +514,9 @@ theorem existsUnique_measure_boxIncr (F : (ι → ℝ) → ℝ)
   · rw [(key ν).1 hν I]
     exact ENNReal.ofReal_ne_top
 
-/-- [kallenberg2021], Corollary 4.26, with an arbitrary constant `c` in front of the increment
-(the printed sign is `c = (-1) ^ d`): a right-continuous `F` with `c F(x, y] ≥ 0` over the
-non-degenerate boxes has a measure `μ` with `μ (x, y] = c F(x, y]` for all `x ≤ y`. -/
+/-- [kallenberg2021], Corollary 4.26, with an arbitrary constant `c` in front of the increment (in
+the book `c = (-1) ^ d`): a right-continuous `F` with `c F(x, y] ≥ 0` over the non-degenerate boxes
+has a measure `μ` with `μ (x, y] = c F(x, y]` for all `x ≤ y`. -/
 theorem exists_measure_of_nonneg_const_mul_boxIncr (c : ℝ) (F : (ι → ℝ) → ℝ)
     (hF : ∀ x, ContinuousWithinAt F (Ici x) x)
     (hinc : ∀ x y : ι → ℝ, (∀ k, x k < y k) → 0 ≤ c * boxIncr F x y) :

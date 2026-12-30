@@ -15,7 +15,7 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Integral.Prod
 
-/-! # Auxiliary results ([kallenberg2021], existence of Poisson processes with σ-finite intensity)
+/-! # Auxiliary results: existence of Poisson processes with σ-finite intensity
 
 Lemmas for the proofs of the statements of `Kallenberg.InfinitelyDivisible.Basic`. -/
 

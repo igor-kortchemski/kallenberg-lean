@@ -548,8 +548,8 @@ theorem _root_.ProbabilityTheory.Kernel.snd_compProd_lift_eq_compProd_and_map_pr
     rw [Kernel.compProd_apply (measurable_prodMk_left hA')]
     rfl
 
-/-- [kallenberg2021], Lemma 3.3 (v). For a second kernel independent of `s`, the associated
-positive operators compose in the printed order. -/
+/-- [kallenberg2021], Lemma 3.3 (v). For a second kernel independent of `s`, the associated positive
+operators compose in the order of the book. -/
 theorem _root_.ProbabilityTheory.Kernel.lintegral_snd_compProd_prodMkLeft (μ : Kernel S T) (ν : Kernel T U)
     [IsSFiniteKernel μ] [IsSFiniteKernel ν]
     (f : U → ℝ≥0∞) (hf : Measurable f) (s : S) :

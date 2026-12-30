@@ -396,7 +396,7 @@ theorem condIndepField_iff_condOrthogonal
       (centeredL2 𝓖 P).CondOrthogonal (centeredL2 (𝓕 ⊔ 𝓖) P) (centeredL2 𝓗 P) :=
   ⟨condOrthogonal_of_condIndepField h𝓕 h𝓖 h𝓗, condIndepField_of_condOrthogonal h𝓕 h𝓖 h𝓗⟩
 
-/-- [kallenberg2021], Theorem 8.13, the implication of the printed statement that holds. -/
+/-- [kallenberg2021], Theorem 8.13, the implication that holds without further conditions. -/
 theorem CondIndepField.condOrthogonal (h𝓕 : 𝓕 ≤ mΩ) (h𝓖 : 𝓖 ≤ mΩ) (h𝓗 : 𝓗 ≤ mΩ)
     (h : CondIndepField 𝓖 𝓕 𝓗 P) :
     (centeredL2 𝓖 P).CondOrthogonal (centeredL2 𝓕 P) (centeredL2 𝓗 P) := by

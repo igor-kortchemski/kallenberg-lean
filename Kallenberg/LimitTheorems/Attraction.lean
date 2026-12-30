@@ -55,8 +55,9 @@ noncomputable def Measure.convPower {E : Type*} [AddMonoid E] [MeasurableSpace E
 
 end MeasureTheory
 
-/-- [kallenberg2021], Theorem 6.11: smoothed convolution densities approach the
- Gaussian convolution densities at rate `o(n^(-d/2))` in the supremum norm. -/
+/-- [kallenberg2021], Theorem 6.11: for a non-lattice law with finite second moments, mean zero and
+identity covariance, and for `h > 0`, the smoothed convolution densities approach the Gaussian ones
+at rate `o(n^(-d/2))` in the supremum norm. -/
 theorem Kallenberg.stone_local_limit {d : ℕ}
     (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ]
     (hnonlat : IsNonLattice μ)

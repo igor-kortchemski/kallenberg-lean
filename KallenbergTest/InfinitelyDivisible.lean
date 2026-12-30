@@ -7,7 +7,7 @@ import Kallenberg.InfinitelyDivisible
 
 /-! # Short uses of the chapter on infinitely divisible laws
 
-This part is imported by name; `import Kallenberg` does not load it. -/
+These examples only need the theme `Kallenberg.InfinitelyDivisible`, a part of `import Kallenberg`. -/
 
 open MeasureTheory ProbabilityTheory
 

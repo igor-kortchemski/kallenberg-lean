@@ -5,7 +5,7 @@ Authors: Igor Kortchemski
 -/
 module
 
-public import Kallenberg.Internal.Martingale.Base
+public import Kallenberg.Martingale.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 
 /-! # Auxiliary results ([kallenberg2021], 9.16, 9.17)

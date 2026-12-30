@@ -1428,7 +1428,7 @@ private noncomputable def orthantExpFun (u : Orthant d) : Orthant d →ᵇ ℝ :
       rw [abs_le]
       constructor <;> linarith)
 
-@[simp] private lemma orthantExpFun_apply (u x : Orthant d) :
+@[local simp] private lemma orthantExpFun_apply (u x : Orthant d) :
     orthantExpFun u x = Real.exp (-⟪(u : EuclideanSpace ℝ (Fin d)),
       (x : EuclideanSpace ℝ (Fin d))⟫) := rfl
 

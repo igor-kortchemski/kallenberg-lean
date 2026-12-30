@@ -5,7 +5,7 @@ Authors: Igor Kortchemski
 -/
 module
 
-public import Kallenberg.Internal.Martingale.Base
+public import Kallenberg.Martingale.Definitions
 public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Data.Finset.Sort
 

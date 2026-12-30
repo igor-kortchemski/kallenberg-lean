@@ -18,8 +18,9 @@ public import Kallenberg.Internal.Conditioning.Representation
 
 [kallenberg2021], A1.3.
 
-The main theorem assumes a uniform variable independent of the data, as the book does before Theorem
-8.17. A second one builds it on an extension of the probability space. -/
+The main theorem assumes a uniform variable independent of the σ-field and the random element
+jointly, which the book's convention before Theorem 8.17 provides. A second one assumes no such
+variable: it builds the copy of `η` on an extension of the probability space. -/
 
 @[expose] public section
 

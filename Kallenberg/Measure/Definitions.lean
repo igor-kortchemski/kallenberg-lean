@@ -21,8 +21,10 @@ public import Kallenberg.Internal.Measure.Definitions
 
 [kallenberg2021], Chapters 1 to 3.
 
-The book's finite and σ-finite kernels are defined pointwise; they differ from Mathlib's
-`IsFiniteKernel`, which is uniform. See `docs/ENCODINGS.md`. -/
+The book's finite kernels are finite at every point, while Mathlib's `IsFiniteKernel` asks for a
+uniform bound. Its σ-finite kernels have one jointly measurable, everywhere positive density with a
+finite integral at every point; in particular, each measure of the kernel is σ-finite. See
+`docs/ENCODINGS.md`. -/
 
 @[expose] public section
 
@@ -85,7 +87,7 @@ theorem _root_.ProbabilityTheory.Kernel.isCountableSumOfPointwiseFinite_of_isSFi
   exact Kernel.isPointwiseFinite_of_isFiniteKernel _
 
 /-- The book and Mathlib notions of s-finite kernel coincide ([kallenberg2021], before Lemma 3.2).
-The reverse implication splits at measurable level sets of the total-mass function. -/
+The forward implication splits each summand along level sets of its total mass. -/
 theorem _root_.ProbabilityTheory.Kernel.isCountableSumOfPointwiseFinite_iff_isSFiniteKernel (κ : ProbabilityTheory.Kernel S T) :
     ProbabilityTheory.Kernel.IsCountableSumOfPointwiseFinite κ ↔ IsSFiniteKernel κ := by
   constructor
@@ -159,7 +161,7 @@ factorial measures. -/
 def Measure.SymmetricOnTuples {n : ℕ} (ν : Measure (Fin n → S)) : Prop :=
   ∀ e : Fin n ≃ Fin n, ν.map (fun x ↦ x ∘ e) = ν
 
-/-- Integer-valued measures used in the printed form of [kallenberg2021], Lemma 2.20(iii). -/
+/-- Integer-valued measures used in [kallenberg2021], Lemma 2.20(iii). -/
 def Measure.IsFiniteIntegerValued (μ : Measure S) : Prop :=
   ∀ A, MeasurableSet A → ∃ n : ℕ, μ A = n
 
@@ -402,8 +404,9 @@ def Kallenberg.SingularFunction (F : ℝ → ℝ) : Prop :=
           (∑ i ∈ Finset.range E.1, dist (F (E.2 i).1) (F (E.2 i).2)) + ε
 
 set_option linter.unusedVariables false in
-/-- [kallenberg2021], Theorem 2.24(i), for finite vector measures. The statement for signed measures
-that are only locally finite is not covered. -/
+/-- [kallenberg2021], Theorem 2.24(i), for finite vector measures. For signed measures that are only
+locally finite, see
+`Kallenberg.locallyAbsolutelyContinuousFunction_iff_posPart_negPart_absolutelyContinuous`. -/
 theorem Kallenberg.locallyAbsolutelyContinuousFunction_iff_vectorMeasure
     (F : ℝ → ℝ) (hF : LocallyBoundedVariationOn F univ)
     (hrc : ∀ x, ContinuousWithinAt F (Ici x) x) (ν : MeasureTheory.VectorMeasure ℝ ℝ)

@@ -141,8 +141,8 @@ theorem MeasureTheory.Measure.conv_apply_eq_lintegral {G : Type u}
   exact Measure.conv_apply_eq_lintegral_aux μ ν hB
 
 /-- [kallenberg2021], Lemma 1.30 (ii), for an s-finite invariant measure `lam`: both displayed
-section integrals are densities of `μ ∗ ν` with respect to `lam` (so they agree `lam`-a.e.; their
-pointwise equality is not asserted). For the reading without s-finiteness of `lam`, see
+section integrals are densities of `μ ∗ ν` with respect to `lam` (the equality of the two functions
+is not asserted). For the reading without s-finiteness of `lam`, see
 `Kallenberg.not_convWithDensityWithoutSFinite`. -/
 theorem MeasureTheory.Measure.conv_withDensity_eq_withDensity_lintegral_of_sFinite
     {G : Type u} [MeasurableSpace G] [AddCommGroup G] [MeasurableAdd₂ G] [MeasurableNeg G]
@@ -637,8 +637,8 @@ end Theorem_2_21
 
 section Theorem_2_22
 
-/-- [kallenberg2021], Theorem 2.22 (i): a function of locally finite variation on `ℝ` is the
-sum of a càdlàg and a càglàd function (the printed existential form). -/
+/-- [kallenberg2021], Theorem 2.22 (i): a function of locally finite variation on `ℝ` is the sum of
+a càdlàg and a càglàd function. -/
 theorem Kallenberg.exists_cadlag_add_caglad_of_locallyBoundedVariation {F : ℝ → ℝ}
     (hF : LocallyBoundedVariationOn F univ) :
     ∃ Fr Fl : ℝ → ℝ, F = Fr + Fl ∧ IsCadlag Fr ∧ IsCaglad Fl := by

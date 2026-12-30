@@ -17,9 +17,10 @@ public import Kallenberg.LimitTheorems.Attraction
 
 [kallenberg2021], Chapter 7.
 
-A law on `ℝ^d` has characteristics `(a, b, ν)` when it is the law of the sum of a drift, a Gaussian
-part and a compensated Poisson integral, as in Theorem 7.5, and not merely when its characteristic
-function has the corresponding form. -/
+A law on `ℝ^d` has characteristics `(a, b, ν)` when it is the law of
+`b + ζ + ∫_{|x| ≤ 1} x (η - ν)(dx) + ∫_{|x| > 1} x η(dx)`, with `ζ` centered Gaussian of covariance
+`a` and `η` an independent Poisson process of intensity `ν`, as in Theorem 7.5, and not merely when
+its characteristic function has the corresponding form. -/
 
 @[expose] public section
 

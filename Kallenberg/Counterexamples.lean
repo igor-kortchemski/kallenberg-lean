@@ -5,8 +5,13 @@ Authors: Igor Kortchemski
 -/
 module
 
+public import Kallenberg.Counterexamples.CompoundPoisson
+public import Kallenberg.Counterexamples.Disintegration
+public import Kallenberg.Counterexamples.HiddenCoordinate
 public import Kallenberg.Counterexamples.Invariance
+public import Kallenberg.Counterexamples.JumpOptionality
 public import Kallenberg.Counterexamples.Measure
+public import Kallenberg.Counterexamples.OrbitMixtures
 
 /-! # Counterexamples to displayed readings
 

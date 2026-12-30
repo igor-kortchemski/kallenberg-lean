@@ -11,7 +11,7 @@ public import Kallenberg.Internal.InfinitelyDivisible.Closure
 public import Kallenberg.Internal.InfinitelyDivisible.Remainder
 public import Kallenberg.Internal.InfinitelyDivisible.Uniqueness
 
-/-! # Auxiliary results ([kallenberg2021], Theorem 7.7)
+/-! # Auxiliary results: Theorem 7.7
 
 Extraction of a limit Lévy measure, closure of the laws with a Lévy–Khinchin exponent under weak
 convergence, and the convergence criterion of Theorem 7.7 for these laws. -/

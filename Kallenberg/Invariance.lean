@@ -7,7 +7,9 @@ module
 
 public import Kallenberg.Invariance.Asymptotic
 public import Kallenberg.Invariance.Disintegration
+public import Kallenberg.Invariance.ErgodicMixtures
 public import Kallenberg.Invariance.Groups
+public import Kallenberg.Invariance.InvariantKernelProducts
 public import Kallenberg.Invariance.OrbitMeasures
 public import Kallenberg.Invariance.Weil
 

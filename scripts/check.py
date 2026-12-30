@@ -130,10 +130,11 @@ def audit_source(names: list[str], library: str, doc_lint: bool,
     tools = ["Lean.Elab.Command", "Lean.Util.CollectAxioms"]
     tools += ["Batteries.Tactic.Lint"] if doc_lint else []
     tool_imports = "\n".join(f"import {name}" for name in tools)
-    expected = ", ".join(f"`{lean_name(name)}" for name in names)
+    # the names are read from strings: Lean's compiler refuses array literals of thousands of names
+    expected = " ".join(lean_name(name) for name in names)
     allowed = ", ".join(f"`{name}" for name in ALLOWED_AXIOMS)
     lint_cmd = f"\n#lint only docBlame in {library}\n" if doc_lint else ""
-    listed = ",\n    ".join(f"(`{lean_name(d)}, `{lean_name(m)})" for d, m in index)
+    listed = " ".join(f"{lean_name(name)}" for pair in index for name in pair)
     return f"""{imports}
 {tool_imports}
 
@@ -144,23 +145,27 @@ set_option maxHeartbeats 0 in
 -- One pass over every constant of the audited modules.
 run_cmd do
   let env ← getEnv
-  let expected : Array Name := #[{expected}]
+  let names (s : String) : Array Name := (s.splitOn " ").toArray.map String.toName
+  let expected := names "{expected}"
   let allowed : Array Name := #[{allowed}]
-  let index : Array (Name × Name) := #[{listed}]
+  let index := names "{listed}"
   let mut wrong : Array Name := #[]
-  for (name, modName) in index do
+  for i in [:index.size / 2] do
+    let name := index[2 * i]!
+    let modName := index[2 * i + 1]!
     let found := (env.getModuleIdxFor? name).map (env.header.moduleNames[·]!)
     unless found == some modName do
       wrong := wrong.push name
   unless wrong.isEmpty do
     throwError "{{wrong.size}} names of the index are not in the module given: {{wrong.toList}}"
-  logInfo m!"Result index: {{index.size}} declarations found in their modules."
+  logInfo m!"Result index: {{index.size / 2}} declarations found in their modules."
+  let audited : NameSet := expected.foldl (·.insert ·) {{}}
   let mut checked : Nat := 0
   for modName in expected do
     unless env.header.moduleNames.contains modName do
       throwError "Missing audited module {{modName}}"
   for idx in [:env.header.moduleNames.size] do
-    if expected.contains env.header.moduleNames[idx]! then
+    if audited.contains env.header.moduleNames[idx]! then
       for name in env.header.moduleData[idx]!.constNames do
         for ax in (← collectAxioms name) do
           unless allowed.contains ax do

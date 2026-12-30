@@ -316,7 +316,7 @@ theorem stoneTri_of_nonneg {h : ℝ} (hh : 0 < h) {s : ℝ} (hs0 : 0 ≤ s) (hsh
 theorem stoneTri_neg (h s : ℝ) : stoneTri h (-s) = stoneTri h s := by simp [stoneTri]
 
 /-- The triangle function is continuous. -/
-@[fun_prop]
+@[local fun_prop]
 theorem continuous_stoneTri (h : ℝ) : Continuous (stoneTri h) :=
   (continuous_const.sub (continuous_abs.div_const h)).max continuous_const
 

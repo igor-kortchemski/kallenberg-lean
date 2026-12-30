@@ -99,7 +99,10 @@ theorem augmentation_isLeast (𝓕 : Filtration ℝ≥0 m) (P : Measure Ω) [IsP
 
 end Augmentation
 
-/-! ### 9.9: random time change -/
+/-! ### 9.9: random time change
+
+Here the filtration `𝓕` is right-continuous, and `X` is a nonnegative adapted process with every
+path right-continuous. -/
 
 section TimeChange
 
@@ -114,8 +117,9 @@ theorem isRightContinuous_inverseFiltration (hX : Adapted 𝓕 X)
       (inverseFiltration hX hrc).IsRightContinuous := by
   exact Kallenberg.Internal.Martingale.isRightContinuous_inverseFiltration hX hrc
 
-/-- [kallenberg2021], Proposition 9.9 (ii): if `τ` is `𝓕`-optional, then `X_τ` is `𝓖`-optional and
-`𝓕_τ ⊆ 𝓖_{X_τ}`. The book assumes `X` continuous; right-continuity is enough. -/
+/-- [kallenberg2021], Proposition 9.9 (ii): if every path of `X` is nondecreasing and `τ` is
+`𝓕`-optional, then `X_τ` is `𝓖`-optional and `𝓕_τ ⊆ 𝓖_{X_τ}`. The book assumes `X` continuous;
+right-continuity is enough. -/
 theorem isStoppingTime_valueOrSup (hX : Adapted 𝓕 X)
     (hrc : ∀ ω, IsRightContinuous fun t ↦ X t ω) (hmono : ∀ ω, Monotone fun t ↦ X t ω)
     {τ : Ω → WithTop ℝ≥0} (hτ : IsStoppingTime 𝓕 τ) :
@@ -123,8 +127,8 @@ theorem isStoppingTime_valueOrSup (hX : Adapted 𝓕 X)
       hτ.ambientSpace ≤ h.ambientSpace := by
   exact Kallenberg.Internal.Martingale.isStoppingTime_valueOrSup hX hrc hmono hτ
 
-/-- [kallenberg2021], Proposition 9.9 (iii): if `X` is strictly increasing, with jumps allowed, then
-`𝓕_τ = 𝓖_{X_τ}` for every `𝓕`-optional time `τ`. -/
+/-- [kallenberg2021], Proposition 9.9 (iii): if every path of `X` is strictly increasing, with jumps
+allowed, then `𝓕_τ = 𝓖_{X_τ}` for every `𝓕`-optional time `τ`. -/
 theorem ambientSpace_eq_valueOrSup (hX : Adapted 𝓕 X)
     (hrc : ∀ ω, IsRightContinuous fun t ↦ X t ω) (hmono : ∀ ω, StrictMono fun t ↦ X t ω)
     {τ : Ω → WithTop ℝ≥0} (hτ : IsStoppingTime 𝓕 τ) :

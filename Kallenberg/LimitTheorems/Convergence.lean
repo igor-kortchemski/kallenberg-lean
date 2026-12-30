@@ -492,9 +492,9 @@ def MeanConvergenceIffUniformTailsWithoutIntegrability : Prop :=
     Tendsto (fun r : ℝ ↦ ⨆ n, ∫⁻ ω in {ω | r < |X n ω|},
       ENNReal.ofReal |X n ω| ∂P n) atTop (𝓝 0))
 
-/-- [kallenberg2021], Lemma 5.11(ii), modified statement: with every term integrable, finite
-convergence of extended means is equivalent to uniform tail integrability, also on different spaces.
--/
+/-- [kallenberg2021], Lemma 5.11(ii), modified statement: for nonnegative integrable variables `X n`
+converging in distribution to a nonnegative `Z`, possibly on different spaces, the means converge to
+`E Z < ∞` iff the tail expectations tend to `0` uniformly in `n`. -/
 theorem mean_convergence_iff_uniform_tails
     (_hX : ∀ n, Measurable (X n)) (_hZ : Measurable Z)
     (_hXpos : ∀ n, ∀ᵐ ω ∂P n, 0 ≤ X n ω) (_hZpos : ∀ᵐ ω ∂Q, 0 ≤ Z ω)
@@ -517,8 +517,9 @@ theorem mean_convergence_iff_uniform_tails
   exact _h.abs_mean_iff_uniform_tail _hX _hZ _hint
 end Means
 
-/-- [kallenberg2021], Lemma 5.11(ii), modified statement: on a common space, the equivalence with
-Mathlib's uniform integrability. -/
+/-- [kallenberg2021], Lemma 5.11(ii), modified statement: for nonnegative integrable variables `X n`
+on one space converging in distribution to a nonnegative `Z`, the means converge to `E Z < ∞` iff
+the sequence is uniformly integrable in Mathlib's sense. -/
 theorem mean_convergence_iff_uniformIntegrable
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {X : ℕ → Ω → ℝ} {Z : Ω → ℝ}

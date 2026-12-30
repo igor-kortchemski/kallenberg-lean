@@ -5,7 +5,7 @@ Authors: Igor Kortchemski
 -/
 module
 
-public import Kallenberg.Internal.Martingale.Base
+public import Kallenberg.Martingale.Definitions
 
 /-! # Auxiliary results ([kallenberg2021], 9.1–9.5)
 

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this library, please cite it with its version, and cite the book for the mathematics."
 type: software
-title: "Foundations of Modern Probability in Lean: Chapters 1 to 9"
+title: "Foundations of Modern Probability in Lean"
 authors:
   - family-names: Kortchemski
     given-names: Igor
-version: "0.1.0"
-date-released: 2026-12-25
+version: "1.0.0"
+date-released: 2026-12-30
 license: Apache-2.0
 repository-code: "https://github.com/igor-kortchemski/kallenberg-lean"
 references:

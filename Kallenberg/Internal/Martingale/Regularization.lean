@@ -5,7 +5,7 @@ Authors: Igor Kortchemski
 -/
 module
 
-public import Kallenberg.Internal.Martingale.Base
+public import Kallenberg.Martingale.Definitions
 public import Kallenberg.Internal.Martingale.Crossings
 public import Kallenberg.Internal.Martingale.HittingTimes
 

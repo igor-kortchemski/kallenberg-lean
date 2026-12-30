@@ -8,7 +8,9 @@
 from the Lean statements of the group, and the fingerprint of these statements: the hash of their full
 internal form and of the definitions of the library that they use. A text whose fingerprint has changed
 must be read again against the Lean; this script then fails, and so does `make_site.py`. `settings`
-gives, for some results, what their texts have in common; it is part of each of these texts.
+gives, for some results, what their texts have in common; it is part of each of these texts. `notions`
+gives, for some results, the entries of `docs/glossary.json` that their texts use without explaining them.
+In the glossary each notion has its text, the definitions of the library behind it and their fingerprint.
 """
 import hashlib
 import json
@@ -75,10 +77,9 @@ def load(index):
     wanted = {}
     items = {name.split()[0] for name in texts}
     for item in index:
-        if item["item"] in items:
-            for rows in groups(item):
-                if rows[0]["declarations"]:
-                    wanted[label(item, rows)] = [d["name"] for d in rows[0]["declarations"]]
+        for rows in groups(item):
+            if rows[0]["declarations"]:
+                wanted[label(item, rows)] = [d["name"] for d in rows[0]["declarations"]]
     problems = [f"{n}: no text" for n in wanted if n not in texts]
     problems += [f"{n}: no such group of rows" for n in texts if n not in wanted]
     problems += [f"{n}: a setting without texts" for n in settings if n not in items]
@@ -86,11 +87,30 @@ def load(index):
     for n in wanted.keys() & texts.keys():
         if fingerprint([found[d] for d in wanted[n]]) != texts[n]["fingerprint"]:
             problems.append(f"{n}: the Lean statement has changed since this text was written")
+    glossary, notions = load_glossary(), data.get("notions", {})
+    problems += [f"{n}: notions without texts" for n in notions if n not in items]
+    problems += [f"{n}: no notion {x!r}" for n, used in notions.items() for x in used if x not in glossary]
     if problems:
         sys.exit("docs/statements.json\n  " + "\n  ".join(sorted(problems)))
-    return settings, {n: t["text"] for n, t in texts.items()}, found
+    return settings, {n: t["text"] for n, t in texts.items()}, found, notions, glossary
+
+
+def load_glossary():
+    """The notions of the glossary, once their definitions are checked."""
+    path = ROOT / "docs/glossary.json"
+    if not path.exists():
+        return {}
+    glossary = json.loads(path.read_text())["notions"]
+    found = printed(sorted({d for notion in glossary.values() for d in notion["lean"]}))
+    problems = [f"{name}: a definition has changed since this text was written" for name, notion in glossary.items()
+                if fingerprint([found[d] for d in notion["lean"]]) != notion["fingerprint"]]
+    problems += [f"{name}: no notion {x!r}" for name, notion in glossary.items()
+                 for x in notion["uses"] if x not in glossary]
+    if problems:
+        sys.exit("docs/glossary.json\n  " + "\n  ".join(problems))
+    return glossary
 
 
 if __name__ == "__main__":
-    _, found, _ = load(json.loads((ROOT / "docs/result-index.json").read_text())["items"])
-    print(f"{len(found)} English statements match the Lean")
+    _, checked, _, _, known = load(json.loads((ROOT / "docs/result-index.json").read_text())["items"])
+    print(f"{len(checked)} English statements and {len(known)} notions match the Lean")

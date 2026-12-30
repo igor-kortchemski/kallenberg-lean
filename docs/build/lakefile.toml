@@ -1,5 +1,5 @@
 name = "kallenberg-docs"
-version = "0.1.0"
+version = "1.0.0"
 defaultTargets = ["apipages"]
 
 # Separate project so that the library's own manifest and pins stay unchanged. It does not depend on

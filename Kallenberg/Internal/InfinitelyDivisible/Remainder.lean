@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-/-! # Auxiliary results ([kallenberg2021], Theorem 7.7, sufficiency)
+/-! # Auxiliary results: Theorem 7.7, sufficiency
 
 The Lévy–Khinchin exponent written with the truncated characteristics at a radius `h` and a Taylor
 remainder, and convergence of exponents under the conditions of Theorem 7.7. -/

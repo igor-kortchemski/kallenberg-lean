@@ -30,9 +30,10 @@ compared with a real Gaussian limit. Truncated moments are integrals of bounded 
 functions, or lower Lebesgue integrals; the variances in 6.13 and in the countable form of 6.16 are
 `evariance`, with values in `[0, ∞]`.
 
-The definition of a null array includes the independence of each row. In 6.6 and 6.13 the theorems
-assume this independence explicitly. The propositions whose names end in `WithoutIndependence` are
-the readings in which it is not assumed; each comes with a counterexample. -/
+The definition of a null array includes the independence of the terms within each row; nothing is
+assumed between different rows. In 6.6 and 6.13 the theorems assume this independence explicitly.
+The propositions whose names end in `WithoutIndependence` are the readings in which it is not
+assumed; each comes with a counterexample. -/
 
 @[expose] public section
 
@@ -72,11 +73,11 @@ section NullArrayTransforms
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {d : ℕ}
 
-/-- [kallenberg2021], Lemma 6.6(i), with row independence as a hypothesis (it is part of the
-definition of a null array, and the transform condition does not imply it): for a triangular array
-of measurable random vectors in `ℝ^d` with finite independent rows, the array is null iff
-`sup_j ‖1 - φ_{nj}(t)‖ → 0` for every `t`, where `φ_{nj}` is the characteristic function of the law
-of `ξ n j`. Countable rows of nonnegative terms:
+/-- [kallenberg2021], Lemma 6.6(i), with the independence of the terms within each row as a
+hypothesis (it is part of the definition of a null array, and the transform condition does not imply
+it): for a triangular array of measurable random vectors in `ℝ^d` with finite rows, the array is
+null iff `sup_j ‖1 - φ_{nj}(t)‖ → 0` for every `t`, where `φ_{nj}` is the characteristic function of
+the law of `ξ n j`. Countable rows of nonnegative terms:
 `Kallenberg.isNullArray_iff_tendsto_iSup_norm_one_sub_charFun_of_nonneg`. -/
 theorem Kallenberg.isNullArray_iff_tendsto_iSup_norm_one_sub_charFun {m : ℕ → ℕ}
     {ξ : (n : ℕ) → Fin (m n) → Ω → EuclideanSpace ℝ (Fin d)}
@@ -92,9 +93,9 @@ theorem Kallenberg.isNullArray_iff_tendsto_iSup_norm_one_sub_charFun {m : ℕ �
       Kallenberg.Internal.LimitTheorems.MeasureTheory.tendsto_iSup_lintegral_min_enorm_one_of_charFun
         (fun n j ↦ (hξ n j).aemeasurable) h⟩
 
-/-- [kallenberg2021], Lemma 6.6(i), modified statement, countable rows: for a triangular array of
-measurable random vectors that are almost surely in the closed orthant, with countable (finite or
-infinite) rows that are independent (explicit hypothesis), the array is null iff
+/-- [kallenberg2021], Lemma 6.6(i), countable rows: for a triangular array of measurable random
+vectors that are almost surely in the closed orthant, with countable (finite or infinite) rows,
+whose terms are independent within each row (explicit hypothesis), the array is null iff
 `sup_j ‖1 - φ_{nj}(t)‖ → 0` for every `t`. The supremum is a genuine real supremum: the family is
 bounded by `2`, and it is `0` on an empty row. The orthant condition `_hpos` is the book's condition
 for infinite rows; the equivalence itself does not use it. -/
@@ -114,10 +115,10 @@ theorem Kallenberg.isNullArray_iff_tendsto_iSup_norm_one_sub_charFun_of_nonneg {
       Kallenberg.Internal.LimitTheorems.MeasureTheory.tendsto_iSup_lintegral_min_enorm_one_of_charFun
         (fun n j ↦ (hξ n j).aemeasurable) h⟩
 
-/-- [kallenberg2021], Lemma 6.6(ii), with row independence as a hypothesis: for a triangular array
-of measurable random vectors that are almost surely in the closed orthant, with nonempty countable
-(possibly infinite) independent rows, the array is null iff the row infima of the Laplace transforms
-of the laws tend to `1` at every point of the orthant. -/
+/-- [kallenberg2021], Lemma 6.6(ii), with the independence of the terms within each row as a
+hypothesis: for a triangular array of measurable random vectors that are almost surely in the closed
+orthant, with nonempty countable (possibly infinite) rows, the array is null iff the row infima of
+the Laplace transforms of the laws tend to `1` at every point of the orthant. -/
 theorem Kallenberg.isNullArray_iff_tendsto_iInf_laplaceTransform {ι : ℕ → Type*}
     [∀ n, Countable (ι n)] [∀ n, Nonempty (ι n)]
     {ξ : (n : ℕ) → ι n → Ω → EuclideanSpace ℝ (Fin d)}
@@ -137,12 +138,13 @@ theorem Kallenberg.isNullArray_iff_tendsto_iInf_laplaceTransform {ι : ℕ → T
 
 end NullArrayTransforms
 
-/-- [kallenberg2021], Lemma 6.6(i), reading without row independence, as a proposition: for every
-triangular array of measurable random vectors in `ℝ^d`, with nonempty countable rows that are all
-finite unless every term lies almost surely in the closed orthant, the array is null iff
-`sup_j ‖1 - φ_{nj}(t)‖ → 0` for every `t`. Nullness includes row independence, which the transform
-condition does not see: `Kallenberg.not_isNullArrayIffCharFunTendstoWithoutIndependence`. In the
-book the rows of a triangular array are independent, so this reading is not the intended one. -/
+/-- [kallenberg2021], Lemma 6.6(i), reading without independence within the rows, as a proposition:
+for every triangular array of measurable random vectors in `ℝ^d`, with nonempty countable rows that
+are all finite unless every term lies almost surely in the closed orthant, the array is null iff
+`sup_j ‖1 - φ_{nj}(t)‖ → 0` for every `t`. Nullness includes the independence of the terms within
+each row, which the transform condition does not see:
+`Kallenberg.not_isNullArrayIffCharFunTendstoWithoutIndependence`. In the book, the terms within each
+row of a triangular array are independent. -/
 def Kallenberg.IsNullArrayIffCharFunTendstoWithoutIndependence : Prop :=
   ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (d : ℕ)
     (ι : ℕ → Type) [∀ n, Countable (ι n)] [∀ n, Nonempty (ι n)]
@@ -152,10 +154,10 @@ def Kallenberg.IsNullArrayIffCharFunTendstoWithoutIndependence : Prop :=
     (IsNullArray ξ P ↔
       ∀ t, Tendsto (fun n ↦ ⨆ j, ‖1 - charFun (P.map (ξ n j)) t‖) atTop (𝓝 0))
 
-/-- [kallenberg2021], Lemma 6.6(i), counterexample to the reading without row independence: with
-`d = 1`, rows `ι n = Fin 2` and both terms of row `n` equal to `B / (n + 1)` for one nonconstant
-Bernoulli variable `B`, the terms are nonnegative and their characteristic functions tend to `1`
-uniformly in `j`, but no row is independent, so the array is not null. -/
+/-- [kallenberg2021], Lemma 6.6(i), counterexample to the reading without independence within the
+rows: with `d = 1`, rows `ι n = Fin 2` and both terms of row `n` equal to `B / (n + 1)` for one
+nonconstant Bernoulli variable `B`, the terms are nonnegative and their characteristic functions
+tend to `1` uniformly in `j`, but no row is independent, so the array is not null. -/
 theorem Kallenberg.not_isNullArrayIffCharFunTendstoWithoutIndependence :
     ¬ Kallenberg.IsNullArrayIffCharFunTendstoWithoutIndependence := by
   -- Witness: `Ω = Bool` with the fair Bernoulli law, `d = 1`, `ι n = Fin 2`,
@@ -173,10 +175,10 @@ theorem Kallenberg.not_isNullArrayIffCharFunTendstoWithoutIndependence :
   exact Kallenberg.Internal.LimitTheorems.not_iIndepFun_duplicatedBernoulliArray_zero
     (hn.iIndepFun_row 0)
 
-/-- [kallenberg2021], Lemma 6.6(ii), reading without row independence, as a proposition: for every
-triangular array of measurable random vectors almost surely in the closed orthant, with nonempty
-countable (possibly infinite) rows, the array is null iff the row infima of the Laplace transforms
-of the laws tend to `1` at every point of the orthant. See
+/-- [kallenberg2021], Lemma 6.6(ii), reading without independence within the rows, as a proposition:
+for every triangular array of measurable random vectors almost surely in the closed orthant, with
+nonempty countable (possibly infinite) rows, the array is null iff the row infima of the Laplace
+transforms of the laws tend to `1` at every point of the orthant. See
 `Kallenberg.not_isNullArrayIffLaplaceTendstoWithoutIndependence`. -/
 def Kallenberg.IsNullArrayIffLaplaceTendstoWithoutIndependence : Prop :=
   ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (d : ℕ)
@@ -187,10 +189,11 @@ def Kallenberg.IsNullArrayIffLaplaceTendstoWithoutIndependence : Prop :=
       ∀ u ∈ nonnegOrthant d,
         Tendsto (fun n ↦ ⨅ j, laplaceTransform (P.map (ξ n j)) u) atTop (𝓝 1))
 
-/-- [kallenberg2021], Lemma 6.6(ii), counterexample to the reading without row independence: the
-array of `Kallenberg.not_isNullArrayIffCharFunTendstoWithoutIndependence` (two copies in each row of
-`B / (n + 1)`, `B` a nonconstant Bernoulli variable, `d = 1`) lies in the orthant and its Laplace
-transforms tend to `1` uniformly in `j`, but no row is independent, so it is not null. -/
+/-- [kallenberg2021], Lemma 6.6(ii), counterexample to the reading without independence within the
+rows: the array of `Kallenberg.not_isNullArrayIffCharFunTendstoWithoutIndependence` (two copies in
+each row of `B / (n + 1)`, `B` a nonconstant Bernoulli variable, `d = 1`) lies in the orthant and
+its Laplace transforms tend to `1` uniformly in `j`, but no row is independent, so it is not null.
+-/
 theorem Kallenberg.not_isNullArrayIffLaplaceTendstoWithoutIndependence :
     ¬ Kallenberg.IsNullArrayIffLaplaceTendstoWithoutIndependence := by
   -- Witness as for 6.6 (i): the Laplace transform of `ξ n j` at `u` is
@@ -350,13 +353,13 @@ theorem Kallenberg.ae_eq_zero_of_symmetric_of_nonneg {Ω : Type*} [MeasurableSpa
 
 end SymmetricTerms
 
-/-- [kallenberg2021], Theorem 6.13, reading without row independence, as a proposition: for a
-triangular array of measurable integrable random variables with mean `0` and row sums of variances
-tending to `1`, the conjunction of convergence in distribution of the row sums to `N(0, 1)` and
-`sup_j Var(ξ n j) → 0` is equivalent to the Lindeberg condition. See
-`Kallenberg.not_lindebergFellerWithoutIndependence`. In the book the rows of a triangular array are
-independent, so this reading is not the intended one. Variances are `evariance`, truncated second
-moments lower integrals. -/
+/-- [kallenberg2021], Theorem 6.13, reading without independence within the rows, as a proposition:
+for a triangular array of measurable integrable random variables with mean `0` and row sums of
+variances tending to `1`, the conjunction of convergence in distribution of the row sums to
+`N(0, 1)` and `sup_j Var(ξ n j) → 0` is equivalent to the Lindeberg condition. See
+`Kallenberg.not_lindebergFellerWithoutIndependence`. In the book, the terms within each row of a
+triangular array are independent. Variances are `evariance`, truncated second moments lower
+integrals. -/
 def Kallenberg.LindebergFellerWithoutIndependence : Prop :=
   ∀ (Ω Ω' : Type) [MeasurableSpace Ω] [MeasurableSpace Ω'] (P : Measure Ω) (P' : Measure Ω')
     [IsProbabilityMeasure P] [IsProbabilityMeasure P'] (m : ℕ → ℕ)
@@ -370,10 +373,10 @@ def Kallenberg.LindebergFellerWithoutIndependence : Prop :=
         Tendsto (fun n ↦ ∑ j, ∫⁻ ω in {ω | ε < |ξ n j ω|}, ENNReal.ofReal (ξ n j ω ^ 2) ∂P)
           atTop (𝓝 0))
 
-/-- [kallenberg2021], Theorem 6.13, counterexample to the reading without row independence: row `n`
-consists of `n + 1` cancelling pairs `±R / √(2 (n + 1))`, for one fair sign `R` on `Bool`. The
-hypotheses and the Lindeberg condition hold, but every row sum is `0`, so the row sums do not
-converge in distribution to `N(0, 1)`. -/
+/-- [kallenberg2021], Theorem 6.13, counterexample to the reading without independence within the
+rows: row `n` consists of `n + 1` cancelling pairs `±R / √(2 (n + 1))`, for one fair sign `R` on
+`Bool`. The hypotheses and the Lindeberg condition hold, but every row sum is `0`, so the row sums
+do not converge in distribution to `N(0, 1)`. -/
 theorem Kallenberg.not_lindebergFellerWithoutIndependence : ¬ Kallenberg.LindebergFellerWithoutIndependence := by
 
   -- Row `n`: `n + 1` cancelling pairs `±R/√(2(n+1))` from one fair sign `R` on `Bool`
@@ -385,10 +388,10 @@ theorem Kallenberg.not_lindebergFellerWithoutIndependence : ¬ Kallenberg.Lindeb
     (fun n ↦ 2 * (n + 1)) Kallenberg.Internal.LimitTheorems.Lind.coinArray id hmeas measurable_id
     HasLaw.id hint hmean hvar).mpr hlin).1
 
-/-- [kallenberg2021], Theorem 6.13, modified statement (Lindeberg–Feller): for a triangular array of
-measurable integrable random variables with independent finite rows, mean `0` and row sums of
-variances tending to `1`, and `Z` with law `N(0, 1)`, convergence in distribution of the row sums to
-`Z` together with `sup_j Var(ξ n j) → 0` is equivalent to the Lindeberg condition
+/-- [kallenberg2021], Theorem 6.13 (Lindeberg–Feller): for a triangular array of measurable
+integrable random variables with finite rows, independent terms within each row, mean `0` and row
+sums of variances tending to `1`, and `Z` with law `N(0, 1)`, convergence in distribution of the row
+sums to `Z` together with `sup_j Var(ξ n j) → 0` is equivalent to the Lindeberg condition
 `∑_j E(ξ n j ^ 2; |ξ n j| > ε) → 0` for every `ε > 0`. -/
 theorem Kallenberg.lindeberg_feller {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']

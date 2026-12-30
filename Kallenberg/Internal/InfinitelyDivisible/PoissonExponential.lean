@@ -15,9 +15,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Probability.Independence.CharacteristicFunction
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
-/-! # Auxiliary results
-
-[kallenberg2021], exponential formula and independence for Poisson processes.
+/-! # Auxiliary results: exponential formula and independence for Poisson processes
 
 Lemmas for the proofs of the statements of `Kallenberg.InfinitelyDivisible.Basic`. -/
 

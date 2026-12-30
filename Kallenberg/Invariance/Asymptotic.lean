@@ -36,9 +36,8 @@ asymptotic-invariance notions preceding [kallenberg2021], Lemma 3.17. -/
 def IsUniformlyBounded {A ι : Type*} [MeasurableSpace A] (μ : ι → Measure A) : Prop :=
   ∃ C : ℝ≥0∞, C < ∞ ∧ ∀ i, μ i Set.univ ≤ C
 
-/-- Asymptotic invariance along a filter, for a uniformly bounded family of measures on an
-additive group. This general form is also used for the dilations in [kallenberg2021],
-Theorem 3.19 and later for sequences on compact tori in Chapter 27. -/
+/-- Asymptotic invariance along a filter, for a uniformly bounded family of measures on an additive
+group. This general form is also used for the dilations in [kallenberg2021], Theorem 3.19. -/
 def IsAsymptoticallyInvariant {A ι : Type*} [AddGroup A] [MeasurableSpace A]
     [MeasurableAdd₂ A] (μ : ι → Measure A) (l : Filter ι) : Prop :=
   IsUniformlyBounded μ ∧ ∀ x : A,

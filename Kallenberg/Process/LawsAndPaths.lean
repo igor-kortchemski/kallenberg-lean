@@ -264,8 +264,8 @@ end Lemma_4_20
 
 section Theorem_4_23
 
-/-- [kallenberg2021], Theorem 4.23 (Kolmogorov, Loève, Chentsov). Let `X` be a process on
-`Fin d → ℝ` with values in a complete metric space, with measurable coordinates,
+/-- [kallenberg2021], Theorem 4.23 (Kolmogorov, Loève, Chentsov). Let `X` be a process indexed by
+`Fin d → ℝ`, whose coordinates are measurable maps to a complete metric space, with
 `E ρ(X s, X t) ^ a ≤ C |s - t| ^ (d + b)` (`a, b > 0`, `C` finite; the sup norm replaces the
 Euclidean one, which only changes `C`). The measurability of `ω ↦ dist (X s ω) (X t ω)`, implicit in
 the book, is an explicit hypothesis. Then one version `Y` (measurable coordinates, `Y t = X t` a.s.

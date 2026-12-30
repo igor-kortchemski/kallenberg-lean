@@ -133,7 +133,7 @@ theorem tendsto_iff_orthantCharacteristics {T : ℕ → OrthantPair d} {T₀ : O
 end Convergence
 
 /-- [kallenberg2021], Theorem 7.7(iii), counterexample to the componentwise reading: `d = 2`,
-`h = 1`, Lévy measures `δ_(1+1/n, 1)` and `δ_(1, 1)`. -/
+`h = 1`, Lévy measures `δ_(1+1/(n+1), 1)` and `δ_(1, 1)`. -/
 theorem not_tendstoIffOrthantCharacteristicsComponentwiseCutoff :
     ¬ TendstoIffOrthantCharacteristicsComponentwiseCutoff := by
   exact Kallenberg.Internal.InfinitelyDivisible.not_tendstoIffOrthantCharacteristicsComponentwiseCutoff

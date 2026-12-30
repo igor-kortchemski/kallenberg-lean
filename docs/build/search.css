@@ -1,0 +1,32 @@
+
+/* The list under the search box, on every page: make_site.py adds these rules to doc-gen4's style.css, the only one that
+   the pages of modules load. */
+:root {
+    --rule: color-mix(in srgb, var(--text-color) 18%, transparent);
+    --muted: color-mix(in srgb, var(--text-color) 68%, var(--body-bg));
+    --covered: var(--theorem-color);
+    --partly: var(--structure-and-inductive-color);
+}
+[data-theme="dark"] { --covered: #62b584; --partly: #d6975a; }
+header h1 a { color: inherit; font-size: 0.8em; } /* on the pages of modules */
+header #search_form input { width: 20em; font-size: 0.94em; padding: 0.3em 0.5em; }
+#search_form { position: relative; }
+.found[hidden] { display: none; }
+.found { position: absolute; z-index: 2; top: 100%; right: 0; width: min(38em, calc(100vw - 2em)); max-height: calc(100vh - 6em); overflow-y: auto; padding: 0.4em 0.9em 0.8em; background: var(--body-bg); border: 1px solid var(--rule); box-shadow: 0 4px 16px rgb(0 0 0 / 0.2); font-size: 0.94rem; }
+.found h3, #search_results h3 { font-size: 0.9em; color: var(--muted); font-weight: normal; margin: 0.8em 0 0.3em; }
+.found .line { padding: 0.2em 0; }
+.found .also, #search_results .also { color: var(--muted); font-size: 0.9em; margin-left: 0.6em; }
+#search_results .line { border-top: 1px solid var(--rule); padding: 0.45em 0; }
+.found .selected { outline: 2px solid var(--link-color); outline-offset: 2px; }
+.found .name, #search_results .name { font-family: "JuliaMono", monospace; font-size: 0.86em; overflow-wrap: anywhere; }
+.found .status, #search_results .status { color: var(--muted); font-size: 0.85em; white-space: nowrap; }
+/* the marks are for the eye: the words beside them say the same */
+.status::before { content: "● "; content: "● " / ""; color: var(--covered); }
+.status.part::before { content: "◐ "; content: "◐ " / ""; color: var(--partly); }
+.status.counterexample::before { content: "✕ "; content: "✕ " / ""; color: inherit; }
+.status.open::before { content: "○ "; content: "○ " / ""; color: inherit; }
+@media screen and (max-width: 700px) {
+    header #search_form { position: static; flex: 0 1 11em; }
+    header #search_form input { width: 100%; }
+    header .found { left: 0; width: auto; } /* as wide as the header */
+}

@@ -81,8 +81,10 @@ theorem Kallenberg.exists_finite_disjoint_openIntervals_oneQuarter {ι : Type*}
   exact Kallenberg.Internal.Measure.exists_finite_disjoint_Ioo_quarter I hI hG
 
 set_option linter.unusedVariables false in
-/-- [kallenberg2021], Theorem 2.24(i), for the locally finite signed Stieltjes measure.
-Both Jordan components are absolutely continuous with respect to Lebesgue measure. -/
+/-- [kallenberg2021], Theorem 2.24(i), for a right-continuous function `F` of locally bounded
+variation and its signed Stieltjes measure, finite on bounded sets: `F` is locally absolutely
+continuous iff both Jordan components of the measure are absolutely continuous with respect to
+Lebesgue measure. -/
 theorem Kallenberg.locallyAbsolutelyContinuousFunction_iff_posPart_negPart_absolutelyContinuous {F : ℝ → ℝ}
     (hF : LocallyBoundedVariationOn F univ) (hrc : IsRightContinuous F)
     (ν : BoundedlyFiniteSignedMeasure ℝ)
@@ -91,8 +93,9 @@ theorem Kallenberg.locallyAbsolutelyContinuousFunction_iff_posPart_negPart_absol
       ν.posPart.1 ≪ (volume : Measure ℝ) ∧ ν.negPart.1 ≪ (volume : Measure ℝ) := by
   exact Kallenberg.Internal.Measure.locallyAbsolutelyContinuousFunction_iff_posPart_negPart ν hν
 
-/-- [kallenberg2021], Theorem 2.24(ii), for the locally finite signed Stieltjes measure.
-Both Jordan components are singular with respect to Lebesgue measure. -/
+/-- [kallenberg2021], Theorem 2.24(ii), for a right-continuous function `F` of locally bounded
+variation and its signed Stieltjes measure, finite on bounded sets: `F` is singular iff both Jordan
+components of the measure are singular with respect to Lebesgue measure. -/
 theorem Kallenberg.singularFunction_iff_posPart_negPart_mutuallySingular_volume {F : ℝ → ℝ}
     (hF : LocallyBoundedVariationOn F univ) (hrc : IsRightContinuous F)
     (ν : BoundedlyFiniteSignedMeasure ℝ)

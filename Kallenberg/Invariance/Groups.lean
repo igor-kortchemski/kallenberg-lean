@@ -20,8 +20,9 @@ public import Kallenberg.Internal.Measure.Groups
 
 [kallenberg2021], 3.10 and 3.11.
 
-Groups and actions are measurable, without a topology. An invariant measure on the group is an
-explicit argument. -/
+Groups and actions are measurable, without a topology, and an invariant measure on the group is an
+explicit argument. The last statements compare this setting with Haar measures on topological
+groups. -/
 
 @[expose] public section
 

@@ -1,0 +1,45 @@
+/-
+Copyright (c) 2026 Igor Kortchemski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Igor Kortchemski
+-/
+module
+
+public import Kallenberg.StochasticGeometry.BrownianGenerators
+public import Kallenberg.StochasticGeometry.BrownianTests
+public import Kallenberg.StochasticGeometry.BrownianTimeChange
+public import Kallenberg.StochasticGeometry.CharacteristicChecks
+public import Kallenberg.StochasticGeometry.ConnectionCalculus
+public import Kallenberg.StochasticGeometry.ConnectionChecks
+public import Kallenberg.StochasticGeometry.ConnectionDefinitions
+public import Kallenberg.StochasticGeometry.CoordinateDefinitions
+public import Kallenberg.StochasticGeometry.CoordinateMartingales
+public import Kallenberg.StochasticGeometry.DefinitionsLieDerivatives
+public import Kallenberg.StochasticGeometry.DeterministicDiffusions
+public import Kallenberg.StochasticGeometry.DiffusionKernels
+public import Kallenberg.StochasticGeometry.GeodesicsAndConvexity
+public import Kallenberg.StochasticGeometry.InducedConnections
+public import Kallenberg.StochasticGeometry.InducedMetrics
+public import Kallenberg.StochasticGeometry.InvariantDiffusions
+public import Kallenberg.StochasticGeometry.IsometricEmbeddings
+public import Kallenberg.StochasticGeometry.LocalCharacteristics
+public import Kallenberg.StochasticGeometry.ManifoldDiffusionData
+public import Kallenberg.StochasticGeometry.ManifoldFoundations
+public import Kallenberg.StochasticGeometry.ManifoldIntegrals
+public import Kallenberg.StochasticGeometry.MaximalDiffusions
+public import Kallenberg.StochasticGeometry.MetricCalculus
+public import Kallenberg.StochasticGeometry.MetricGeodesics
+public import Kallenberg.StochasticGeometry.MetricRateOperators
+public import Kallenberg.StochasticGeometry.ProcessChecks
+public import Kallenberg.StochasticGeometry.ProjectedCharacteristics
+public import Kallenberg.StochasticGeometry.ProjectionChecks
+public import Kallenberg.StochasticGeometry.RateProblemLaws
+public import Kallenberg.StochasticGeometry.RiemannianConnections
+public import Kallenberg.StochasticGeometry.SubmanifoldRateData
+public import Kallenberg.StochasticGeometry.TangentProjections
+public import Kallenberg.StochasticGeometry.TraceClocks
+public import Kallenberg.StochasticGeometry.VectorFieldsAndForms
+
+/-! # Stochastic differential geometry
+
+[kallenberg2021], Chapter 35 and Appendix 7. -/

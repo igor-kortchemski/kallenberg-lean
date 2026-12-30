@@ -55,7 +55,7 @@ theorem condLExp_iSup_of_monotone (h𝓕 : 𝓕 ≤ mΩ) {ξ : ℕ → Ω → �
   exact Kallenberg.Internal.Conditioning.condLExp_iSup_of_monotone h𝓕 hξ hmono
 
 /-- [kallenberg2021], Theorem 8.1(vi), self-adjointness, when the three products are integrable. The
-printed condition, on the expressions for the absolute values, implies it: see
+condition of the book, on the expressions for the absolute values, implies it: see
 `integral_mul_condExp_comm`. -/
 theorem integral_mul_condExp_comm_of_integrable (h𝓕 : 𝓕 ≤ mΩ) {ξ η : Ω → ℝ} (hξ : Integrable ξ P)
     (hη : Integrable η P) (hξη : Integrable (fun ω ↦ ξ ω * (P[η | 𝓕]) ω) P)

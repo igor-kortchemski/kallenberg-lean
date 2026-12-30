@@ -385,7 +385,7 @@ theorem exists_strictMono_diagonal_subsequence
 noncomputable def truncation (k : ℕ) {Ω : Type*} [MeasurableSpace Ω] (f : Ω → ℝ) : Ω → ℝ :=
   {ω | |f ω| ≤ (k : ℝ)}.indicator f
 
-@[fun_prop] theorem measurable_truncation {Ω : Type*} [MeasurableSpace Ω]
+@[local fun_prop] theorem measurable_truncation {Ω : Type*} [MeasurableSpace Ω]
     (k : ℕ) {f : Ω → ℝ} (hf : Measurable f) : Measurable (truncation k f) := by
   exact hf.indicator (measurableSet_le (continuous_abs.measurable.comp hf) measurable_const)
 

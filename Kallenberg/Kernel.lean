@@ -6,7 +6,9 @@ Authors: Igor Kortchemski
 module
 
 public import Kallenberg.Kernel.Basic
+public import Kallenberg.Kernel.DefinitionsSectionProduct
 public import Kallenberg.Kernel.Disintegration
+public import Kallenberg.Kernel.SectionProducts
 public import Kallenberg.Kernel.Supplements
 
 /-! # Kernels and disintegration

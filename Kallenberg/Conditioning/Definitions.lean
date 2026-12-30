@@ -36,8 +36,8 @@ noncomputable def condCov (𝓕 : MeasurableSpace Ω) {mΩ : MeasurableSpace Ω}
 
 /-- [kallenberg2021], before Theorem 8.9: `𝓕` and `𝓗` are conditionally independent given `𝓖`, by
 conditional probabilities of events. No assumption on the sample space, unlike `CondIndep`. Meant
-for σ-fields contained in the ambient one, which the statements assume: `condExp` is `0` otherwise.
--/
+for σ-fields contained in the ambient one, which the statements assume; `condExp` is `0` when `𝓖` is
+not. -/
 def CondIndepField (𝓖 𝓕 𝓗 : MeasurableSpace Ω) {mΩ : MeasurableSpace Ω} (P : Measure Ω) : Prop :=
   ∀ A B, MeasurableSet[𝓕] A → MeasurableSet[𝓗] B → P⟦A ∩ B | 𝓖⟧ =ᵐ[P] P⟦A | 𝓖⟧ * P⟦B | 𝓖⟧
 

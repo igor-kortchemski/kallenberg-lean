@@ -16,9 +16,10 @@ public import Kallenberg.Internal.LimitTheorems.ImportsStrongLaws
 
 [kallenberg2021], 5.23 to 5.33.
 
-Sequences are indexed from 0: `range n` contains the first `n` observations. For 5.32 and 5.33 a
-literal reading, without separability of the target, is written as a proposition; it is neither
-proved nor disproved here. The theorems assume a separable complete target. -/
+Sequences are indexed from 0: `range n` contains the first `n` observations. For 5.32 and 5.33 the
+literal reading, for a complete target that need not be separable, is also written as a proposition;
+it is neither proved nor disproved here. The theorems assume a nonempty separable complete target.
+-/
 
 @[expose] public section
 
@@ -33,8 +34,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
   (hind : iIndepFun X P) (hid : ∀ n, IdentDistrib (X n) (X 0) P P)
 include hX hind hid
 
-/-- [kallenberg2021], Theorem 5.23: for exponents below one, existence of a finite
-almost sure limit of the normalized sums is equivalent to a finite absolute moment. -/
+/-- [kallenberg2021], Theorem 5.23: for i.i.d. real variables and `0 < p < 1`, the sums
+`n^(-1/p) ∑_{k<n} X k` have almost surely a finite limit iff `E|X 0|^p < ∞`. -/
 theorem Kallenberg.marcinkiewiczZygmund_lt_one_iff (p : ℝ) (hp : 0 < p) (hp1 : p < 1) :
     (∀ᵐ ω ∂P, ∃ l : ℝ, Tendsto
       (fun n : ℕ ↦ (n : ℝ) ^ (-1 / p) * ∑ k ∈ Finset.range n, X k ω) atTop (𝓝 l)) ↔
@@ -46,7 +47,8 @@ theorem Kallenberg.marcinkiewiczZygmund_lt_one_iff (p : ℝ) (hp : 0 < p) (hp1 :
       hid hp hp1 hmoment] with ω hω
     exact ⟨0, hω⟩
 
-/-- [kallenberg2021], Theorem 5.23: below exponent one the almost sure limit is zero. -/
+/-- [kallenberg2021], Theorem 5.23: for i.i.d. real variables with `E|X 0|^p < ∞`, where
+`0 < p < 1`, the sums `n^(-1/p) ∑_{k<n} X k` converge almost surely to zero. -/
 theorem Kallenberg.marcinkiewiczZygmund_lt_one_limit (p : ℝ) (hp : 0 < p) (hp1 : p < 1)
     (hmoment : Integrable (fun ω ↦ |X 0 ω| ^ p) P) :
     ∀ᵐ ω ∂P, Tendsto
@@ -56,8 +58,8 @@ theorem Kallenberg.marcinkiewiczZygmund_lt_one_limit (p : ℝ) (hp : 0 < p) (hp1
   exact Kallenberg.Internal.LimitTheorems.ae_tendsto_rpow_neg_mul_sum_of_lt_one X hind hid hp hp1
     hmoment
 
-/-- [kallenberg2021], Theorem 5.23: at exponent one, almost sure convergence of
-sample averages is equivalent to integrability. -/
+/-- [kallenberg2021], Theorem 5.23: the averages of i.i.d. real variables have almost surely a
+finite limit iff the variables are integrable. -/
 theorem Kallenberg.strongLaw_one_iff :
     (∀ᵐ ω ∂P, ∃ l : ℝ, Tendsto
       (fun n : ℕ ↦ (n : ℝ)⁻¹ * ∑ k ∈ Finset.range n, X k ω) atTop (𝓝 l)) ↔
@@ -65,8 +67,8 @@ theorem Kallenberg.strongLaw_one_iff :
   exact ⟨Kallenberg.Internal.LimitTheorems.integrable_of_ae_tendsto_inv_mul_sum X hX hind hid,
     Kallenberg.Internal.LimitTheorems.ae_exists_tendsto_inv_mul_sum_of_integrable X hind hid⟩
 
-/-- [kallenberg2021], Theorem 5.23: the integrable sample averages converge almost
-surely to their common expectation. -/
+/-- [kallenberg2021], Theorem 5.23: the averages of integrable i.i.d. real variables converge almost
+surely to the common expectation. -/
 theorem Kallenberg.strongLaw_one_limit (hmoment : Integrable (X 0) P) :
     ∀ᵐ ω ∂P, Tendsto
       (fun n : ℕ ↦ (n : ℝ)⁻¹ * ∑ k ∈ Finset.range n, X k ω)
@@ -77,8 +79,9 @@ theorem Kallenberg.strongLaw_one_limit (hmoment : Integrable (X 0) P) :
   simpa [smul_eq_mul] using
     ProbabilityTheory.strong_law_ae X hmoment (fun _ _ h ↦ hind.indepFun h) hid
 
-/-- [kallenberg2021], Theorem 5.23: between exponents one and two, convergence
-holds exactly when the absolute moment is finite and the common mean is zero. -/
+/-- [kallenberg2021], Theorem 5.23: for i.i.d. real variables and `1 < p < 2`, the sums
+`n^(-1/p) ∑_{k<n} X k` have almost surely a finite limit iff `E|X 0|^p < ∞` and the common mean is
+zero. -/
 theorem Kallenberg.marcinkiewiczZygmund_gt_one_iff (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
     (∀ᵐ ω ∂P, ∃ l : ℝ, Tendsto
       (fun n : ℕ ↦ (n : ℝ) ^ (-1 / p) * ∑ k ∈ Finset.range n, X k ω) atTop (𝓝 l)) ↔
@@ -94,8 +97,8 @@ theorem Kallenberg.marcinkiewiczZygmund_gt_one_iff (p : ℝ) (hp1 : 1 < p) (hp2 
       hid hp1 hp2 hmoment hmean] with ω hω
     exact ⟨0, hω⟩
 
-/-- [kallenberg2021], Theorem 5.23: above exponent one, the centered normalized
-sums converge almost surely to zero. -/
+/-- [kallenberg2021], Theorem 5.23: for i.i.d. real variables with mean zero and `E|X 0|^p < ∞`,
+where `1 < p < 2`, the sums `n^(-1/p) ∑_{k<n} X k` converge almost surely to zero. -/
 theorem Kallenberg.marcinkiewiczZygmund_gt_one_limit (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2)
     (hmoment : Integrable (fun ω ↦ |X 0 ω| ^ p) P) (hmean : (∫ ω, X 0 ω ∂P) = 0) :
     ∀ᵐ ω ∂P, Tendsto
@@ -543,16 +546,13 @@ theorem Kallenberg.skorohodDudley
 
 end Coupling
 
-section RepresentationOfLimits
-variable {S : Type u} [MetricSpace S] [MeasurableSpace S] [BorelSpace S] [CompleteSpace S]
-  {U : Type v} [MeasurableSpace U]
-  (f : ℕ → U × ProbabilityMeasure U → S) (hf : ∀ n, Measurable (f n))
-include hf
-
 /-- [kallenberg2021], Proposition 5.32, literal reading, as a proposition, neither proved nor
 disproved here: a measurable set of laws detects convergence in probability and supports a universal
-selector, without separability of the target and without joint measurability of that selector. -/
-def Kallenberg.RepresentationOfLimitsForArbitraryTarget : Prop :=
+selector. The target is a complete metric space with its Borel σ-field; it need not be separable,
+and the selector need not be jointly measurable. -/
+def Kallenberg.RepresentationOfLimitsForArbitraryTarget {S : Type u} [MetricSpace S]
+    [MeasurableSpace S] [BorelSpace S] [CompleteSpace S] {U : Type v} [MeasurableSpace U]
+    (f : ℕ → U × ProbabilityMeasure U → S) (_hf : ∀ n, Measurable (f n)) : Prop :=
     ∃ A : Set (ProbabilityMeasure U), MeasurableSet A ∧
       ∃ g : U × A → S,
         ∀ (Ω : Type w) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
@@ -562,6 +562,12 @@ def Kallenberg.RepresentationOfLimitsForArbitraryTarget : Prop :=
           (∀ h : μ ∈ A, Measurable (fun ω ↦ g (ξ ω, ⟨μ, h⟩)) ∧
             TendstoInMeasure P (fun n ω ↦ f n (ξ ω, μ)) atTop
               (fun ω ↦ g (ξ ω, ⟨μ, h⟩)))
+
+section RepresentationOfLimits
+variable {S : Type u} [MetricSpace S] [MeasurableSpace S] [BorelSpace S] [CompleteSpace S]
+  {U : Type v} [MeasurableSpace U]
+  (f : ℕ → U × ProbabilityMeasure U → S) (hf : ∀ n, Measurable (f n))
+include hf
 
 /-- [kallenberg2021], Proposition 5.32, modified statement: in a nonempty separable complete target
 the selector is measurable on the product with the convergence domain, using the evaluation
@@ -668,22 +674,26 @@ theorem Kallenberg.representationOfLimits [SeparableSpace S] [Nonempty S] :
     exact (Measure.map_apply hξ (hsets n)).symm
 end RepresentationOfLimits
 
+/-- [kallenberg2021], Corollary 5.33, literal reading, as a proposition, neither proved nor
+disproved here: the parameters admitting a probability limit form a measurable set and have a
+jointly measurable limit process. The target is a complete metric space with its Borel σ-field; it
+need not be separable. -/
+def Kallenberg.StrickerYorForArbitraryTarget {S : Type*} [MetricSpace S] [MeasurableSpace S]
+    [BorelSpace S] [CompleteSpace S] {T Ω : Type*} [MeasurableSpace T] [MeasurableSpace Ω]
+    {P : Measure Ω} [IsProbabilityMeasure P] (X : ℕ → T × Ω → S)
+    (_hX : ∀ n, Measurable (X n)) : Prop :=
+    ∃ A : Set T, MeasurableSet A ∧ ∃ Y : A × Ω → S, Measurable Y ∧
+      (∀ t : T, (∃ η : Ω → S, Measurable η ∧
+        TendstoInMeasure P (fun n ω ↦ X n (t, ω)) atTop η) ↔ t ∈ A) ∧
+      (∀ t : A, TendstoInMeasure P (fun n ω ↦ X n (t, ω)) atTop
+        (fun ω ↦ Y (t, ω)))
+
 section ProcessLimits
 variable {S : Type*} [MetricSpace S] [MeasurableSpace S] [BorelSpace S] [CompleteSpace S]
   {T Ω : Type*} [MeasurableSpace T] [MeasurableSpace Ω]
   {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → T × Ω → S) (hX : ∀ n, Measurable (X n))
 include hX
-
-/-- [kallenberg2021], Corollary 5.33, literal reading, as a proposition, neither proved nor
-disproved here: the parameters admitting a probability limit form a measurable set and have a
-jointly measurable limit process, without separability of the target. -/
-def Kallenberg.StrickerYorForArbitraryTarget : Prop :=
-    ∃ A : Set T, MeasurableSet A ∧ ∃ Y : A × Ω → S, Measurable Y ∧
-      (∀ t : T, (∃ η : Ω → S, Measurable η ∧
-        TendstoInMeasure P (fun n ω ↦ X n (t, ω)) atTop η) ↔ t ∈ A) ∧
-      (∀ t : A, TendstoInMeasure P (fun n ω ↦ X n (t, ω)) atTop
-        (fun ω ↦ Y (t, ω)))
 
 /-- [kallenberg2021], Corollary 5.33, modified statement: for a nonempty separable complete target,
 probability limits have a jointly measurable selector on precisely the measurable convergence
