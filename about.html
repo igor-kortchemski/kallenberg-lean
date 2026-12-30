@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></meta><meta name="viewport" content="width=device-width, initial-scale=1"></meta><link rel="stylesheet" href="./style.css"></link><link rel="icon" href="./favicon.svg"></link><link rel="mask-icon" href="./favicon.svg" color="#000000"></link><title>About these texts</title><script defer="true" src="./mathjax-config.js"></script><script>const SITE_ROOT="./";</script><script type="module" src="./search.js"></script><script>(function () {
+  var theme = localStorage.getItem("theme");
+  if (theme === "dark" || theme === "light") document.documentElement.setAttribute("data-theme", theme);
+  if (localStorage.getItem("kallenberg-menu") === "hidden") document.documentElement.setAttribute("data-menu", "hidden");
+})();</script><script type="module" src="./color-scheme.js"></script><link rel="stylesheet" href="./site.css"></link></head><body class="with-menu"><input id="nav_toggle" type="checkbox" autocomplete="off" tabindex="-1" aria-hidden="true"></input><header><div class="where"><button type="button" id="menu_button" aria-expanded="false" aria-controls="menu">≡ Contents</button>
+<a href="./">All chapters</a></div><p class="title"><span class="page">About these texts</span><span class="here"></span></p><form id="search_form" role="search" action="./search.html"><input type="search"
+name="q" autocomplete="off" placeholder="7.5, Skorohod, coupling…" aria-label="Find a result, a notion or a Lean name"></form></header><main class="site"><a id="top"></a><h1>About these texts</h1>
+<h2>The book and these pages</h2>
+<p>The library formalizes results of the book. Their numbers, their order and the chapter titles are those of
+its third edition; the short descriptions of the results are those of this project. The text of the book is
+not reproduced. AI models wrote the English texts from the Lean: the statements from the Lean statements, the
+accounts of the proofs from the Lean proofs. Other AI models then compared them with the book, to find where
+their meaning differs, and the texts were corrected. The remarks on the differences from the book, and the
+sentences that compare the two proofs, describe the book in the words of this project. These pages are meant
+to be read beside the book and do not replace it.</p>
+<h2>Statements</h2>
+<p>Under each statement in English, <em>Lean</em> opens the Lean statement. From Chapter 14 on,
+<em>Notions</em> opens the definitions of the notions used, also collected in a <a href="./glossary.html">glossary</a>. A row without an English text has no declaration: that form of the result is not covered. Some
+Lean statements only ask a random element to be almost surely equal to a measurable map: the English
+texts usually do not mention it.</p>
+<h2>Proofs</h2>
+<p>For the covered results of Chapters 1 to 35 and of the appendices, the line <em>Proof</em> says how the Lean proof compares with the
+proof in the book, and opens an account of the Lean proof in English. A <em>proof idea</em> gives the
+argument only; a <em>proof summary</em> gives the steps, without the routine details. A longer account opens
+as the list of its steps, each of which opens in turn, with its Lean. When the proof is
+a theorem of Mathlib, the account also says how Mathlib proves it, unless a sentence is enough. The models
+that wrote these accounts did not have the book; other models checked them against the Lean. Lean verifies
+the proofs, not these texts, which may contain errors.</p>
+<h2 id="coverage">What is covered</h2>
+<p>Of the 917 numbered results of these chapters and of the appendices, 757 are covered in full,
+52 in part, and 108 have a counterexample; the
+<a href="https://github.com/igor-kortchemski/kallenberg-lean#what-is-covered">README</a> gives the numbers by chapter, and the <a href="./search.html">search
+page</a> lists the results by coverage.</p>
+<p><strong>In full</strong>: every part is proved, as stated or more generally. <strong>In part</strong>:
+some part is missing, or proved in a special case or a modified form. <strong>With a
+counterexample</strong>: some part, in the reading that the entry describes, has a counterexample in
+Lean. It concerns that reading only, and is not a claim about what the author meant (see
+<a href="./guide.html#two-readings-of-a-statement">two readings of a statement</a>).</p>
+<h2 id="errors">Errors</h2>
+<p>Reports of errors are welcome. The link under each result opens one on GitHub, with the number of the
+result already written; it needs a GitHub account, and everyone can read the reports.</p></main><nav class="nav menu" id="menu" aria-label="Chapters"><div class="top"><h3>Chapters</h3><button type="button" id="menu_hide">‹ Hide</button></div><ol><li><a href="./chapter-1.html"><span>1</span> Sets and functions, measures and integration</a></li><li><a href="./chapter-2.html"><span>2</span> Measure extension and decomposition</a></li><li><a href="./chapter-3.html"><span>3</span> Kernels, disintegration, and invariance</a></li><li><a href="./chapter-4.html"><span>4</span> Processes, distributions, and independence</a></li><li><a href="./chapter-5.html"><span>5</span> Random sequences, series, and averages</a></li><li><a href="./chapter-6.html"><span>6</span> Gaussian and Poisson convergence</a></li><li><a href="./chapter-7.html"><span>7</span> Infinite divisibility and general null arrays</a></li><li><a href="./chapter-8.html"><span>8</span> Conditioning and disintegration</a></li><li><a href="./chapter-9.html"><span>9</span> Optional times and martingales</a></li><li><a href="./chapter-10.html"><span>10</span> Predictability and compensation</a></li><li><a href="./chapter-11.html"><span>11</span> Markov properties and discrete-time chains</a></li><li><a href="./chapter-12.html"><span>12</span> Random walks and renewal processes</a></li><li><a href="./chapter-13.html"><span>13</span> Jump-type chains and branching processes</a></li><li><a href="./chapter-14.html"><span>14</span> Gaussian processes and Brownian motion</a></li><li><a href="./chapter-15.html"><span>15</span> Poisson and related processes</a></li><li><a href="./chapter-16.html"><span>16</span> Independent-increment and Lévy processes</a></li><li><a href="./chapter-17.html"><span>17</span> Feller processes and semi-groups</a></li><li><a href="./chapter-18.html"><span>18</span> Itô integration and quadratic variation</a></li><li><a href="./chapter-19.html"><span>19</span> Continuous martingales and Brownian motion</a></li><li><a href="./chapter-20.html"><span>20</span> Semi-martingales and stochastic integration</a></li><li><a href="./chapter-21.html"><span>21</span> Malliavin calculus</a></li><li><a href="./chapter-22.html"><span>22</span> Skorohod embedding and functional convergence</a></li><li><a href="./chapter-23.html"><span>23</span> Convergence in distribution</a></li><li><a href="./chapter-24.html"><span>24</span> Large deviations</a></li><li><a href="./chapter-25.html"><span>25</span> Stationary processes and ergodic theory</a></li><li><a href="./chapter-26.html"><span>26</span> Ergodic properties of Markov processes</a></li><li><a href="./chapter-27.html"><span>27</span> Symmetric distributions and predictable maps</a></li><li><a href="./chapter-28.html"><span>28</span> Multi-variate arrays and symmetries</a></li><li><a href="./chapter-29.html"><span>29</span> Local time, excursions, and additive functionals</a></li><li><a href="./chapter-30.html"><span>30</span> Random measures, smoothing and scattering</a></li><li><a href="./chapter-31.html"><span>31</span> Palm and Gibbs kernels, local approximation</a></li><li><a href="./chapter-32.html"><span>32</span> Stochastic equations and martingale problems</a></li><li><a href="./chapter-33.html"><span>33</span> One-dimensional SDEs and diffusions</a></li><li><a href="./chapter-34.html"><span>34</span> PDE connections and potential theory</a></li><li><a href="./chapter-35.html"><span>35</span> Stochastic differential geometry</a></li><li><a href="./appendices.html"><span>A</span> Appendices A1 to A7</a></li></ol>
+<h3>Library 1.0.0</h3><ul><li><a href="./about.html">About these texts</a></li>
+<li><a href="./guide.html">How the mathematics is written</a></li><li><a href="./glossary.html">Glossary</a></li>
+<li><a href="./Kallenberg.html">Lean modules</a></li><li><a href="https://github.com/igor-kortchemski/kallenberg-lean">Source code</a></li></ul>
+<div id="settings" hidden="hidden"><h3>Color scheme</h3><form id="color-theme-switcher"><label for="color-theme-dark"><input type="radio" name="color_theme" id="color-theme-dark" value="dark" autocomplete="off"></input>dark</label><label for="color-theme-system"><input type="radio" name="color_theme" id="color-theme-system" value="system" autocomplete="off"></input>system</label><label for="color-theme-light"><input type="radio" name="color_theme" id="color-theme-light" value="light" autocomplete="off"></input>light</label></form></div></nav><div id="shade"></div><script
+src="./results.js"></script><script src="./formulas.js"></script></body></html>

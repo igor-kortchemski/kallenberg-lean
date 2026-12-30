@@ -1,7 +1,5 @@
 /* Result index and guide, in the frame and with the colours of doc-gen4's style.css. */
 main.site {
-    --rule: color-mix(in srgb, var(--text-color) 18%, transparent);
-    --muted: color-mix(in srgb, var(--text-color) 68%, var(--body-bg));
     padding-inline: 1ex;
     margin-bottom: 6rem;
     overflow-wrap: break-word;
@@ -10,45 +8,102 @@ main.site {
 .site h2 { font-size: 1.3em; margin-top: 2em; text-wrap: balance; }
 .site [id] { scroll-margin-top: var(--fragment-offset); }
 .site .note { color: var(--muted); }
-.site .chapters { columns: 23em; column-gap: 2em; list-style: none; margin: 1.6em 0; padding: 0; }
-.site .chapters li { break-inside: avoid; margin: 0 0 0.35em; }
+.site .aside { color: var(--muted); font-size: 0.94em; }
+.site .chapters { columns: 23em; column-gap: 2.5em; list-style: none; margin: 1.6em 0; padding: 0; }
+.site .chapters li { display: flex; gap: 1em; justify-content: space-between; break-inside: avoid; margin: 0 0 0.4em; }
+.site .chapters .count { color: var(--muted); font-size: 0.85em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.site .turn { display: flex; flex-wrap: wrap; gap: 0.3em 1em; justify-content: space-between; font-size: 0.94em; }
+.site article + .turn { border-top: 1px solid var(--rule); margin-top: 0; padding-top: 1.2em; }
 .site table { border-collapse: collapse; font-size: 0.9em; }
 .site th, .site td { border-bottom: 1px solid var(--rule); padding: 0.35em 0.7em; }
 .site th { text-align: left; vertical-align: bottom; }
 .site td { font-variant-numeric: tabular-nums; }
 .site code { font-size: 0.86em; }
 
-.filter {
-    position: sticky;
-    top: var(--header-height);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em 1.2em;
-    align-items: baseline;
-    background: var(--body-bg);
-    border-bottom: 1px solid var(--rule);
-    padding: 0.7em 0;
-    margin-top: 2em;
+/* The header, the menu, the search. On a wide screen the menu is a panel at the left edge with a button to hide it, and the
+   text takes the room at its right; once it is hidden, a button of the header brings it back. On a narrow screen this
+   button slides it over the page, which stays in sight under #shade. */
+header .where { display: flex; align-items: center; gap: 0.8em; white-space: nowrap; }
+header .where a { color: inherit; }
+.with-menu header { gap: 0.8em; }
+header .title { color: gray; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+header .here:not(:empty)::before { content: " › "; }
+#menu_button, #menu_hide { font-size: 0.94em; padding: 0.3em 0.6em; color: inherit; background: var(--hamburger-bg-color); border: 1px solid var(--hamburger-border-color); cursor: pointer; }
+#menu_button[aria-expanded="true"] { background: var(--hamburger-active-color); }
+#shade { display: none; }
+body > .menu { top: var(--header-height); bottom: 0; left: 0; height: auto; max-width: none; margin: 0; padding: 0 1em 3em; font-size: 0.86rem; background: var(--header-bg); border-right: 1px solid var(--rule); overflow-wrap: break-word; }
+.menu .top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1em; margin: 0 -1em 0.3em; padding: 0.7em 1em; background: inherit; }
+.menu .top h3 { margin: 0; }
+#menu_hide { font-size: 1em; white-space: nowrap; }
+#menu_hide:hover, #menu_button:hover { border-color: var(--muted); }
+.menu h3 { margin: 1em 0 0.4em; }
+.menu p { margin: 0; }
+.menu ol, .menu ul { list-style: none; margin: 0; padding: 0; }
+.menu ol a, .menu ul a { display: block; padding: 0.22em 0.4em; text-decoration: none; }
+.menu ol a { color: inherit; border-left: 2px solid transparent; }
+.menu ol a span { color: var(--link-color); font-variant-numeric: tabular-nums; margin-right: 0.3em; }
+.menu ol a.open { opacity: 0.6; }
+.menu a:hover { text-decoration: underline; }
+.menu ol a[aria-current] { border-left-color: var(--structure-and-inductive-color); background: color-mix(in srgb, var(--text-color) 7%, transparent); }
+@media screen and (min-width: 1000.02px) {
+    html:not([data-menu="hidden"]) header .here { display: none; }
+    .with-menu {
+        --menu: clamp(14rem, 21vw, 20rem);
+        --side: max(1.5rem, calc((100vw - var(--menu) - 61rem) / 2)); /* the text in the middle of the room that is left */
+    }
+    body > .menu { width: var(--menu); }
+    .with-menu > main.site { margin-left: calc(var(--menu) + var(--side)); margin-right: 1.2rem; max-width: 60rem; }
+    html:not([data-menu="hidden"]) #menu_button { display: none; }
+    [data-menu="hidden"] body > .menu { display: none; }
+    [data-menu="hidden"] .with-menu > main.site { margin-left: auto; margin-right: auto; }
 }
-.filter input { width: 15em; }
-.filter input, .filter select { font-size: 1em; padding: 0.2em 0.4em; }
-.filter output { color: var(--muted); }
+@media screen and (max-width: 1000px) {
+    body > .menu { z-index: 2; width: min(22rem, calc(100vw - 3.5rem)); font-size: 1em; overscroll-behavior: contain; }
+    #nav_toggle:checked ~ main.site { visibility: visible; }
+    #nav_toggle:checked ~ #shade { display: block; position: fixed; z-index: 1; top: var(--header-height); right: 0; bottom: 0; left: 0; background: rgb(0 0 0 / 0.35); touch-action: none; }
+}
+@media screen and (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    body > .menu { animation: menu-in 0.2s ease-out; }
+    #shade { animation: shade-in 0.2s ease-out; }
+}
+@keyframes menu-in { from { transform: translateX(-100%); } }
+@keyframes shade-in { from { opacity: 0; } }
+.home { max-width: 60rem; margin-top: 2em; margin-bottom: 4em; }
+.home #settings { border-top: 1px solid var(--rule); margin-top: 2em; }
+main.site { container-type: inline-size; }
+.site .letters a { display: inline-block; padding: 0 0.25em; }
+#all_proofs { font-size: 0.94em; margin-left: 0.6em; padding: 0.15em 0.6em; color: inherit; background: none; border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; }
+#all_proofs:hover { border-color: var(--muted); }
 
-section.chapter[hidden], article.result[hidden] { display: none; }
-.chapter [id], section.chapter > h2 { scroll-margin-top: calc(var(--header-height) + 5.5em); }
-.result { border-top: 1px solid var(--rule); padding: 0.8em 0; scroll-margin-top: calc(var(--header-height) + 5.5em); }
+.site #search_form { display: flex; flex-wrap: wrap; gap: 0.6em 1em; margin: 1.4em 0; max-width: 46em; }
+.site #search_form input { flex: 1 1 15em; width: auto; }
+.site #search_form input, .site #search_form select, .site #search_form button { display: inline-block; font-size: 1em; padding: 0.35em 0.6em; }
+.site .found { left: 0; right: auto; width: 100%; }
+
+/* A statement, with its proof, shown beside a reference to it. */
+.preview { position: absolute; z-index: 3; width: min(44em, calc(100vw - 16px)); overflow: auto; overscroll-behavior: contain; background: var(--body-bg); border: 1px solid var(--rule) !important; box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); padding: 0 1em 0.8em !important; font-size: 0.94em; overflow-wrap: break-word; }
+.preview.above { transform: translateY(-100%); }
+.preview .tools { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; margin: 0 -1em 0.2em; padding: 0.3em 0.6em 0.3em 1em; background: var(--body-bg); font-size: 0.94em; color: var(--muted); }
+.preview .tools button { font-size: 1em; color: var(--link-color); background: none; border: none; padding: 0; cursor: pointer; }
+.preview .tools .way > * + *::before { content: " › "; color: var(--muted); }
+.preview .tools .close { font-size: 1.4em; line-height: 1; color: inherit; padding: 0.1em 0.4em; }
+
+.notice { position: fixed; z-index: 4; bottom: 0; left: 0; right: 0; margin: 0; padding: 0.6em 1em; text-align: center; background: var(--header-bg); border-top: 1px solid var(--rule); }
+
+.site .result { scroll-margin-top: var(--fragment-offset); }
+.result { border-top: 1px solid var(--rule); padding: 0.8em 0; }
 .result h3 { font-size: 1em; margin: 0 0 0.4em; }
 .result h3 .self { color: inherit; text-decoration: none; font-weight: bold; }
 .result h3 .self:hover { text-decoration: underline; }
 .result:target h3 .self { background: color-mix(in srgb, var(--structure-and-inductive-color) 45%, transparent); }
 .result .status { color: var(--muted); font-size: 0.85em; white-space: nowrap; }
-.result .status::before { content: "● "; color: var(--theorem-color); }
-.result .status.part::before { content: "◐ "; color: var(--structure-and-inductive-color); }
-.result .status.counterexample::before { content: "✕ "; color: inherit; }
-.result .status.open::before { content: "○ "; color: inherit; }
 .result dl { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0.45em 1em; margin: 0; font-size: 0.94em; }
 .result dt { color: var(--muted); }
 .result dt .part { color: var(--text-color); }
+.result dt .self { color: inherit; text-decoration: none; }
+.result dt .self:hover { text-decoration: underline; }
+.result dt .self:target { background: color-mix(in srgb, var(--structure-and-inductive-color) 45%, transparent); }
+.result dt .self { scroll-margin-top: var(--fragment-offset); }
 .result dd { margin: 0; }
 .result dd ul { list-style: none; margin: 0; padding: 0; }
 .result dd p { margin: 0.15em 0 0; }
@@ -57,14 +112,55 @@ section.chapter[hidden], article.result[hidden] { display: none; }
 .result .setting { font-size: 1em; margin: 0.2em 0 0.8em; }
 .result .english p { margin: 0 0 0.5em; }
 .result .english mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; margin: 0.6em 0; }
+.site mjx-container.wide, .preview mjx-container.wide { display: block; overflow-x: auto; overflow-y: hidden; }
+.result .notions > summary { cursor: pointer; max-width: 46em; }
+.result .notions > summary:hover { color: var(--muted); }
+.result .notions li { margin: 0.6em 0; }
+.result .notions li > .english { margin-top: 0.15em; }
+.notion .remark { color: var(--muted); font-size: 0.9em; }
 .result .lean summary { cursor: pointer; color: var(--muted); width: max-content; }
 .result .lean summary:hover { color: var(--text-color); }
 .result .lean li { margin: 0.5em 0 0.9em; }
-.result .lean pre, .result .lean .decl_header { margin: 0.35em 0 0; padding: 0.5em 0.7em; border-left: 2px solid var(--rule); overflow-x: auto; }
+.result .lean li.shown > a:first-child { display: none; }
+.result .lean .notation { margin: 0.5em 0; max-width: 46em; }
+.result .lean .notation[open] { border-bottom: 1px solid var(--rule); }
+.result .lean .notation li { margin: 0.3em 0; }
+.result .lean .decl_header .impl_arg { opacity: 1; }
+.result .lean pre, .result .lean .decl_header { margin: 0.35em 0 0; padding: 0.5em 0.7em; text-indent: 0; border-left: 2px solid var(--rule); overflow-x: auto; }
+.result .proof > summary { cursor: pointer; width: max-content; max-width: 100%; }
+.result .proof > summary:hover { color: var(--muted); }
+.result .proof > .english { margin-top: 0.6em; }
+.result .proof h4 { font-size: 1em; font-style: italic; font-weight: normal; margin: 1em 0 0.3em; }
+.result .step { margin: 0.35em 0; }
+.result .step > summary { cursor: pointer; }
+.result .step > summary:hover { color: var(--muted); }
+.result .step[open] > summary { font-weight: bold; }
+.result .step > .text { margin: 0.3em 0 0.9em; padding-left: 1.1em; }
+.result .all_steps { font: inherit; font-size: 0.9em; color: var(--link-color); background: none; border: none; padding: 0; margin: 0 0 0.3em; cursor: pointer; }
+.result .proof .comparison { color: var(--muted); margin: 0.8em 0; padding-left: 0.8em; border-left: 2px solid var(--rule); }
+.result .proof .comparison p { margin: 0; }
+.result .proof .lean ol { margin: 0.3em 0 0; padding-left: 1.6em; }
+.result .proof .lean li { margin: 0.25em 0; }
+.result .proof .lean li.plain { list-style: none; margin-left: -1.6em; }
+.result .report { margin: 0.5em 0 0; font-size: 0.8em; text-align: right; }
+.result .report a { color: var(--muted); text-decoration: none; }
+.result .report a:hover, .result .report a:focus-visible { text-decoration: underline; }
 .result .origin { color: var(--muted); font-size: 0.85em; }
-@media screen and (max-width: 700px) {
+@container (max-width: 42rem) {
     .result dl { grid-template-columns: minmax(0, 1fr); gap: 0.1em; }
     .result dd { margin-bottom: 0.6em; }
-    .filter { position: static; }
-    .chapter [id], section.chapter > h2, .result { scroll-margin-top: var(--fragment-offset); }
+}
+@media screen and (min-width: 700.02px) {
+    .menu .up { display: none; } /* it is in the header */
+}
+@media screen and (max-width: 700px) {
+    .preview dl { grid-template-columns: minmax(0, 1fr); gap: 0.1em; }
+    .preview { position: fixed; left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; max-height: 65vh !important; transform: none !important; border-width: 1px 0 0 !important; }
+    header .where a { display: none; }
+    header .title:has(.here:not(:empty)) { flex: none; } /* only the number, for lack of room */
+    header .title:has(.here:not(:empty)) .page { display: none; }
+    header .here:not(:empty)::before { content: none; }
+}
+@media print {
+    header, .nav, .turn, .preview, .notice, .report, .all_steps, #all_proofs, #settings, .site #search_form { display: none !important; }
 }
