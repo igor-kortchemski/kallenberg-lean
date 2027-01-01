@@ -1,5 +1,80 @@
 # Changelog
 
+## 1.1.0 (1 January 2027)
+
+For Lean `v4.35.0` and Mathlib `v4.35.0`, as version 1.0.0. No declaration was renamed or removed, and
+no statement of version 1.0.0 changed.
+
+There are 63 new theorems and 3 new definitions.
+
+- Theorems on results of the book.
+  - 1.30 (ii): for an s-finite invariant measure, the two convolution integrals are equal at every point
+    (`MeasureTheory.lintegral_sub_mul_eq_lintegral_mul_sub`).
+  - 3.15 (iv): an equivariant kernel that is jointly σ-finite is s-finite
+    (`ProbabilityTheory.Kernel.IsJointlySigmaFinite.isSFiniteKernel_of_isEquivariant`), so that this
+    need not be assumed.
+  - 13.9: if the diagonal of the state space is measurable, every rate kernel is a rate kernel with an
+    optional first jump (`Kallenberg.hasOptionalRateKernel_of_hasRateKernel_of_measurableEq`). Version
+    1.0.0 had this for standard Borel spaces.
+  - 13.9: on every measurable space the semigroup of a pure jump process is continuously
+    differentiable in time at bounded measurable functions, and a finite measure gives the derivative
+    (`Kallenberg.existsUnique_isFiniteMeasure_hasDerivWithinAt_semigroup`, in the new module
+    `Kallenberg.JumpProcess.SemigroupDifferentiability`). Equation (6), and the measurability of this
+    measure in the initial state, are not claimed.
+  - 21.16: when `L²(μ)` has dimension at most one, the divergence domain and the Sobolev domain of
+    processes are equal
+    (`Kallenberg.exists_memMalliavinSobolevProcess_of_hasDivergence_of_forall_disjoint`).
+  - 25.25: two theorems give almost sure couplings of the shifted processes when the shifts need not be
+    jointly measurable, in the new module `Kallenberg.ErgodicTheory.PathwiseShiftCoupling`. The
+    processes agree from times that may be later, by the same random delay, than the given ones.
+- Counterexamples. Each one concerns the reading described in its comment and in the result index, and
+  the comment names the theorem that holds.
+  - 15.10: without independence between the fixed sites and the Poisson part, an extended Poisson
+    process need not have independent increments
+    (`Kallenberg.not_forall_hasIndepMarkedMasses_of_isExtendedPoissonProcessWithoutIndepOfComplement`).
+  - `Kallenberg.Counterexamples.ReferenceMeasures`: 1.30, 2.20, 3.2, 4.25, 5.32 and 5.33. The
+    propositions `Kallenberg.RepresentationOfLimitsForArbitraryTarget` (5.32) and
+    `Kallenberg.StrickerYorForArbitraryTarget` (5.33), which version 1.0.0 only stated, fail for some
+    complete metric spaces that are not separable.
+  - `Kallenberg.Counterexamples.DegenerateCases`: 3.4, 3.14, 9.1, 15.13, 16.13, 28.3, 31.2 and 31.5.
+  - `Kallenberg.Counterexamples.IncrementArrays`: 6.13, 7.7, 16.8, 16.17 and 30.14.
+  - `Kallenberg.Counterexamples.JumpSemigroups`: 10.24, 10.25, 13.3, 13.8, 17.25 and 17.28.
+  - `Kallenberg.Counterexamples.RenewalShifts`: 12.19, 12.20 and 12.21, most of them for the
+    shifts to the right.
+  - `Kallenberg.Counterexamples.PathFunctionals`: 19.9, 19.10, 21.31, 22.12, 24.14, 33.9 and 34.1.
+  - `Kallenberg.Counterexamples.AveragesAndRotations`: 25.8 and 27.15.
+- The three definitions are used by these counterexamples:
+  `ProbabilityTheory.IsRightShiftStationaryOnHalfLine`, `Kallenberg.IsTailDiscountedCompensator` and
+  `ProbabilityTheory.IsConditionalBrownianBridge`.
+- The [result index](docs/RESULT_INDEX.md), after a review of the modified statements and with the new
+  theorems.
+  - 3.4, 5.32, 5.33, 6.13, 7.7, 12.19, 12.20, 12.21, 15.13, 16.13, 28.3, 31.2 and 31.5 now have a
+    counterexample for the reading displayed there. So do other parts of 33.9 and of some results that
+    already had one. Theorems for modified statements are listed beside them.
+  - 4.6, 13.10, 15.1, 16.20, 17.21, 18.13 and 30.8 are now listed as more general than the book's
+    statement, in the parts concerned.
+  - 15.12 (iv) has the same statement as the book: the zero process is the case of rate zero.
+  - 25.26, 27.3, 30.1, 30.8 and 32.16 (i) have no counterexample any more. The examples are mentioned in
+    the remarks: the one for 30.1 has infinite row sums, and the others have a probability space without
+    the extra randomness that the book assumes from Theorem 8.17 on.
+  - 35.25 has a counterexample for the reading in which the increments are independent of the past of the
+    process itself and the local rates are taken in a larger filtration. The theorem, with one
+    filtration for both, is now listed as a modified statement, and so are the uniqueness and the converse
+    in 16.3 (ii) and the decomposition in A4.5 (i).
+- The descriptions of some theorems in the modules are more precise, for 3.11, 3.15, 5.32, 5.33, 13.8,
+  15.12, 15.13, 21.31, 23.14, 26.10, 28.8, 31.9 and 35.24.
+- The list of [suggested corrections](docs/SUGGESTED_CORRECTIONS.md) was reviewed. It has 520 entries.
+  - In version 1.0.0, the entry on Lemma 35.3 (ii) and Corollary 35.17 (ii) described the drift of the
+    projected process wrongly: a projection onto the tangent space was missing. The entry now gives the
+    formula. The Lean theorems and the web site were right.
+  - In version 1.0.0, the entries on 3.19, 13.9, 15.17, 23.11, 25.8, 30.2, 30.3 and 34.2 claimed too
+    much. They are now more precise.
+  - The entry on Corollary 30.8 was removed. Just before Theorem 8.17 the book assumes that the probability
+    space carries any extra randomness that is needed, and this covers the corollary.
+  - Entries that overlapped are merged, and others are more precise.
+- On the web site, the statements in English, the remarks and the accounts of the proofs follow these
+  changes.
+
 ## 1.0.0 (30 December 2026)
 
 For Lean `v4.35.0` and Mathlib `v4.35.0`, as version 0.1.0.

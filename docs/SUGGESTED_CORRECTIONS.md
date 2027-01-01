@@ -4,7 +4,7 @@ These suggestions came up during the Lean formalization of the book, with the he
 
 The same list as a [PDF](SUGGESTED_CORRECTIONS.pdf).
 
-526 suggestions: 176 on statements and definitions, 177 on proofs, 89 on exercises, and 84 misprints and references.
+520 suggestions: 172 on statements and definitions, 176 on proofs, 89 on exercises, and 83 misprints and references.
 
 ## Statements and definitions
 
@@ -46,6 +46,12 @@ In Lemma 2.20 require symmetry of the candidate factorial measures for character
 
 **Checked in Lean:** [`MeasureTheory.Measure.eq_factorialOfAtoms_of_generating_identity`](../Kallenberg/Measure/Definitions.lean).
 
+### Lemma 3.2 (pp. 57, 58)
+
+In (vi), $`\mathcal M_S`$ should be $`\mathcal M_T`$: the measure argument of $`h`$ is a measure on $`T`$. In (iv), the kernels $`\mu_n`$ should be mutually singular in the sense that they are supported by disjoint measurable sets $`B_n\subset S\times T`$, as the proof uses; on general measurable spaces it is not enough that the measures $`\mu_n(s,\cdot)`$ are mutually singular for each $`s`$.
+
+**Checked in Lean:** [`ProbabilityTheory.Kernel.IsUniformlySigmaFinite.isJointlySigmaFinite_and_exists_normalizing_density`](../Kallenberg/Kernel/Disintegration.lean), [`ProbabilityTheory.Kernel.isJointlySigmaFinite_iff_exists_sum_disjoint_carriers`](../Kallenberg/Kernel/Disintegration.lean).
+
 ### Lemma 3.3 (pp. 58, 59)
 
 (iii)–(iv): associativity of ordinary composition needs composable kernels. For the fully dependent kernels $`\mu: S\to T`$, $`\nu: S\times T\to U`$, $`\rho: S\times T\times U\to V`$, the composition $`\mu\nu`$ forgets the $`T`$-coordinate, so $`(\mu\nu)\rho`$ is not defined as printed: retain $`T`$ until the final projection. In the first hat identity, use the fibrewise lift $`(s,t)\mapsto\delta_t\otimes\nu_{s,t}`$, or project away the retained $`S`$-coordinate explicitly. (Associativity of the dependent product $`\mu\otimes\nu\otimes\rho`$ is correct.) Minor: in the proof of the final hat identity, the appeal to (ii) should be to (iii).
@@ -64,11 +70,11 @@ In Corollary 3.6, assume in addition that both $`\nu`$ and $`\rho`$ are s-finite
 
 **Checked in Lean:** [`Kallenberg.exists_isFiniteKernel_base_not_exists_disintegration`](../Kallenberg/Counterexamples/Disintegration.lean), [`Kallenberg.exists_isFiniteKernel_joint_not_exists_disintegration`](../Kallenberg/Counterexamples/Disintegration.lean).
 
-### Lemma 3.11 (i), statement and proof (pp. 68, 69, 70)
+### Lemma 3.11 (i), statement and proof; Theorem 3.12 (iv) (pp. 68, 69, 70)
 
-The singularity clause ($`\varphi_s\perp\varphi_{s^{\prime}}`$ for $`s\not\sim s^{\prime}`$) needs further hypotheses: the proof’s appeal to Theorem A1.2 (i) requires $`G`$ to be a Borel space, which a measurable group in the book’s sense need not be. Counterexample with $`S=\mathbb R`$: let $`G`$ be the kernel of a $`\mathbb Q`$-linear map of $`\mathbb R`$ onto $`\mathbb Q`$, with the trace of the Borel $`\sigma`$-field, acting on $`\mathbb R`$ by translation; $`G`$ has full outer measure, so the trace of Lebesgue measure is a Haar measure on $`G`$, and with a Gaussian normalizing function every $`\varphi_s`$ equals Lebesgue measure, although distinct cosets of $`G`$ are distinct orbits. Without separation on $`S`$ the clause fails even for the trivial group (two points with the trivial $`\sigma`$-field; checked in Lean). It holds when $`G`$ and $`S`$ are standard Borel (checked in Lean).
+In Lemma 3.11 (i), the singularity clause ($`\varphi_s\perp\varphi_{s^{\prime}}`$ for $`s\not\sim s^{\prime}`$) needs further hypotheses: the proof’s appeal to Theorem A1.2 (i) requires $`G`$ to be a Borel space, which a measurable group in the book’s sense need not be. Counterexample with $`S=\mathbb R`$: let $`G`$ be the kernel of a $`\mathbb Q`$-linear map of $`\mathbb R`$ onto $`\mathbb Q`$, with the trace of the Borel $`\sigma`$-field, acting on $`\mathbb R`$ by translation; $`G`$ has full outer measure, so the trace of Lebesgue measure is a Haar measure on $`G`$, and with a Gaussian normalizing function every $`\varphi_s`$ equals Lebesgue measure, although distinct cosets of $`G`$ are distinct orbits. Without separation on $`S`$ the clause fails even for the trivial group (two points with the trivial $`\sigma`$-field; checked in Lean). It holds when $`G`$ and $`S`$ are standard Borel (checked in Lean). For Theorem 3.12 (iv), assume that the $`\sigma`$-field of $`S`$ is countably generated, as it is for a Borel space. Without such a hypothesis, let the trivial group with unit Haar mass act on an uncountable space $`S`$ with the countable/co-countable $`\sigma`$-field, take $`g=1`$, and let $`\nu`$ assign mass zero to countable sets and one to their complements. Then $`\nu`$ is ergodic and extreme, but its mixing probability $`\mu`$ gives mass zero to every singleton and is not degenerate. Under the countable-generation hypothesis, $`\nu`$ is ergodic iff $`\mu=0`$ or $`\mu=c\,\delta_m`$ for some $`m\in\varphi(S)`$ and $`0 \lt c\le\infty`$. Taking extremality to require $`\nu\ne0`$ and each invariant summand to be a finite nonnegative multiple of $`\nu`$, the measure $`\nu`$ is extreme iff $`\mu=c\,\delta_m`$ for some $`m\in\varphi(S)`$ and $`0 \lt c \lt \infty`$. These assertions on Theorem 3.12 (iv) and the counterexample have been checked in Lean.
 
-**Checked in Lean:** [`Kallenberg.not_orbitKernelMutuallySingularWithoutSeparation`](../Kallenberg/Counterexamples/Invariance.lean), [`MeasureTheory.Measure.IsNormalizing.orbitKernel_mutuallySingular`](../Kallenberg/Invariance/Groups.lean).
+**Checked in Lean:** [`Kallenberg.not_orbitKernelMutuallySingularWithoutSeparation`](../Kallenberg/Counterexamples/Invariance.lean), [`MeasureTheory.Measure.IsNormalizing.orbitKernel_mutuallySingular`](../Kallenberg/Invariance/Groups.lean), [`Kallenberg.exists_mix_isErgodicOnInvariantSets_isExtremeInvariantRay_not_finiteDegenerate`](../Kallenberg/Counterexamples/OrbitMixtures.lean), [`Kallenberg.isErgodicOnInvariantSets_mix_iff`](../Kallenberg/Invariance/ErgodicMixtures.lean), [`Kallenberg.isExtremeInvariantRay_mix_iff`](../Kallenberg/Invariance/ErgodicMixtures.lean).
 
 ### Lemma 3.13, (i) $`\Rightarrow`$ (ii) (p. 70)
 
@@ -80,15 +86,15 @@ For the implication (i) $`\Rightarrow`$ (ii), assume in addition that the kernel
 
 (iv) fails unless the chosen invariant kernel $`\nu`$ (called $`\nu^{\prime}`$ in the proof) is $`\sigma`$-finite. On one-point spaces $`G`$, $`S`$, $`T`$, take $`\lambda`$ and $`\rho`$ to be unit masses and $`\nu`$ the infinite point mass: $`\nu`$ is invariant and $`\lambda\otimes\nu`$ has the same null sets as the marginal of $`\rho`$, but no kernel $`\mu`$ gives $`\lambda\otimes\nu\otimes\mu=\rho`$, since every such product has mass $`0`$ or $`\infty`$. Require $`\nu`$ to be $`\sigma`$-finite in (iv); the corrected statement holds (checked in Lean).
 
-**Checked in Lean:** [`Kallenberg.not_repeatedInvariantDisintegrationForArbitraryKernel`](../Kallenberg/Invariance/Disintegration.lean).
+**Checked in Lean:** [`Kallenberg.not_repeatedInvariantDisintegrationForArbitraryKernel`](../Kallenberg/Invariance/Disintegration.lean), [`ProbabilityTheory.Kernel.IsJointlySigmaFinite.exists_isEquivariant_eq_compProd_compProd_of_equivalent_fst`](../Kallenberg/Invariance/Disintegration.lean), [`ProbabilityTheory.Kernel.IsJointlySigmaFinite.isSFiniteKernel_of_isEquivariant`](../Kallenberg/Invariance/EquivariantKernels.lean).
 
 ### Lemma 3.18 (ii), its discrete variant and proof (pp. 74, 75)
 
-Define $`I_h=(0,h]^d`$ and let $`e_i`$ be the $`i`$th coordinate unit vector. Use half-open cubes $`I_{mj}=2^{-m}(j-\mathbf1,j]`$ coordinatewise. For sufficiency of the discrete criterion, move each cell’s mass to its grid corner and bound the convolution error using translation continuity in $`L^1`$.
+Define $`I_h=[0,h)^d`$ and let $`e_i`$ be the $`i`$th coordinate unit vector. Use half-open cubes $`I_{mj}=2^{-m}[j-\mathbf1,j)`$ coordinatewise. For sufficiency of the discrete criterion, move each cell’s mass to its lower grid corner and bound the convolution error using translation continuity in $`L^1`$.
 
 ### Theorem 3.19 (pp. 75, 76)
 
-The theorem is stated for locally finite measures, but local invariance is defined through uniformly bounded dilates, i.e. for finite measures, and the total-variation conditions fail beyond them: for $`d\mu=e^x\,dx`$ the dilate by $`t \gt 0`$ has density $`t^{-1}e^{y/t}`$, and its shift by any $`a\ne0`$ differs from it by infinite total variation. State it for finite $`\mu`$ and $`\mu^{\prime}`$, unless a localized definition is introduced.
+The theorem is stated for locally finite measures, but local invariance is defined through uniformly bounded dilates, i.e. for finite measures, and the total-variation conditions can fail beyond them: for $`d\mu=e^x\,dx`$ the dilate by $`t \gt 0`$ has density $`t^{-1}e^{y/t}`$, and its shift by any $`a\ne0`$ differs from it by infinite total variation. State it for finite $`\mu`$ and $`\mu^{\prime}`$, unless a localized definition is introduced.
 
 **Checked in Lean:** [`Kallenberg.not_strictLocalInvarianceIffAbsolutelyContinuousForLocallyFinite`](../Kallenberg/Counterexamples/Invariance.lean), [`Kallenberg.not_localInvarianceOfAbsolutelyContinuousForLocallyFinite`](../Kallenberg/Counterexamples/Invariance.lean), [`MeasureTheory.Measure.isStrictlyLocallyInvariant_iff_absolutelyContinuous`](../Kallenberg/Invariance/Asymptotic.lean), [`MeasureTheory.Measure.IsLocallyInvariant.of_absolutelyContinuous`](../Kallenberg/Invariance/Asymptotic.lean).
 
@@ -130,6 +136,8 @@ Replace 'complete metric space' by 'separable, complete metric space' in both st
 
 Replace 'a function $`f:U\times A\to S`$' by 'a measurable function $`f:U\times A\to S`$'. The measurability is part of what is proved, and it is used in the proof of Corollary 5.33.
 
+**Checked in Lean:** [`Kallenberg.representationOfLimits`](../Kallenberg/LimitTheorems/StrongLaws.lean).
+
 ### Lemma 6.4 (i), and proof of Theorem 6.3, last paragraph (p. 128)
 
 Replace $`k\in\mathbf Z_+^d`$ by $`k\in\mathbf Z^d`$ in both places. For $`d\ge2`$ the frequencies in $`\mathbf Z_+^d`$ are not sufficient: for $`d=2`$, the function $`f(x)=\cos(x_1-x_2)`$ is orthogonal in $`L^2([0,2\pi]^2)`$ to $`\cos kx`$ and $`\sin kx`$ for every $`k\in\mathbf Z_+^2`$, while the mean of $`f^2`$ is $`\frac12`$, so $`f`$ is not a uniform limit of their linear combinations. Part (ii) of the lemma is correct as printed.
@@ -166,7 +174,7 @@ In the definition of $`\alpha^\pm`$, the supremum of the empty set is taken to b
 
 The equivalence is false as stated. Let $`X,Y`$ be independent with $`P\{X=\pm1\}=P\{Y=\pm1\}=\frac12`$, put $`Z=XY`$, and let $`\mathcal F,\mathcal G,\mathcal H`$ be generated by $`X,Z,Y`$, respectively: then $`F,G,H`$ are spanned by $`X,Z,Y`$ and are mutually orthogonal, so $`F\perp_GH`$, but $`P(X=Y=1\,|\,Z=1)=\frac12`$ while $`P(X=1\,|\,Z=1)\,P(Y=1\,|\,Z=1)=\frac14`$. The proof identifies $`L^2_0(\mathcal F\vee\mathcal G)`$ with $`F\vee G`$, which is in general smaller. A correct version is that $`\mathcal F`$ and $`\mathcal H`$ are conditionally independent given $`\mathcal G`$ iff $`L^2_0(\mathcal F\vee\mathcal G)\ominus G\perp L^2_0(\mathcal H\vee\mathcal G)\ominus G`$; the printed equivalence holds when $`\mathcal G\subset\mathcal F`$ or $`\mathcal G\subset\mathcal H`$.
 
-**Checked in Lean:** [`Kallenberg.not_condIndepFieldIffCondOrthogonalWithoutSup`](../Kallenberg/Conditioning/Basic.lean), [`Kallenberg.condIndepField_iff_condOrthogonal`](../Kallenberg/Conditioning/Basic.lean).
+**Checked in Lean:** [`Kallenberg.not_condIndepFieldIffCondOrthogonalWithoutSup`](../Kallenberg/Conditioning/Basic.lean), [`Kallenberg.condIndepField_iff_condOrthogonal`](../Kallenberg/Conditioning/Basic.lean), [`Kallenberg.condIndepField_iff_sup_right`](../Kallenberg/Conditioning/Basic.lean).
 
 ### Theorem 8.15 and the construction preceding it (pp. 174, 175)
 
@@ -200,14 +208,6 @@ The random measure $`\zeta`$ need not satisfy (5) with $`\mu`$ replaced by $`\ze
 
 **Checked in Lean:** [`Kallenberg.exists_not_literal_discounted_compensator`](../Kallenberg/Compensator/Discounted.lean).
 
-### Theorem 10.24, statement (pp. 223, 224)
-
-In Theorem 10.24, replace the reference to literal substitution in (5) by $`\eta(dr\times dx) = \zeta(dr\times dx)/(1-\bar\zeta_{r-})`$. The tail mass of the subprobability measure $`\zeta`$ can be smaller than this denominator.
-
-### Proposition 10.25, statement and proof (pp. 223, 224, 225, 226)
-
-In Proposition 10.25, assume $`\tau \lt \infty`$ almost surely. If infinite times are retained, the terminal value on $`\{\tau=\infty\}`$ must instead be $`-(\zeta V)/Z_\infty`$, with jump integrability restricted to finite times.
-
 ### Formula (7), Proposition 10.25 and its proof (pp. 224, 225, 226)
 
 The process $`V`$ is defined on $`\mathbf R_+\times S`$, while $`\tau`$ may be infinite. Either assume $`\tau \lt \infty`$ a.s., or count the jump in (7) only for $`\tau \lt \infty`$, replace $`U_{\tau,\chi}`$ in (ii) by $`U_{\tau,\chi}1\{\tau \lt \infty\}`$, and replace $`V_{\tau,\chi}`$ in (i) and (ii) by $`V_{\tau,\chi}1\{\tau \lt \infty\}-Z_\infty^{-1}(\zeta V)1\{\tau=\infty\}`$. In the proof, on $`\{\tau=\infty\}`$ let $`t\to\infty`$ in $`\int_0^{t+}U\,d\eta=Z_t^{-1}\int_0^{t+}V\,d\zeta`$, using $`Z_\infty \gt 0`$ there. The convention $`V_{\infty,\chi}=0`$ is insufficient. Let $`\tau`$ be 1 or $`\infty`$ with probability $`\frac12`$ each, with the induced filtration, $`S`$ a single point, and $`V\equiv1`$. Then $`\eta=\zeta=\frac12\delta_1`$ and $`U_1=2`$, so $`M_\infty`$ equals $`1`$ on $`\{\tau=1\}`$ but $`-1`$ on $`\{\tau=\infty\}`$, and $`EV_{\tau,\chi}`$ would be $`\frac12`$ rather than 0.
@@ -236,9 +236,11 @@ With the stated pushforward convention, the renewal shifts in 12.19–12.21 must
 
 In Theorem 12.19 (iii) the Poisson characterization concerns the stationary version $`\eta`$. An ordinary renewal process with exponential spacings may still have its initial point fixed at zero.
 
+**Checked in Lean:** [`Kallenberg.delay_eq_spacing_tfae_isPoissonProcess`](../Kallenberg/RandomWalk/StationaryRenewal.lean).
+
 ### Pure jump-type processes, introduction (p. 277)
 
-The jump times of a pure jump-type process are said to be optional for the right-continuous filtration induced by the process, for an arbitrary measurable state space. This fails when the $`\sigma`$-field does not separate the points: with the trivial $`\sigma`$-field on two points, the induced filtration is trivial, while the jump time may be random. Assume that $`S`$ is a Borel space, or more generally that the diagonal of $`S\times S`$ is measurable, or assume that the jump times are optional.
+The jump times of a pure jump-type process are said to be optional for the right-continuous filtration induced by the process, for an arbitrary measurable state space. This can fail when the $`\sigma`$-field does not separate the points: with the trivial $`\sigma`$-field on two points, the induced filtration is trivial, while the jump time may be random. Assume that $`S`$ is a Borel space, or more generally that the diagonal of $`S\times S`$ is measurable. For Theorem 13.9 it is enough that the processes used to define the rate kernel, one for each initial state, have optional jump times; this is not enough for Lemma 13.2 and Theorem 13.3.
 
 **Checked in Lean:** [`Kallenberg.exists_hasTransitionKernels_isPureJumpPath_not_isStoppingTime_jumpTime`](../Kallenberg/Counterexamples/JumpOptionality.lean).
 
@@ -278,7 +280,7 @@ In Theorem 14.21 retain the infinite-dimensional hypothesis on $`H`$ from the pr
 
 ### Theorem 14.26 (ii) and Corollary 14.28 (pp. 316, 317, 318)
 
-In Theorem 14.26 (ii) and Corollary 14.28 the series are orthogonal sums in $`L^2(P)`$, with almost sure equality of the resulting random variables. Uniqueness in Theorem 14.26 (ii) is among symmetric kernels $`f_n`$ such that the sum of $`n!\,\|f_n\|^2`$ is finite. With almost sure convergence of the partial sums alone it fails: there is a series of multiple integrals with constant term one whose partial sums tend to zero almost surely.
+In Theorem 14.26 (ii) and Corollary 14.28 the series are orthogonal sums in $`L^2(P)`$, with almost sure equality of the resulting random variables. Uniqueness in Theorem 14.26 (ii) is among symmetric kernels $`f_n`$ such that the sum of $`n!\,\|f_n\|^2`$ is finite. With almost sure convergence of the partial sums alone it fails: there is a series of multiple integrals with constant term one whose partial sums tend to zero almost surely (this example has not been checked in Lean).
 
 **Correction.** Every square-integrable functional of the process is, in a unique way, the sum in $`L^2(P)`$ of multiple integrals of symmetric kernels $`f_n`$ with sum of $`n!\,\|f_n\|^2`$ finite (proved in Lean: [`Kallenberg.existsUnique_symmetric_kernels_hasSum_multipleWienerItoIntegral`](../Kallenberg/WienerChaos/ChaosExpansion.lean)).
 
@@ -302,19 +304,15 @@ Delete the minus sign in front of $`\eta`$: the right side should be $`\exp\{\et
 
 ### Theorem 15.5 (ii) and Exercises 15.3 and 15.5 (pp. 328, 343)
 
-Theorem 15.5 (ii) requires almost sure local finiteness of the transformed intensity $`\xi\nu`$. In Exercises 15.3 and 15.5 require local finiteness of the summed or pushed-forward intensity in the prescribed target localization.
+Theorem 15.5 (ii) requires almost sure local finiteness of the transformed intensity $`\xi\nu`$. By the conditional Borel–Cantelli lemmas, this condition is necessary and sufficient for the independently transformed points to form a locally finite point process. In Exercise 15.3 require $`\sum_k\mu_k`$ to be locally finite. In Exercise 15.5 require the pushed-forward directing measure $`\eta\circ f^{-1}`$ to be almost surely locally finite in the prescribed target localization. These exercise corrections have not been checked in Lean in their full stated generality.
 
-**Checked in Lean:** [`Kallenberg.not_exists_isKernelTransform_count`](../Kallenberg/PointProcesses/CoxAndThinning.lean).
-
-### Theorem 15.5 (ii) (p. 328)
-
-In Theorem 15.5 (ii), require $`\xi\nu`$ to be almost surely locally finite. Conditional Borel–Cantelli gives necessity and sufficiency of this condition for the independently transformed points to form a locally finite point process.
+**Checked in Lean:** [`Kallenberg.not_exists_isKernelTransform_count`](../Kallenberg/PointProcesses/CoxAndThinning.lean), [`Kallenberg.exists_extension_isKernelTransform_iff`](../Kallenberg/PointProcesses/CoxAndThinning.lean).
 
 ### Definition of an extended Poisson process immediately preceding Theorem 15.10 and proof of Theorem 15.10 (p. 332)
 
 In Theorem 15.10 project bounded marked restrictions before applying the unmarked argument, and use $`\widehat{\mathcal T}`$ for the unmarked test sets. The fixed-atom family must be independent of the diffuse restriction.
 
-**Checked in Lean:** [`Kallenberg.exists_isExtendedPoissonProcessWithoutIndepOfComplement_not_identDistrib`](../Kallenberg/PointProcesses/MarkedPoisson.lean).
+**Checked in Lean:** [`Kallenberg.exists_isExtendedPoissonProcessWithoutIndepOfComplement_not_identDistrib`](../Kallenberg/PointProcesses/MarkedPoisson.lean), [`Kallenberg.not_forall_hasIndepMarkedMasses_of_isExtendedPoissonProcessWithoutIndepOfComplement`](../Kallenberg/Counterexamples/ExtendedPoisson.lean).
 
 ### Corollary 15.13 (iii) (p. 334)
 
@@ -328,11 +326,11 @@ Theorem 15.14 (i) requires a nonzero diffuse base measure or an exception for th
 
 **Checked in Lean:** [`Kallenberg.isSymmetricUnder_zero_not_mixed`](../Kallenberg/PointProcesses/PoissonCriteria.lean).
 
-### Prose after Corollary 15.15 (p. 336)
+### Prose after Theorem 15.15 (p. 336)
 
 For the compensator image to be unit-rate Poisson on the entire half-line, require an almost surely unbounded compensator or complete the time-changed process with an independent Poisson tail.
 
-**Checked in Lean:** [`Kallenberg.isPoissonProcess_map_clock`](../Kallenberg/LevyProcesses/RandomTimeChange.lean), [`Kallenberg.exists_isPoissonProcess_restrict_eq_map_clock`](../Kallenberg/LevyProcesses/RandomTimeChange.lean).
+**Checked in Lean:** [`Kallenberg.isPoissonProcess_map_clock`](../Kallenberg/LevyProcesses/RandomTimeChange.lean), [`Kallenberg.exists_isPoissonProcess_restrict_eq_map_clock`](../Kallenberg/LevyProcesses/RandomTimeChange.lean), [`Kallenberg.exists_not_isPoissonProcess_map_clock`](../Kallenberg/LevyProcesses/RandomTimeChange.lean).
 
 ### Corollary 15.16 (pp. 336, 337)
 
@@ -344,9 +342,11 @@ Define the Poisson reductions as images under the forward cumulative compensator
 
 In Corollary 15.16, take the compensators and quasi-left-continuity of all the $`\xi_k`$ relative to one common filtration.
 
+**Checked in Lean:** [`Kallenberg.isPoissonProcess_and_iIndepFun_map_clock`](../Kallenberg/LevyProcesses/RandomTimeChange.lean).
+
 ### Theorem 15.17 (p. 337)
 
-Restrict the equivalence to the induced filtration, or add to condition (ii) the independence of each future restriction from the present filtration. In the proof, the void martingale requires the positive exponential of the compensator.
+Restrict the equivalence to the induced filtration, with the joint independence required in the correction to Theorem 15.10, or add to condition (ii) the independence of each future restriction from the present filtration. In the proof, the void martingale requires the positive exponential of the compensator.
 
 **Checked in Lean:** [`Kallenberg.exists_isExtendedPoissonProcess_not_exists_compensator_ae_eq`](../Kallenberg/LevyProcesses/RandomTimeChange.lean).
 
@@ -360,21 +360,25 @@ Replace $`a=\sigma'\sigma`$ by $`a=\sigma\sigma'`$ in the uniqueness assertion.
 
 Interpret (3) off the fixed sites using $`E\eta`$. At the fixed sites impose Proposition 16.5 (ii), with $`\xi_s=\Delta X_s`$, and specify $`\Delta b_s=E[\xi_s1_{\{\lvert\xi_s\rvert\le1\}}]`$. In the proof separate the whole fixed jumps before applying the independence argument, use these two integrability conditions, and replace the final reference to Proposition 19.2 by Proposition 16.9.
 
-**Checked in Lean:** [`Kallenberg.exists_isAdditiveDecomposition`](../Kallenberg/LevyProcesses/IndependentIncrements.lean).
+**Checked in Lean:** [`Kallenberg.exists_isAdditiveDecomposition`](../Kallenberg/LevyProcesses/IndependentIncrements.lean), [`Kallenberg.hasIndepIncrements_of_isAdditiveDecomposition`](../Kallenberg/LevyProcesses/IndependentIncrements.lean).
 
 ### Lemma 16.8 (pp. 350, 351)
 
-Add the fixed-time condition that, for each $`t`$, almost surely at least one of $`\Delta X_t`$ and $`\Delta Y_t`$ vanishes; assuming one process continuous in probability is a simpler sufficient repair. The proof must also account for simultaneous jumps introduced by normalizing the characteristic functions.
+Require almost surely $`\lvert\Delta X_t\rvert\lvert\Delta Y_t\rvert=0`$ simultaneously for all $`t \gt 0`$, as in the other suggestion on this lemma. In addition, for each fixed $`t \gt 0`$, require that either $`\Delta X_t=0`$ almost surely or $`\Delta Y_t=0`$ almost surely. The choice may depend on $`t`$, but not on the outcome. Continuity in probability of one process suffices for this additional condition. The proof must also account for simultaneous jumps introduced by normalizing the characteristic functions.
 
-**Checked in Lean:** [`Kallenberg.exists_pathJump_eq_zero_or_and_not_indepFun`](../Kallenberg/LevyProcesses/IndependentIncrements.lean).
+**Checked in Lean:** [`Kallenberg.exists_pathJump_eq_zero_or_and_not_indepFun`](../Kallenberg/LevyProcesses/IndependentIncrements.lean), [`Kallenberg.indepFun_iff_of_pathJump_eq_zero_or`](../Kallenberg/LevyProcesses/IndependentIncrements.lean).
 
 ### Lemma 16.8, statement (p. 350)
 
 In Lemma 16.8 require $`\lvert\Delta X\rvert\lvert\Delta Y\rvert=0`$ simultaneously at all times almost surely, together with exclusion of common fixed jump sites. Orthogonal vector jumps can encode the same Poisson process.
 
+**Checked in Lean:** [`Kallenberg.indepFun_iff_of_pathJump_eq_zero_or`](../Kallenberg/LevyProcesses/IndependentIncrements.lean).
+
 ### Definition of $`\mathcal F`$-Lévy processes and remark on the strong Markov property (printed p. 353) (p. 353)
 
-Define an $`\mathcal F`$-Lévy process for the strong Markov assertion as an adapted, almost surely rcll Lévy process with future increments independent of the corresponding past filtration. Adaptedness and increment independence alone permit the deterministic process $`X_t=t^2`$.
+Define an $`\mathcal F`$-Lévy process for the strong Markov assertion as an adapted, almost surely rcll Lévy process with $`X_0=0`$ a.s. and with future increments independent of the corresponding past filtration. Adaptedness and increment independence alone permit the deterministic process $`X_t=t^2`$.
+
+**Checked in Lean:** [`Kallenberg.identDistrib_and_indep_of_isLevyProcess_of_isStoppingTime`](../Kallenberg/LevyProcesses/SemimartingaleIncrements.lean).
 
 ### Corollary 16.17 (p. 357)
 
@@ -450,7 +454,7 @@ In Proposition 19.17, let $`V`$ be a progressive version of the sum of the serie
 
 ### Lemma 19.18 (v) (pp. 432, 433)
 
-Delete the unproved reverse implication, or add finite-time $`P`$ absolute continuity with respect to $`Q`$ for the full equivalence. The forward implication remains valid under the printed assumptions.
+In (v), only one implication holds under the printed assumptions: if $`XZ`$ is a local $`P`$-martingale, then $`X`$ is a local $`Q`$-martingale. The converse is false in general. The equivalence holds if, in addition, $`P\ll Q`$ on $`\mathcal F_t`$ for every $`t\ge0`$.
 
 **Checked in Lean:** [`Kallenberg.exists_isLocalMartingale_not_isLocalMartingale_mul`](../Kallenberg/BrownianCalculus/ChangeOfMeasure.lean).
 
@@ -466,7 +470,7 @@ Interpret $`Z^{-1}\cdot[M,Z]`$ under $`Q`$ through the intervals stopped at $`\t
 
 ### Theorem 19.23 (iii) and proof of (i) $`\Rightarrow`$ (ii)–(iii) (pp. 435, 436)
 
-In Theorem 19.23, establish locally finite variation of the deterministic semimartingale $`h`$ before invoking uniqueness of decomposition. The density in (iii) applies on each finite-time $`\sigma`$ field.
+In Theorem 19.23, establish locally finite variation of the deterministic semimartingale $`h`$ before invoking uniqueness of decomposition. The density identity in (iii) holds on each raw induced canonical $`\sigma`$-field $`\mathcal F_t`$, $`t \lt \infty`$. Under the stated local $`L^2`$ assumption it need not hold on $`\mathcal F_\infty`$, and global completion can invalidate it even at time zero.
 
 ### Theorem 20.17 (ii) and proofs of Theorem 20.17 (i)–(ii) (pp. 455, 457, 458)
 
@@ -510,9 +514,9 @@ In the definition before Corollary 21.16 require $`DX`$ in $`L^2(P\otimes\mu^2)`
 
 In Corollary 21.16, inclusion holds in general and is strict precisely when $`\dim L^2(\mu)\ge 2`$. In the strict-inclusion proof of Corollary 21.16, choose disjoint measurable sets $`A`$ and $`B`$ of finite, strictly positive measure so that both indicators belong to $`L^2(\mu)`$.
 
-**Correction.** The inclusion holds in general. It is strict when there are two disjoint measurable sets of positive finite measure (both proved in Lean). In dimension 0 the two domains coincide (proved in Lean), and in dimension 1 both conditions reduce to the same summability of the Hermite coefficients (by hand).
+**Correction.** The inclusion holds in general. It is strict when there are two disjoint measurable sets of positive finite measure (both proved in Lean). In dimension 0 the two domains coincide (proved in Lean), and in dimension 1 they also coincide, because every kernel is then symmetric (proved in Lean).
 
-**Checked in Lean:** [`Kallenberg.exists_isIsonormal_not_exists_hasDivergence_not_memMalliavinSobolevProcess`](../Kallenberg/MalliavinCalculus/DivergenceDomain.lean).
+**Checked in Lean:** [`Kallenberg.exists_isIsonormal_not_exists_hasDivergence_not_memMalliavinSobolevProcess`](../Kallenberg/MalliavinCalculus/DivergenceDomain.lean), [`Kallenberg.hasDivergence_of_memMalliavinSobolevProcess`](../Kallenberg/MalliavinCalculus/DivergenceDomain.lean), [`Kallenberg.exists_hasDivergence_not_memMalliavinSobolevProcess_of_disjoint`](../Kallenberg/MalliavinCalculus/DivergenceDomain.lean), [`Kallenberg.not_exists_divergence_not_memMalliavinSobolevProcess_of_measure_eq_zero`](../Kallenberg/MalliavinCalculus/DivergenceDomain.lean), [`Kallenberg.exists_memMalliavinSobolevProcess_of_hasDivergence_of_forall_disjoint`](../Kallenberg/MalliavinCalculus/DivergenceDomainEquality.lean).
 
 ### Introduction preceding Theorem 21.23 and proofs of Theorems 21.23 and 21.24 (pp. 478, 479, 480)
 
@@ -520,11 +524,11 @@ Interpret the infinite-dimensional OU process cylindrically. In Theorem 21.23 in
 
 ### Theorem 21.26 and Corollary 21.27 (p. 481)
 
-In Theorem 21.26, assume in addition that $`f`$ is of class $`C^2`$ and that the second partial derivatives of $`f`$, evaluated at $`\zeta\bar h`$, are square integrable. For smooth variables as defined in the chapter, $`\xi`$ need not belong to the domain of $`L`$: take $`f(x)=\int_0^x \sin(\exp(y^2))\,dy`$ and $`\xi=f(\zeta h)`$ with $`\|h\|=1`$. In the first display of the proof, the sum is over $`i\le n`$.
+In Theorem 21.26, assume in addition that $`f`$ is of class $`C^2`$ and that the second partial derivatives of $`f`$, evaluated at $`\zeta\bar h`$, are square integrable. For smooth variables as defined in the chapter, $`\xi`$ need not belong to the domain of $`L`$: take $`f(x)=\int_0^x \sin(\exp(y^2))\,dy`$ and $`\xi=f(\zeta h)`$ with $`\|h\|=1`$. In the first display of the proof, the sum is over $`i\le n`$. Under these assumptions $`D\xi`$ need not belong to $`\mathcal S_H`$, but it still belongs to $`\mathcal D^*`$, with the displayed value of $`D^*(D\xi)`$, by approximation.
 
-**Correction.** For $`f`$ in $`C^2`$ with bounded first partial derivatives and square-integrable second partial derivatives at the Gaussian coordinates, $`f(\zeta\bar h)`$ is in the domain of $`L`$ and the displayed formula holds (proved in Lean). For the book's class of smooth variables ($`C^1`$ with bounded first derivatives) it may fail: with $`\|h\|=1`$ and $`f(x)=\int_0^x \sin(\exp(y^2))\,dy`$, which is even infinitely differentiable with $`|f'|\le 1`$, $`f(\zeta h)`$ is not in the domain of $`L`$ (proved in Lean). Corollary 21.27 holds as printed (proved in Lean); its proof, omitted in the book, is supplied.
+**Correction.** The formula under these assumptions and the counterexample, where $`f`$ is even infinitely differentiable with $`|f'|\le1`$, are proved in Lean. Corollary 21.27 holds as printed (proved in Lean).
 
-**Checked in Lean:** [`Kallenberg.exists_isSmoothCylinder_not_exists_hasOrnsteinUhlenbeckGenerator`](../Kallenberg/MalliavinCalculus/GeneratorCalculus.lean).
+**Checked in Lean:** [`Kallenberg.exists_isSmoothCylinder_not_exists_hasOrnsteinUhlenbeckGenerator`](../Kallenberg/MalliavinCalculus/GeneratorCalculus.lean), [`Kallenberg.isSmoothCylinder_and_not_exists_hasOrnsteinUhlenbeckGenerator`](../Kallenberg/MalliavinCalculus/GeneratorCalculus.lean), [`Kallenberg.hasOrnsteinUhlenbeckGenerator_cylinder`](../Kallenberg/MalliavinCalculus/GeneratorCalculus.lean), [`Kallenberg.hasOrnsteinUhlenbeckGenerator_chain_rule`](../Kallenberg/MalliavinCalculus/GeneratorCalculus.lean).
 
 ### Theorem 21.31 (p. 484)
 
@@ -570,7 +574,7 @@ For locally uniform convergence of arbitrary càdlàg processes, specify an eval
 
 ### Theorem 23.11 and Lemma 23.12 (pp. 514, 515)
 
-In Theorem 23.11, and in Lemma 23.12, which refers to its condition, “bounded $`X^n`$-optional times $`\tau_n`$” should mean times bounded by one constant that does not depend on $`n`$. If each $`\tau_n`$ only has its own bound, the equivalence in Lemma 23.12 fails: take $`X^n = 1_{[n + 1/(n+1), \infty)}`$ and $`\tau_n = n`$, with $`h_n = 1/(n+1)`$. Theorem 23.11 remains true under either reading.
+In Theorem 23.11, and in Lemma 23.12, which refers to its condition, “bounded $`X^n`$-optional times $`\tau_n`$” should mean times bounded by one constant that does not depend on $`n`$. If each $`\tau_n`$ only has its own bound, the equivalence in Lemma 23.12 fails: take $`X^n = 1_{[n + 1/(n+1), \infty)}`$ and $`\tau_n = n`$, with $`h_n = 1/(n+1)`$. Theorem 23.11 is true under either reading if, for $`s\le t`$, the distance $`\rho(X^n_s,X^n_t)`$ is measurable for the filtration induced by $`X^n`$ at time $`t`$, which always holds when $`S`$ is separable.
 
 **Checked in Lean:** [`Kallenberg.exists_isEquicontinuousAtTimes_and_edist_eq_one`](../Kallenberg/FunctionalConvergence/OptionalTimeCriteria.lean).
 
@@ -600,7 +604,7 @@ Define the finite-rate domain by local absolute continuity, zero initial value, 
 
 ### Corollary 25.8 (ii) (pp. 562, 563)
 
-Corollary 25.8 (ii) requires control of the early columns, for example a uniform bound over $`m`$ on the $`L^p`$ norms in each fixed column. Joint $`L^p`$ convergence alone is insufficient even with the integrable envelope of part (i).
+Corollary 25.8 (ii) requires control of the early columns, for example a uniform bound over $`m`$ on the $`L^p`$ norms in each fixed column. For $`p \gt 1`$, joint $`L^p`$ convergence is insufficient, even with the integrable envelope of part (i). For $`p=1`$, that envelope gives the required bound.
 
 **Checked in Lean:** [`Kallenberg.exists_tendsto_eLpNorm_not_tendsto_eLpNorm_average`](../Kallenberg/ErgodicTheory/DominatedErgodicCounterexample.lean), [`Kallenberg.tendsto_eLpNorm_inv_mul_sum_varying_sub_condExp_invariants`](../Kallenberg/ErgodicTheory/PointwiseErgodicTheorem.lean).
 
@@ -630,9 +634,9 @@ For continuous time, require a specified path realization with jointly measurabl
 
 ### Lemma 27.1 (pp. 612, 613, 614)
 
-For real time, define the process invariant field using almost-invariant path events, with the corresponding repair to Corollary 25.18. Exact invariance may be retained for integer time.
+In real time, use measurable path events invariant almost surely under each shift to define the process invariant field, with the corresponding repair to Corollary 25.18. For each $`n`$, require the sample to have the distribution of $`(X_{t_i}(\omega))_{i\ge1}`$ under $`P\otimes\mu_n`$. This holds, for example, if the sampling sequence is independent of a $`\sigma`$-field $`\mathcal G`$ for which $`X`$ is jointly $`\mathcal B(\mathbb R)\otimes\mathcal G`$-measurable. Independence of the sampling sequence from $`\sigma(X_t:t\in\mathbb R)`$ alone is insufficient. A stationary measurable process can vanish almost surely at each fixed time while every sampled value is almost surely one, even for asymptotically invariant sampling laws with independent coordinates. In integer time, exact invariance and independence of the sampling sequence from the process-generated $`\sigma`$-field suffice.
 
-**Checked in Lean:** [`Kallenberg.exists_isStationaryProcess_not_tendstoInLaw_sampleLaw`](../Kallenberg/ErgodicTheory/InvariantSampling.lean).
+**Checked in Lean:** [`Kallenberg.exists_isStationaryProcess_not_tendstoInLaw_sampleLaw`](../Kallenberg/ErgodicTheory/InvariantSampling.lean), [`Kallenberg.exists_indepFun_process_forall_ae_eq_zero_and_forall_ae_sample_eq_one`](../Kallenberg/ErgodicTheory/SamplingLaws.lean), [`Kallenberg.hasLaw_sample_of_indep`](../Kallenberg/ErgodicTheory/SamplingLaws.lean), [`Kallenberg.tendstoInDistribution_sample_real`](../Kallenberg/ErgodicTheory/InvariantSampling.lean), [`Kallenberg.tendstoInDistribution_sample_int`](../Kallenberg/ErgodicTheory/InvariantSampling.lean).
 
 ### Remark after Theorem 27.10 (uniqueness of the representation) (p. 621)
 
@@ -640,15 +644,15 @@ In the remark on uniqueness after Theorem 27.10, $`\sigma`$ and $`(\beta_j)`$ ar
 
 ### Proposition 27.15 (pp. 625, 626)
 
-Require the matrix to be independent of the entire Gaussian or Brownian driver. State the process representation at each fixed time, or use an indistinguishable version when simultaneous equality is intended.
+Require the matrix to be independent of the entire Gaussian or Brownian driver. In (ii), the representation holds almost surely at each fixed time. For simultaneous equality almost surely, one may take a continuous modification of $`X`$, which need not be indistinguishable from the original process. If $`X`$ already has almost surely right-continuous paths, simultaneous equality follows directly.
 
-**Checked in Lean:** [`Kallenberg.exists_not_isRotatable_toEuclideanLin_isStandardGaussianSequence`](../Kallenberg/Exchangeability/RotatableProcesses.lean).
+**Checked in Lean:** [`Kallenberg.exists_not_isRotatable_toEuclideanLin_isStandardGaussianSequence`](../Kallenberg/Exchangeability/RotatableProcesses.lean), [`Kallenberg.exists_not_hasRotatableIncrements_toEuclideanLin_isBrownianVec`](../Kallenberg/Exchangeability/RotatableProcesses.lean), [`Kallenberg.exists_not_hasRotatableIncrements_toEuclideanLin_isBrownianVecOnUnitInterval`](../Kallenberg/Exchangeability/RotatableProcesses.lean).
 
-### Corollary 28.2, displays (3) and (4) (p. 633)
+### Corollary 28.2, displays (3) and (4), and Theorem 28.3 (iii) and (iv) (pp. 633, 634)
 
-In display (3), tag coding indices by their coordinate face, equivalently use zero-padded vectors. This makes the separate variables explicit in display (4) the general convention.
+In display (3), tag coding indices by their coordinate face, equivalently use zero-padded vectors. This makes the separate variables explicit in display (4) the general convention. In Theorem 28.3, the equalities in (iii) and (iv) hold almost surely, for all $`i\ne j`$, as in (i).
 
-**Checked in Lean:** [`Kallenberg.exists_not_isSeparatelyExchangeable_of_isUniformFamily`](../Kallenberg/Exchangeability/ArrayRepresentation.lean).
+**Checked in Lean:** [`Kallenberg.exists_not_isSeparatelyExchangeable_of_isUniformFamily`](../Kallenberg/Exchangeability/ArrayRepresentation.lean), [`Kallenberg.identDistrib_offDiag_exists_isFiberwiseMeasurePreserving_tfae`](../Kallenberg/Exchangeability/ContractableArrays.lean).
 
 ### Lemma 28.8 (p. 638)
 
@@ -670,17 +674,13 @@ In Proposition 28.12, assume that the entries of $`\xi`$ take values in a standa
 
 ### Lemma 28.16, definition of $`\eta^n`$, (36), and final sentence of the proof (p. 648)
 
-In Lemma 28.16 condition in (36) on all inputs indexed by subsets of $`\{n,n+1,\ldots\}`$, including those containing $`n`$. The smaller conditioning array fails already for independent fair bits assigned to sets according to their largest index.
+In Lemma 28.16, condition in (36) on all inputs indexed by subsets of $`\{n,n+1,\ldots\}`$, including those containing $`n`$, and retain the coding variables indexed by the sets containing $`n`$ in the final step of the proof. The smaller conditioning array fails already for $`d=2`$, for independent $`U(0,1)`$ variables assigned to the nonempty sets according to their largest index.
 
-### Lemma 28.16, formula (36) (p. 648)
-
-Replace the strict conditioning tail by the inclusive tail containing $`n`$ in formula (36). The final proof step must retain the coding variable at $`n`$.
-
-**Checked in Lean:** [`Kallenberg.not_exists_condIndepField_forall_lt_max`](../Kallenberg/Exchangeability/ArrayInversion.lean).
+**Checked in Lean:** [`Kallenberg.exists_extension_condIndepField_isLeast_of_forall_hasUniformCodingOnSets`](../Kallenberg/Exchangeability/ArrayInversion.lean), [`Kallenberg.not_exists_condIndepField_forall_lt_max`](../Kallenberg/Exchangeability/ArrayInversion.lean).
 
 ### Definition of marked partitions before Theorem 28.23, equation (46), and proof of Theorem 28.23 (pp. 656, 657, 658)
 
-In Theorem 28.23 distinguish the off-block symbol from all marks and use a Borel isomorphism from $`S\times[0,1]`$ so that its first inverse coordinate recovers the mark.
+In Theorem 28.23 distinguish the off-block symbol from all marks and use a Borel isomorphism from $`S\times[0,1]`$ so that its first inverse coordinate recovers the mark. If $`I`$ is empty, assume that $`S`$ is not.
 
 **Checked in Lean:** [`Kallenberg.isSymmetricMarkedPartition_iff_exists_extension`](../Kallenberg/Exchangeability/RandomPartitions.lean).
 
@@ -704,21 +704,15 @@ Read the equivalence up to indistinguishability: A has a CAF version iff it has 
 
 **Checked in Lean:** [`Kallenberg.exists_indistinguishable_zero_not_isContinuousPathAdditiveFunctional`](../Kallenberg/LocalTime/AdditivityCounterexample.lean).
 
-### Theorem 30.1 (p. 686)
+### Theorem 30.1, Lemma 30.2 and Theorem 30.3 (pp. 686, 687)
 
-Assume in addition that, for every $`n`$, the sum $`\sum_j\xi_{nj}`$ is a.s. locally finite, so that it is a point process. This does not follow from the other hypotheses, nor from (i) and (ii). On $`S=\mathbb R`$, let $`\xi_{nj}=\delta_n`$ for all $`n,j\in\mathbb N`$. Any bounded set $`B`$ satisfies $`\xi_{nj}B=0`$ for all $`j`$ once $`n`$ is large, so $`(\xi_{nj})`$ is a null array and (i) and (ii) hold with $`\lambda=0`$, but $`\sum_j\xi_{nj}\{n\}=\infty`$ for every $`n`$. The same assumption is needed in Lemma 30.2 and Theorem 30.3.
+In Theorem 30.1, assume in addition that, for every $`n`$, the sum $`\sum_j\xi_{nj}`$ is a.s. locally finite, so that it is a point process. This does not follow from the other hypotheses, nor from (i) and (ii). On $`S=\mathbb R`$, let $`\xi_{nj}=\delta_n`$ for all $`n,j\in\mathbb N`$. Any bounded set $`B`$ satisfies $`\xi_{nj}B=0`$ for all $`j`$ once $`n`$ is large, so $`(\xi_{nj})`$ is a null array and (i) and (ii) hold with $`\lambda=0`$, but $`\sum_j\xi_{nj}\{n\}=\infty`$ for every $`n`$. In Lemma 30.2 the same assumption makes all the sums random measures; the relation $`\sim`$ itself, which involves only convergent subsequences, does not need it. In Theorem 30.3 it holds automatically if, as in Chapter 23, the sums in (i) are understood to be locally finite measures. If they may be infinite on bounded sets for small $`n`$, the convergence in total variation on each bounded set still holds.
 
-**Checked in Lean:** [`Kallenberg.exists_isNullRandomMeasureArray_ae_not_isBoundedlyFinite_sum`](../Kallenberg/ParticleSystems/PoissonSuperpositions.lean), [`Kallenberg.tendstoInLawVague_sum_iff_of_isPoissonProcess`](../Kallenberg/ParticleSystems/PoissonSuperpositions.lean).
-
-### Corollary 30.8 (p. 690)
-
-Clarification of Corollary 30.8: in (i), the directing random measure is defined on an extension of the probability space, in general. On the given space, (ii) does not imply (i): on a one-point space, an equal mixture of the Poisson laws with means 1 and 2 satisfies (ii), but if the probability space is the space of configurations itself, no directing measure exists on it.
-
-**Checked in Lean:** [`Kallenberg.exists_forall_isThinning_and_not_isCoxProcess`](../Kallenberg/ParticleSystems/CoxThinnings.lean).
+**Checked in Lean:** [`Kallenberg.exists_isNullRandomMeasureArray_ae_not_isBoundedlyFinite_sum`](../Kallenberg/ParticleSystems/PoissonSuperpositions.lean), [`Kallenberg.tendstoInLawVague_sum_iff_of_isPoissonProcess`](../Kallenberg/ParticleSystems/PoissonSuperpositions.lean), [`Kallenberg.subseqEquivInLawVague_sum_of_isCompoundPoissonRandomMeasure`](../Kallenberg/ParticleSystems/PoissonSuperpositions.lean), [`Kallenberg.tendstoInLawLocalTotalVariation_sum_of_isPoissonProcess`](../Kallenberg/ParticleSystems/PoissonSuperpositions.lean).
 
 ### Definition of lattice type immediately before Theorem 30.14 and proof of the sufficiency implication in Theorem 30.14 (i) (pp. 694, 695)
 
-In Theorem 30.14 define lattice type using a proper closed subgroup and discard the reduction to a bounded nonlattice component, which need not exist. Binomial cancellation between equal-mass neighbourhood components followed by closure of the invariant translation subgroup proves sufficiency.
+In Theorem 30.14 define lattice type using a proper closed subgroup and discard the reduction to a bounded nonlattice component, which need not exist. Binomial cancellation between equal-mass neighborhood components followed by closure of the invariant translation subgroup proves sufficiency.
 
 **Checked in Lean:** [`Kallenberg.exists_addSubgroup_ne_top_and_isWeaklyAsymptoticallyInvariant_convPower`](../Kallenberg/ParticleSystems/InvariantScattering.lean), [`Kallenberg.isWeaklyAsymptoticallyInvariant_convPower_iff_isNonLattice`](../Kallenberg/ParticleSystems/InvariantScattering.lean).
 
@@ -730,17 +724,19 @@ Before Corollary 30.15 and before Theorem 30.17 (and in Corollary 30.16 (iii)), 
 
 In the remark after Theorem 30.20, condition (i) is equivalent to uniform integrability of $`(\xi_n B)`$ for every bounded Borel set $`B\in\mathcal{B}^d`$, not for every $`B\in\mathcal{B}^d`$: for the critical identity cluster kernel $`\nu_s=\delta_{\delta_s}`$ and a homogeneous unit-rate Poisson initial process $`\xi`$, condition (i) holds whereas $`\xi_n(\mathbb{R}^d)=\infty`$ a.s. for all $`n`$.
 
+**Checked in Lean:** [`Kallenberg.isStableCluster_iff_tendsto_iSup_lintegral`](../Kallenberg/ParticleSystems/ClusterStability.lean).
+
 ### Lemma 30.24 (pp. 705, 706)
 
-The reduced spatial Palm recursion must shift the descendants of the other branches by the negative selected-descendant displacement. Sample this displacement jointly with its centred reduced cluster.
+The reduced spatial Palm recursion must shift the descendants of the other branches by the negative selected-descendant displacement. Sample this displacement jointly with its centered reduced cluster.
 
 **Checked in Lean:** [`Kallenberg.exists_reducedPalmLaw_ne_conv`](../Kallenberg/ParticleSystems/PalmTrees.lean), [`Kallenberg.reducedPalmLaw_clusterIterate_add`](../Kallenberg/ParticleSystems/PalmTrees.lean).
 
-### Final paragraph before Theorem 31.2, Theorem 31.2 (ii), and opening of the proof of Theorem 31.3 (i) (pp. 710, 711, 712)
+### Theorem 31.1, final paragraph before Theorem 31.2, Theorem 31.2 (ii), and opening of the proof of Theorem 31.3 (i) (pp. 710, 711, 712)
 
-Assume $`P\{\xi\ne0\} \gt 0`$ when asserting $`E\xi\sim\lambda`$ and choosing Haar measure as the equivalent supporting measure. For the zero process take the zero Campbell measure and zero supporting measure. Extend (1) to $`0 \lt \lambda B \lt \infty`$ by dividing its right side by $`\lambda B`$, and use this version in the proof of 31.3 (i).
+In Theorem 31.1 assume that $`T`$ is Borel, as in Theorem 3.4, on which the proof rests. Before Theorem 31.2 and in part (ii) of that theorem, assume $`P\{\xi\ne0\} \gt 0`$ when asserting $`E\xi\sim\lambda`$ and choosing Haar measure as the equivalent supporting measure. For the zero process take the zero Campbell measure and zero supporting measure. Extend (1) to $`0 \lt \lambda B \lt \infty`$ by dividing its right side by $`\lambda B`$, and use this version in the proof of 31.3 (i).
 
-**Checked in Lean:** [`Kallenberg.exists_isEquivariant_isPalmKernel_haar_and_lintegral_eq`](../Kallenberg/PalmMeasures/StationaryDisintegration.lean).
+**Checked in Lean:** [`Kallenberg.exists_isEquivariant_isPalmKernel_haar_and_lintegral_eq`](../Kallenberg/PalmMeasures/StationaryDisintegration.lean), [`Kallenberg.exists_isSupportingMeasure_and_isPalmKernel`](../Kallenberg/PalmMeasures/StationaryDisintegration.lean), [`Kallenberg.exists_isMarkovKernel_and_isPalmKernel_intensity`](../Kallenberg/PalmMeasures/StationaryDisintegration.lean).
 
 ### Palm-version definition before Theorem 31.3, first sentence of the proof of Theorem 31.5 (i), and ergodic comparison before Theorem 31.6 (pp. 711, 714, 716)
 
@@ -748,25 +744,21 @@ With Lebesgue supporting measure in Theorem 31.2 (ii), the ordinary Palm measure
 
 ### Theorem 31.4 (pp. 712, 713)
 
-Restrict the normalized correspondence to probability laws on the time side. For $`\sigma`$-finite pseudo-laws, assume bilateral recurrence and replace the unit roof normalization by the identity between time-side mass and cycle-side roof integral.
+Restrict the correspondence with $`\tilde E t_1(\tilde\xi)=1`$ to time-stationary probability laws. For $`\sigma`$-finite pseudo-laws, assume that $`\xi`$ has infinitely many points on both sides of 0, and replace the condition $`\tilde E t_1(\tilde\xi)=1`$ by the identity between the total mass of the law of $`\zeta`$ and $`\tilde E t_1(\tilde\xi)`$.
 
-**Checked in Lean:** [`Kallenberg.exists_isTimeStationaryLaw_lintegral_orderedPoint_timeToCycle_eq_two`](../Kallenberg/PalmMeasures/PalmInversion.lean).
+**Checked in Lean:** [`Kallenberg.exists_isTimeStationaryLaw_lintegral_orderedPoint_timeToCycle_eq_two`](../Kallenberg/PalmMeasures/PalmInversion.lean), [`Kallenberg.bijOn_timeToCycle_and_invOn_cycleToTime`](../Kallenberg/PalmMeasures/PalmInversion.lean), [`Kallenberg.bijOn_timeToCycle_and_invOn_cycleToTime_sigmaFinite`](../Kallenberg/PalmMeasures/PalmInversion.lean).
 
 ### Statement of Theorem 31.5 and opening of its proof of (i) (p. 714)
 
-Assume $`0 \lt E\xi[0,1]^d \lt \infty`$. Replace the asserted equivalence by $`x\in B_n\Rightarrow(\theta_x\tilde\xi)B_n \gt 0`$, which suffices for the displayed lower bound.
+Assume $`0 \lt E\xi[0,1]^d \lt \infty`$, and in (iii) let $`f`$ be defined on $`T`$. In the proof of (i), replace the asserted equivalence by $`x\in B_n\Rightarrow(\theta_x\tilde\xi)B_n \gt 0`$, which suffices for the displayed lower bound.
 
 **Checked in Lean:** [`Kallenberg.tendsto_measure_apply_eq_one_div_and_measure_apply_pos_div`](../Kallenberg/PalmMeasures/PalmInversion.lean).
 
-### Theorems 31.6 (ii) and 31.8 (ii) (pp. 715, 716, 717, 718)
+### Definition of averages before Theorem 31.6, Theorem 31.6 (ii), proof of Lemma 31.7, and Theorem 31.8 (ii), with the proofs of both theorems (pp. 715, 716, 717, 718)
 
-In Theorems 31.6 (ii) and 31.8 (ii), form the averages with respect to the random measure $`p_n\xi`$ with $`\theta_{-x}`$ instead of $`\theta_x`$, as in formula (4) in the proof of 31.6. The averages with respect to the measures $`\mu_n`$ keep $`\theta_x`$.
+The averages are defined on p. 715 with $`\theta_x`$. For a random measure $`p\xi`$, in Theorems 31.6 (ii) and 31.8 (ii), in their proofs and in the formulas between them, read instead $`\bar f_{p\xi}(\eta)=(\xi p)^{-1}\int f(\theta_{-x}\eta)p(x)\xi(dx)`$, also for $`p=p_n`$, with $`0/0=0`$. Formula (4) in the proof of Theorem 31.6 and the integral for $`\xi_fp_n`$ in the proof of Theorem 31.8 (ii) already have the correct sign. The averages with respect to the measures $`\mu_n`$ keep $`\theta_x`$. In the coupling proof of Lemma 31.7, test invariant sets on the pair $`(\xi,\eta)`$, shifting both coordinates. In the integrability calculation in the proof of Theorem 31.8 (ii), replace $`\mathcal I_{X,\xi}`$ by $`\mathcal I_{\xi,\eta}`$.
 
 **Checked in Lean:** [`Kallenberg.exists_not_tendstoInMeasure_average_vadd_point`](../Kallenberg/PalmMeasures/PalmAverages.lean), [`Kallenberg.exists_not_tendsto_etvDist_average_vadd_point`](../Kallenberg/PalmMeasures/PalmVariation.lean).
-
-### Averages in Theorem 31.6 (ii) and its proof, proof of Lemma 31.7, intervening distributional-average definitions, and Theorem 31.8 (ii) and its proof (pp. 715, 716, 717, 718)
-
-For averages against $`p\cdot\xi`$, use $`(\xi p)^{-1}\int f(\theta_{-x}\eta)p(x)\xi(dx)`$, consistently with (4). In the coupling proof test invariant sets on the pair $`(\xi,\eta)`$, shifting both coordinates. In the integrability calculation replace $`\mathcal I_{X,\xi}`$ by $`\mathcal I_{\xi,\eta}`$.
 
 ### Theorem 31.6 (pp. 716, 717)
 
@@ -790,9 +782,9 @@ Require almost every point to lie in a dissection cell of finite intensity, afte
 
 In Theorem 31.10, $`\lambda`$ should be called the base measure of the Palm disintegration, not a supporting measure. It is a supporting measure precisely when $`\lambda = 0`$ or the mixing variable ($`\rho`$ or $`\kappa`$, respectively) has a strictly positive, possibly infinite, mean.
 
-**Checked in Lean:** [`Kallenberg.exists_isMixedPoissonProcess_and_not_isSupportingMeasure`](../Kallenberg/PalmMeasures/MixedProcessIntensities.lean), [`Kallenberg.exists_isMixedBinomialProcess_and_not_isSupportingMeasure`](../Kallenberg/PalmMeasures/MixedProcessIntensities.lean).
+**Checked in Lean:** [`Kallenberg.exists_isMixedPoissonProcess_and_not_isSupportingMeasure`](../Kallenberg/PalmMeasures/MixedProcessIntensities.lean), [`Kallenberg.exists_isMixedBinomialProcess_and_not_isSupportingMeasure`](../Kallenberg/PalmMeasures/MixedProcessIntensities.lean), [`Kallenberg.isSupportingMeasure_iff_of_isMixedPoissonProcess`](../Kallenberg/PalmMeasures/MixedProcessIntensities.lean), [`Kallenberg.isSupportingMeasure_iff_of_isMixedBinomialProcess`](../Kallenberg/PalmMeasures/MixedProcessIntensities.lean).
 
-### Theorem 31.15 (i), Corollary 31.16 and disintegration under simplicity (pp. 725, 726, 727, 729)
+### Theorem 31.15 (i), Corollary 31.16 and disintegration under simplicity (pp. 725, 726, 727, 728, 729)
 
 In Theorem 31.15 (i) allow test functions on all locally finite configurations, and cite Lemma 31.14 (ii) and (iii) in Corollary 31.16. For full disintegration under simplicity and $`(\Sigma)`$, cover finite deletions by countably many sets isolating them from the residual configuration.
 
@@ -806,11 +798,11 @@ Before Proposition 31.19, when $`\xi S \lt \infty`$ a.s., symmetry of the compou
 
 In Theorem 33.9 (i), the measure is unique once every finite absorbing end point is given infinite mass. Without this convention it is unique only on the interior of $`I`$ and at the reflecting end points.
 
-**Checked in Lean:** [`Kallenberg.exists_isTimeChangeMeasure_ne`](../Kallenberg/OneDimensionalDiffusions/ClockLaws.lean).
+**Checked in Lean:** [`Kallenberg.exists_isTimeChangeMeasure_ne`](../Kallenberg/OneDimensionalDiffusions/ClockLaws.lean), [`Kallenberg.existsUnique_isSpeedMeasure`](../Kallenberg/OneDimensionalDiffusions/Speed.lean), [`Kallenberg.measure_eq_of_isTimeChangeMeasure`](../Kallenberg/OneDimensionalDiffusions/Speed.lean).
 
 ### Theorem 33.9 (ii) (p. 759)
 
-In Theorem 33.9 (ii), assume also that the measure has a finite first moment of the distance to each finite end point in I near that point, and that the extended measure has infinite mass in every neighbourhood of each finite end point outside I.
+In Theorem 33.9 (ii), assume also that the measure has a finite first moment of the distance to each finite end point in I near that point, and that the extended measure has infinite mass in every neighborhood of each finite end point outside I.
 
 **Checked in Lean:** [`Kallenberg.existsUnique_isRegularDiffusion_of_measure`](../Kallenberg/OneDimensionalDiffusions/ClockLaws.lean).
 
@@ -832,23 +824,25 @@ For $`f\in C_b`$, the function $`T_hf`$ need not belong to $`C_0`$ (take $`f=1`$
 
 ### Theorem 34.2 (pp. 773, 774)
 
-In Theorem 34.2, the condition (i) must hold for every $`f`$ in $`C_0^\infty(\mathbb R^d)`$ with the same $`\varepsilon`$, not for one fixed $`f`$: there is an $`\varepsilon \gt 0`$ such that, for every $`f`$ in $`C_0^\infty(\mathbb R^d)`$, equation (1) has a bounded solution on $`[0, \varepsilon] \times \mathbb R^d`$. For a single $`f`$ the implication fails, for example for $`d = 1`$, $`\sigma = 1`$ on $`0 \lt |x| \lt 1`$ and $`\sigma = 0`$ elsewhere, $`b = 0`$, and $`f = 1`$ near $`[-1, 1]`$.
+In Theorem 34.2, the condition (i) must hold for every $`f`$ in $`C_0^\infty(\mathbb R^d)`$, not for one fixed $`f`$: for every such $`f`$ there is an $`\varepsilon \gt 0`$ such that equation (1) has a bounded solution on $`[0, \varepsilon] \times \mathbb R^d`$. For a single $`f`$ the implication fails, for example for $`d = 1`$, $`\sigma = 1`$ on $`0 \lt |x| \lt 1`$ and $`\sigma = 0`$ elsewhere, $`b = 0`$, and $`f = 1`$ near $`[-1, 1]`$.
 
-**Checked in Lean:** [`Kallenberg.exists_isCauchySolutionOn_and_not_uniquenessInLaw`](../Kallenberg/PotentialTheory/CauchyUniqueness.lean).
+**Checked in Lean:** [`Kallenberg.exists_isCauchySolutionOn_and_not_uniquenessInLaw`](../Kallenberg/PotentialTheory/CauchyUniqueness.lean), [`Kallenberg.uniquenessInLaw_of_forall_exists_isCauchySolutionOn`](../Kallenberg/PotentialTheory/CauchyUniqueness.lean).
 
 ### Lemma 34.4 (p. 775)
 
 Require $`0 \lt c \lt |a|`$ in the general cone lemma. Treat the endpoint ray separately, where it is valid only in dimension at most two.
 
-**Checked in Lean:** [`Kallenberg.exists_not_isRegularBoundaryPoint_of_ray`](../Kallenberg/PotentialTheory/DirichletProblem.lean).
+**Checked in Lean:** [`Kallenberg.exists_not_isRegularBoundaryPoint_of_ray`](../Kallenberg/PotentialTheory/DirichletProblem.lean), [`Kallenberg.isRegularBoundaryPoint_of_sphericalCone`](../Kallenberg/PotentialTheory/DirichletProblem.lean), [`Kallenberg.isRegularBoundaryPoint_of_ray_of_le_two`](../Kallenberg/PotentialTheory/DirichletProblem.lean).
 
 ### Definition of the extended hitting and quitting kernels before Theorem 34.19 and proof of Corollary 34.20 (pp. 787, 788)
 
-The quitting times preceding Theorem 34.19 are generally not stopping times. Construct successive entrances after exits from the smaller domain and bound the expected excursion count by occupation in a compact neighbourhood of the conductor.
+The quitting times preceding Theorem 34.19 are generally not stopping times. Construct successive entrances after exits from the smaller domain and bound the expected excursion count by occupation in a compact neighborhood of the conductor.
 
 ### Remark before Theorem 34.24 (definition of superharmonic functions) (p. 791)
 
 Before Theorem 34.24, restrict the sufficiency of testing small balls to lower semicontinuous functions. On $`\mathbb R^2`$ the function $`1 + 1_{|y|=1}`$ satisfies every spherical mean inequality of radius less than one but fails at radius one about the origin.
+
+**Checked in Lean:** [`Kallenberg.isSuperharmonicOn_of_lintegral_sphereUniform_le_of_lt`](../Kallenberg/PotentialTheory/SphereMeans.lean), [`Kallenberg.exists_not_isSuperharmonicOn_of_lintegral_sphereUniform_le_of_lt`](../Kallenberg/PotentialTheory/SphereMeans.lean).
 
 ### Definitions of forms and push-forward before (1), and first identity following (1), before Theorem 35.1 (p. 802)
 
@@ -856,17 +850,21 @@ A smooth map $`\varphi`$ sends a vector field on $`S`$ to a section of $`\varphi
 
 ### Lemma 35.3 (ii) and Corollary 35.17 (ii) (pp. 805, 806, 817)
 
-In Lemma 35.3 (ii) and Corollary 35.17 (ii), the drift of the projection contains a further term, which comes from the Itô form of the projection equation and depends on the covariation of $`X`$ and on the curvature of $`S`$. It vanishes when $`X`$ is isotropic, so (iii) and (iv) are not affected, but not in general: for $`S`$ the unit circle in $`\mathbb R^2`$ and $`X = (W, 0)`$ with $`W`$ a real Brownian motion, the angle $`\theta`$ of the projection has drift $`(1/2) \sin\theta \cos\theta \, dt`$, so the projection is not a martingale in $`S`$ although $`X`$ is one in $`\mathbb R^2`$.
+In Lemma 35.3 (ii) and Corollary 35.17 (ii), the drift of the projection contains a further term, which comes from the Itô form of the projection equation and depends on the covariation of $`X`$ and on the curvature of $`S`$. It vanishes when $`X`$ is isotropic, so (iii) and (iv) are not affected, but not in general: for $`S`$ the unit circle in $`\mathbb R^2`$ and $`X = (W, 0)`$ with $`W`$ a real Brownian motion, the angle $`\theta`$ of the projection has drift $`(1/2) \sin\theta \cos\theta \, dt`$, so the projection started at $`\theta=\pi/4`$ is not a martingale in $`S`$ although $`X`$ is one in $`\mathbb R^2`$ (proved in Lean).
 
-**Correction.** The projection of a local martingale $`X`$ has, before its lifetime, the drift given by half the contraction of the tangential derivative of the projection matrix with the brackets of $`X`$; it is a martingale in $`S`$ exactly when this term vanishes for every smooth function (proved in Lean). In Corollary 35.17 (ii) the same term, with the diffusion rates of $`X`$, is added to the tangential projection of the drift (proved in Lean). Without it both fail: $`S`$ the unit circle, $`X = (W, 0)`$ with $`W`$ a real Brownian motion, started at angle $`\pi/4`$ (proved in Lean).
+**Correction.** The projection $`\hat X`$ of a continuous local martingale $`X`$ has in $`S`$, before its lifetime, the drift $`\frac12\sum_{i,j}P(\hat X)\{(\partial_{Pe_i}P)(\hat X)\,e_j\}\,d[X^i,X^j]`$, where $`P(x)`$ is the orthogonal projection onto $`T_xS`$ and $`\partial_{Pe_i}`$ is the derivative in the direction of the tangent vector $`P(x)e_i`$. The process $`\hat X`$ is a martingale in $`S`$ before its lifetime exactly when this drift vanishes, that is, when its pairing with $`df`$ vanishes for every smooth function $`f`$ on $`S`$ (proved in Lean). In Corollary 35.17 (ii) the same term, with the diffusion rates of $`X`$ in place of the brackets, is added to the tangential projection of the drift (proved in Lean).
 
-**Checked in Lean:** [`Kallenberg.exists_isMaximalProjection_and_not_isConnectionMartingale`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean).
+**Checked in Lean:** [`Kallenberg.exists_isMaximalProjection_and_not_isConnectionMartingale`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean), [`Kallenberg.IsStratonovichProjectionBefore.exists_covariation_of_isContinuousLocalMartingale`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean), [`Kallenberg.IsStratonovichProjectionBefore.exists_isLocalDriftBefore`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean).
 
-### Lemma 35.3 (ii) and its proof, and Corollary 35.17 (ii) (p. 806)
+### Lemma 35.3 (ii) and its proof, and Corollary 35.17 (ii) (pp. 806, 817)
 
 In Lemma 35.3 (ii) and Corollary 35.17 (ii), account for the tangential Stratonovich correction, which can be nonzero for anisotropic driving noise. Use projected covariance $`PCP^T`$ and restrict projection assertions to the maximal lifetime.
 
-**Checked in Lean:** [`Kallenberg.IsStratonovichProjectionBefore.exists_isLocalDriftBefore`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean), [`Kallenberg.IsStratonovichProjectionBefore.exists_isLocalDiffusionRateBefore`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean).
+**Checked in Lean:** [`Kallenberg.IsStratonovichProjectionBefore.exists_isLocalDriftBefore`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean), [`Kallenberg.IsStratonovichProjectionBefore.exists_isLocalDiffusionRateBefore`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean), [`Kallenberg.IsStratonovichProjectionBefore.isSemimartingaleCovariation`](../Kallenberg/StochasticGeometry/ProjectedCharacteristics.lean).
+
+### Proof of Theorem 35.5, proof of Theorem 35.6 (i) $`\Rightarrow`$ (ii), Theorem 35.7, and proof of Theorem 35.8 (ii), converse direction (pp. 808, 809, 810)
+
+In the last display of the proof of Theorem 35.5 replace the final minus sign by a plus sign. In Theorem 35.6 shrink the chart and use a cutoff to obtain the smooth extension to $`\mathbb R^n`$. In Theorem 35.7, let $`U`$ be the domain of the chosen local coordinates and suppose $`X_0\in U`$ almost surely. The three conditions are equivalent on $`[0,\zeta)`$ for any almost surely positive announced lifetime $`\zeta`$ before which $`X`$ remains in $`U`$, in particular for the first exit time from $`U`$. Interpret the coordinate identities and covariations by stopping at times announcing $`\zeta`$. In Theorem 35.8 write $`A=H\cdot C`$, with $`H=(dA^i/dC)_i`$, and impose $`H_t\perp T_{X_t}S`$ for $`C`$-almost every $`t`$, modifying $`H`$ on a $`C`$-null set to obtain orthogonality everywhere.
 
 ### Theorem 35.13 (ii) (p. 813)
 
@@ -886,13 +884,13 @@ In the remark after Theorem 35.15, for fixed $`X`$ the evaluation map $`f\mapsto
 
 ### Corollary 35.18 (ii) and Theorem 35.19 (pp. 817, 818)
 
-In Corollary 35.18 (ii), smooth rates determine in law a unique maximal diffusion, defined up to its explosion time; it need not be a Feller process. On a compact manifold it is defined for all times and is Feller. In Theorem 35.19, understand the diffusion up to explosion and the generator on smooth functions with compact support.
+In Corollary 35.18 (ii), smooth rates determine in law a unique maximal diffusion, defined up to its explosion time; it need not be a Feller process. On a compact manifold it is defined for all times and is Feller. In Theorem 35.19, where $`X`$ is defined for all times, the diffusion in (iii) may explode from other starting points, and its generator is understood on smooth functions with compact support.
 
 **Checked in Lean:** [`Kallenberg.exists_smooth_rates_not_isFellerFamily`](../Kallenberg/StochasticGeometry/DeterministicDiffusions.lean).
 
-### Definition of normal coordinates immediately before Theorem 35.21 and proof of Theorem 35.21 (iii) (pp. 819, 820)
+### Proof of Lemma 35.20 (ii), definition of normal coordinates immediately before Theorem 35.21, and proof of Theorem 35.21 (iii) (pp. 819, 820)
 
-Coordinate vector fields need not be local gradients. Derive 35.21 (iii) by expanding the Lie derivative in coordinates, and interpret normal coordinates using the metric geodesics.
+Coordinate vector fields need not be local gradients. Derive 35.21 (iii) by expanding the Lie derivative in coordinates, and interpret normal coordinates using the metric geodesics. In the proof of Lemma 35.20 (ii), replace “for any curve $`\gamma`$ in $`S`$” by “for any smooth curve $`\gamma`$ in $`S'`$”, with $`\varphi\circ\gamma`$ understood when computing the ambient speed.
 
 ### Theorem 35.22 (iii) (p. 821)
 
@@ -902,7 +900,7 @@ In Theorem 35.22 (iii), take $`B`$ to be a Brownian motion with its maximal life
 
 ### Theorem 35.24 (ii), and proof of (i) $`\Rightarrow`$ (iii) (pp. 822, 823)
 
-In Theorem 35.24 (ii), let $`B`$ be a Brownian motion with a positive lifetime, starting from any point. In the proof of (i) $`\Rightarrow`$ (iii), replace $`\rho[M]`$ by $`n^{-1} \rho[M]`$, with $`n = \dim S`$, in the first two lines of the display.
+In Theorem 35.24 (ii), let $`B`$ be a Brownian motion with a positive lifetime announced by optional times, starting from any point. In the proof of (i) $`\Rightarrow`$ (iii), replace $`\rho[M]`$ by $`n^{-1} \rho[M]`$, with $`n = \dim S`$, in the first two lines of the display.
 
 **Checked in Lean:** [`Kallenberg.not_isHarmonicMap_and_forall_isManifoldBrownianMotion`](../Kallenberg/StochasticGeometry/BrownianTests.lean).
 
@@ -910,7 +908,7 @@ In Theorem 35.24 (ii), let $`B`$ be a Brownian motion with a positive lifetime, 
 
 In Theorem 35.25 (i), require the left increment $`X_s^{-1} X_t`$ to be independent of $`F_s`$, for the filtration $`F`$ used to define the local rates $`A`$ and $`C`$. The equalities in (ii) hold almost everywhere for $`P \times dt`$.
 
-**Checked in Lean:** [`Kallenberg.exists_isContinuousLeftLevyProcess_induced_and_not_isLeftInvariantVectorField`](../Kallenberg/StochasticGeometry/InvariantDiffusions.lean).
+**Checked in Lean:** [`Kallenberg.exists_isContinuousLeftLevyProcess_induced_and_not_isLeftInvariantVectorField`](../Kallenberg/StochasticGeometry/InvariantDiffusions.lean), [`Kallenberg.isContinuousLeftLevyProcess_iff_exists_isLeftInvariant`](../Kallenberg/StochasticGeometry/InvariantDiffusions.lean).
 
 ### Corollary A1.3 (p. 828)
 
@@ -1006,7 +1004,7 @@ Before taking the supremum in Theorem 2.8, prove bounded range on each bounded p
 
 ### Proof of Lemma 2.17 (pp. 43, 44)
 
-In Lemma 2.17 first apply the interval selection estimate to finite subfamilies or restrict centres and radii to bounded windows. Pass to the full family by increasing limits.
+In Lemma 2.17 first apply the interval selection estimate to finite subfamilies or restrict centers and radii to bounded windows. Pass to the full family by increasing limits.
 
 ### Proof of Theorem 2.22 (i) (p. 48)
 
@@ -1042,7 +1040,7 @@ The proof says that the $`\tilde\eta_n`$ are bounded; what is needed to deduce $
 
 ### Proof of Theorem 6.11 (pp. 133, 134)
 
-The supremum norms of the first partial derivatives of $`\varphi^{*n}`$ are of order $`n^{-(d+1)/2}`$, not $`n^{-1-d/2}`$. Since $`p_h`$ has no first absolute moment, the claim for the normal distribution should be deduced instead from the uniform continuity of $`\varphi`$ and dominated convergence, after scaling by $`n^{1/2}`$. In the inversion formula replace $`e^{ixt}`$ by $`e^{-ixt}`$, and in the Taylor expansion replace $`\hat\mu_n(t)`$ by $`\hat\mu^n(t)`$. The expansion $`e^{-nt^2/2}\{1+nt^2o(1)\}`$ is not in general uniform in $`n`$ for $`t`$ in a fixed neighbourhood of 0. Use instead that, for some $`a \gt 0`$ and all small $`\lvert t\rvert`$, $`\lvert\hat\mu^n(t)-\hat\nu^n(t)\rvert\le n\,\lvert\hat\mu(t)-\hat\nu(t)\rvert\,e^{-a(n-1)t^2}`$ with $`\hat\mu(t)-\hat\nu(t)=o(t^2)`$, and apply dominated convergence after the substitution $`t\mapsto n^{-1/2}t`$. The theorem is correct.
+The supremum norms of the first partial derivatives of $`\varphi^{*n}`$ are of order $`n^{-(d+1)/2}`$, not $`n^{-1-d/2}`$. Since $`p_h`$ has no first absolute moment, the claim for the normal distribution should be deduced instead from the uniform continuity of $`\varphi`$ and dominated convergence, after scaling by $`n^{1/2}`$. In the inversion formula replace $`e^{ixt}`$ by $`e^{-ixt}`$, and in the Taylor expansion replace $`\hat\mu_n(t)`$ by $`\hat\mu^n(t)`$. The expansion $`e^{-nt^2/2}\{1+nt^2o(1)\}`$ is not in general uniform in $`n`$ for $`t`$ in a fixed neighborhood of 0. Use instead that, for some $`a \gt 0`$ and all small $`\lvert t\rvert`$, $`\lvert\hat\mu^n(t)-\hat\nu^n(t)\rvert\le n\,\lvert\hat\mu(t)-\hat\nu(t)\rvert\,e^{-a(n-1)t^2}`$ with $`\hat\mu(t)-\hat\nu(t)=o(t^2)`$, and apply dominated convergence after the substitution $`t\mapsto n^{-1/2}t`$. The theorem is correct.
 
 ### Proof of Theorem 6.12 (p. 135)
 
@@ -1224,7 +1222,7 @@ In the proof of Theorem 15.21, take $`B \subset \{f_1 \gt 1\}`$ with $`0 \lt \mu
 
 ### Proof of Proposition 16.4, (i) $`\Rightarrow`$ (ii) and (ii) $`\Rightarrow`$ (iii) (p. 348)
 
-Use the expected squared norm of the centred Poisson integral and include the upper radius in the difference annulus. Apply the scalar Fourier estimate coordinatewise. In the proof of Proposition 16.4, (i) $`\Rightarrow`$ (ii), replace $`u\le a`$ by $`0\le u\le a`$ (or $`|u|\le a`$).
+Use the expected squared norm of the centered Poisson integral and include the upper radius in the difference annulus. Apply the scalar Fourier estimate coordinatewise. In the proof of Proposition 16.4, (i) $`\Rightarrow`$ (ii), replace $`u\le a`$ by $`0\le u\le a`$ (or $`|u|\le a`$).
 
 ### Proof of Proposition 16.4, and remark after Corollary 16.10 (pp. 348, 349, 353)
 
@@ -1394,7 +1392,7 @@ In Theorem 21.30 (ii), replace the initial moment-difference estimate by the add
 
 ### Proof of Lemma 22.4 (p. 491)
 
-When the common first moment $`c`$ vanishes, the centred distribution is concentrated at zero. Choose the mixing distribution concentrated at $`(0,0)`$ separately.
+When the common first moment $`c`$ vanishes, the centered distribution is concentrated at zero. Choose the mixing distribution concentrated at $`(0,0)`$ separately.
 
 ### Opening of the proof of Theorem 22.11 (p. 496)
 
@@ -1422,7 +1420,7 @@ In the predictable-clock portion of the proof of Theorem 22.17, define $`\kappa_
 
 ### Proof of Theorem 22.20 (p. 502)
 
-In Theorem 22.20, stop each centred coordinate walk at the end of the fixed time interval before applying Theorem 22.17 (ii). Rescale by a sufficiently large constant to bound both jumps and terminal predictable quadratic variation by one.
+In Theorem 22.20, stop each centered coordinate walk at the end of the fixed time interval before applying Theorem 22.17 (ii). Rescale by a sufficiently large constant to bound both jumps and terminal predictable quadratic variation by one.
 
 ### Proof of Theorem 23.6 (p. 511)
 
@@ -1436,7 +1434,7 @@ In the converse proof of Lemma 23.10 (ii), part (i) cannot be applied before est
 
 In the proof of Lemma 23.10 (ii), display (12), replace the upper bound by $`2\tilde w_t(x,h) + 2J_t(x)`$. The last interval of a partition may be shorter than $`h`$, so two jumps can be within distance $`h`$ when the second occurs at $`t`$; for example $`t = 1`$, $`h = 1/2`$ and unit jumps at $`0.9`$ and $`1`$. The lemma itself is not affected.
 
-**Checked in Lean:** [`Kallenberg.exists_two_mul_modifiedModulus_add_lt_modulusOfContinuityOn`](../Kallenberg/FunctionalConvergence/PathCompactness.lean).
+**Checked in Lean:** [`Kallenberg.exists_two_mul_modifiedModulus_add_lt_modulusOfContinuityOn`](../Kallenberg/FunctionalConvergence/PathCompactness.lean), [`Kallenberg.modifiedModulus_sup_le_modulusOfContinuityOn_le`](../Kallenberg/FunctionalConvergence/PathCompactness.lean).
 
 ### Proof of Theorem 23.14 (p. 516)
 
@@ -1662,13 +1660,9 @@ For an arbitrary harmonic minorant $`k\le f`$, apply localization and Fatou's le
 
 In the proof of Proposition 34.32 (iii), the hypothesis that $`U(1_D\nu)`$ is bounded on bounded domains $`D`$ does not make $`G^D\nu`$ harmonic (or finite) on $`D\setminus\mathrm{supp}\,\nu`$ for unbounded domains $`D`$: on $`\mathbb{R}^3`$ with $`\nu(dy)=1\{|y| \gt 1\}\,dy`$, the hypothesis holds while $`G^{\mathbb{R}^3}\nu\equiv\infty`$ on the open unit ball $`\mathbb{R}^3\setminus\mathrm{supp}\,\nu`$. Apply the argument to bounded domains $`D_n\uparrow\mathbb{R}^d`$ and pass to the union.
 
-### Proof of Theorem 35.5, proof of Theorem 35.6 (i) $`\Rightarrow`$ (ii), and proof of Theorem 35.8 (ii), converse direction (pp. 808, 810)
-
-In the last display of the proof of Theorem 35.5 replace the final minus sign by a plus sign. In Theorem 35.6 shrink the chart and use a cutoff to obtain the smooth extension to $`\mathbb R^n`$. In Theorem 35.8 write $`A=H\cdot C`$, with $`H=(dA^i/dC)_i`$, and impose $`H_t\perp T_{X_t}S`$ for $`C`$-almost every $`t`$, modifying $`H`$ on a $`C`$-null set to obtain orthogonality everywhere.
-
 ### Theorem 35.22, statement and proof (pp. 821, 822)
 
-In the proof of (i) $`\Rightarrow`$ (ii)–(iii), normal coordinates $`h^i`$ have orthonormal gradients only at $`x`$, so $`[h^i\circ M, h^j\circ M] = \delta^{ij} [h^i\circ M]`$ and $`[h^i\circ M] = [h^1\circ M]`$ do not follow near $`x`$; use instead pairs of functions with orthogonal gradients of equal norm throughout a neighbourhood. In the proof of (ii) $`\Rightarrow`$ (i), delete the factor $`\mathrm{tr}\, e^{\otimes 2}`$ in the last displayed line. In the statement and proof, division by $`n`$ requires $`n \ge 1`$.
+In the proof of (i) $`\Rightarrow`$ (ii)–(iii), normal coordinates $`h^i`$ have orthonormal gradients only at $`x`$, so $`[h^i\circ M, h^j\circ M] = \delta^{ij} [h^i\circ M]`$ and $`[h^i\circ M] = [h^1\circ M]`$ do not follow near $`x`$; use instead pairs of functions with orthogonal gradients of equal norm throughout a neighborhood. In the proof of (ii) $`\Rightarrow`$ (i), delete the factor $`\mathrm{tr}\, e^{\otimes 2}`$ in the last displayed line. In the statement and proof, division by $`n`$ requires $`n \ge 1`$.
 
 ### Proof of Theorem 35.24, (i) $`\Rightarrow`$ (iii) (p. 823)
 
@@ -1688,7 +1682,7 @@ Use the compactifying transform $`u\mapsto u/(1+u)`$, with value $`1`$ at infini
 
 ### Proof of Lemma A6.2 (p. 845)
 
-In A6.2 use one metric and replace the neighbourhood closure equality by $`K_\varepsilon\subseteq\overline{K_\varepsilon}\subseteq K_{\varepsilon+\delta}`$ for every $`\delta \gt 0`$. Monotonicity then gives the desired equality of values at continuity radii.
+In A6.2 use one metric and replace the neighborhood closure equality by $`K_\varepsilon\subseteq\overline{K_\varepsilon}\subseteq K_{\varepsilon+\delta}`$ for every $`\delta \gt 0`$. Monotonicity then gives the desired equality of values at continuity radii.
 
 ## Exercises
 
@@ -1874,7 +1868,7 @@ In Chapter 20 Exercise 3, the second stopping identity should read $`E M_\tau^2=
 
 ### Exercise 20.14 (p. 462)
 
-For a centred Lévy process $`X`$ with Lévy measure $`\nu`$, show that $`X\in\mathcal M_{\rm loc}^2`$ iff $`X`$ is a square-integrable martingale on every finite horizon, equivalently iff $`\int x^2\nu(dx) \lt \infty`$. In that case $`\langle X\rangle_t=t\,\mathrm{Var}(X_1)`$.
+For a centered Lévy process $`X`$ with Lévy measure $`\nu`$, show that $`X\in\mathcal M_{\rm loc}^2`$ iff $`X`$ is a square-integrable martingale on every finite horizon, equivalently iff $`\int x^2\nu(dx) \lt \infty`$. In that case $`\langle X\rangle_t=t\,\mathrm{Var}(X_1)`$.
 
 ### Exercise 20.14 (p. 462)
 
@@ -2061,12 +2055,6 @@ In the proof of Lemma 2.20 (ii) end both outer argument tuples with $`\sigma_{i_
 ### Proof of Theorem 2.22 (i), definitions preceding Theorem 2.23, proofs of Theorem 2.23 (i)–(ii) and Theorem 2.24 (pp. 48, 49, 50)
 
 Replace “Proposition” by “Theorem” for 2.21 in 2.22 (i), 2.22 and 2.14 in 2.23 (i), 2.21 in 2.23 (ii), and 2.23 in 2.24. In 2.23 (ii) take $`A\in\mathcal B(\mathbb R)`$. Define $`F_t^d=\sum_{0 \lt s\le t}\Delta F_s`$ for $`t\ge0`$ and $`F_t^d=-\sum_{t \lt s\le0}\Delta F_s`$ for $`t \lt 0`$, and define $`\nu^a=\sum_{t\in\mathbb R}\nu\{t\}\delta_t`$.
-
-### Lemma 3.2 (pp. 57, 58)
-
-In (vi), $`\mathcal M_S`$ should be $`\mathcal M_T`$: the measure argument of $`h`$ is a measure on $`T`$.
-
-**Checked in Lean:** [`ProbabilityTheory.Kernel.IsUniformlySigmaFinite.isJointlySigmaFinite_and_exists_normalizing_density`](../Kallenberg/Kernel/Disintegration.lean).
 
 ### Proof of Theorem 3.7 (ii) (p. 63)
 

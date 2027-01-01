@@ -97,8 +97,8 @@ theorem exists_measure_apply_pos_div_intensity_eq_zero :
 not hold: if `ξ = δ_U`, with `U` uniform on `[0, 1]`, then the total variation between the
 conditional law of `1_B ξ` given `ξ B = 1` and the Palm law of `1_B ξ` at `s` is `2`, the largest
 possible value, for almost every `s` and for all the sets `B ∋ s` of any dissection system. The
-first law is that of `δ_σ`, with `σ` uniform on `B`, and the second one is the unit mass at `δ_s`.
--/
+first law is that of `δ_σ`, with `σ` uniform on `B ∩ [0, 1]`, and the second one is the unit mass at
+`δ_s`. -/
 theorem etvDist_cond_palmKernel_dirac_eq_two {I : ℕ → ℕ → Set ℝ} (hI : IsDissectionSystem I) {κ : Kernel ℝ (BoundedlyFiniteMeasure ℝ)}
     (hκ : IsPalmKernel κ (volume.restrict (Set.Icc 0 1)) (fun ω : ℝ ↦ Measure.dirac ω) (fun ω ↦ (Measure.dirac ω).boundedlyFiniteVersion)
       (volume.restrict (Set.Icc 0 1))) :

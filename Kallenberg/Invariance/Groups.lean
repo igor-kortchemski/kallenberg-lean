@@ -720,8 +720,9 @@ theorem _root_.MeasureTheory.Measure.modularHom_spec : Measurable lam.modularHom
   exact ⟨lam.measurable_modularHom, lam.modularHom_pos,
     lam.inv_eq_withDensity_modularHom, lam.map_mul_right_eq_modularHom_smul⟩
 
-/-- [kallenberg2021], Lemma 3.11: normalized orbit measures have unit normalizing integral, are
+/-- [kallenberg2021], Lemma 3.11: normalized orbit measures are σ-finite,
 constant on orbits, invariant under shifts, and unchanged by moving the base point along its orbit.
+Their normalizing integral is one by `MeasureTheory.Measure.lintegral_orbitKernel`.
 The singularity assertion is deliberately separate because it needs stronger hypotheses. -/
 theorem _root_.MeasureTheory.Measure.IsNormalizing.orbitKernel_spec [MulAction G S] [MeasurableSMul₂ G S] {g : S → ℝ≥0}
     (hg : lam.IsNormalizing g) :

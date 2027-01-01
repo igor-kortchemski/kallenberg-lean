@@ -121,7 +121,9 @@ and let `r n → ∞`. For each `n`, suppose the càdlàg process `X n` satisfie
 almost surely for all `t` together. Let `Z` be a Lévy process in `ℝᵈ` with càdlàg paths. Then
 `X n 1 → Z 1` in distribution if and only if `X n → Z` in distribution for the Skorohod topology.
 The numbers `r n` correspond to `m_n` in the book. It is not needed that they be integers. The
-random walks and the limit may be defined on different probability spaces. -/
+random walks and the limit may be defined on different probability spaces. The start at `0` is
+needed, see
+`Kallenberg.exists_isRandomWalkFrom_tendstoInDistribution_eval_one_not_tendstoInDistribution`. -/
 theorem tendstoInDistribution_eval_one_iff_of_isRandomWalk (hY : ∀ n, IsRandomWalk (Y n) (P n)) (hr : Tendsto r atTop atTop)
     (hX : ∀ n, ∀ᵐ ω ∂P n, ∀ t, X n ω t = Y n ⌊r n * t⌋₊ ω) (hZ : IsLevyProcess (fun t ω ↦ Z ω t) P') :
     TendstoInDistribution (fun n ω ↦ X n ω 1) atTop (fun ω ↦ Z ω 1) P P' ↔ TendstoInDistribution X atTop Z P P' := by

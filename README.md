@@ -34,7 +34,7 @@ Add to the `lakefile.toml` of a project on Lean `v4.35.0` and Mathlib `v4.35.0`:
 [[require]]
 name = "kallenberg"
 git = "https://github.com/igor-kortchemski/kallenberg-lean"
-rev = "v1.0.0"
+rev = "v1.1.0"
 ```
 
 then run `lake update kallenberg` and `lake exe cache get`. For example, the mean
@@ -72,8 +72,8 @@ the book:
 
 A few results are in the folder of another chapter, where their proof belongs: the result index gives the
 module of each one. `Kallenberg.Appendix` has results of Appendices A1 to A6; the other results of A5
-to A7 are in the modules of the chapters that use them. `Kallenberg.Counterexamples` has some
-counterexamples of the first chapters.
+to A7 are in the modules of the chapters that use them. `Kallenberg.Counterexamples` has many
+of the counterexamples; the others are beside the theorems that they accompany.
 
 ## What is covered
 
@@ -82,41 +82,41 @@ counterexamples of the first chapters.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1. Sets and functions, measures and integration | 39 | 36 | 0 | 3 | 0 |
 | 2. Measure extension and decomposition | 29 | 28 | 0 | 1 | 0 |
-| 3. Kernels, disintegration, and invariance | 19 | 9 | 5 | 5 | 0 |
+| 3. Kernels, disintegration, and invariance | 19 | 9 | 4 | 6 | 0 |
 | 4. Processes, distributions, and independence | 26 | 25 | 0 | 1 | 0 |
-| 5. Random sequences, series, and averages | 33 | 29 | 3 | 1 | 0 |
-| 6. Gaussian and Poisson convergence | 23 | 20 | 1 | 2 | 0 |
-| 7. Infinite divisibility and general null arrays | 16 | 16 | 0 | 0 | 0 |
+| 5. Random sequences, series, and averages | 33 | 29 | 1 | 3 | 0 |
+| 6. Gaussian and Poisson convergence | 23 | 19 | 1 | 3 | 0 |
+| 7. Infinite divisibility and general null arrays | 16 | 15 | 0 | 1 | 0 |
 | 8. Conditioning and disintegration | 25 | 24 | 0 | 1 | 0 |
 | 9. Optional times and martingales | 33 | 31 | 2 | 0 | 0 |
 | 10. Predictability and compensation | 27 | 23 | 0 | 4 | 0 |
 | 11. Markov properties and discrete-time chains | 26 | 25 | 0 | 1 | 0 |
-| 12. Random walks and renewal processes | 24 | 20 | 3 | 1 | 0 |
+| 12. Random walks and renewal processes | 24 | 20 | 0 | 4 | 0 |
 | 13. Jump-type chains and branching processes | 20 | 16 | 1 | 3 | 0 |
 | 14. Gaussian processes and Brownian motion | 29 | 22 | 5 | 2 | 0 |
-| 15. Poisson and related processes | 24 | 12 | 3 | 9 | 0 |
-| 16. Independent-increment and Lévy processes | 24 | 14 | 2 | 8 | 0 |
-| 17. Feller processes and semi-groups | 29 | 24 | 3 | 2 | 0 |
-| 18. Itô integration and quadratic variation | 26 | 22 | 4 | 0 | 0 |
+| 15. Poisson and related processes | 24 | 14 | 1 | 9 | 0 |
+| 16. Independent-increment and Lévy processes | 24 | 14 | 1 | 9 | 0 |
+| 17. Feller processes and semi-groups | 29 | 25 | 2 | 2 | 0 |
+| 18. Itô integration and quadratic variation | 26 | 23 | 3 | 0 | 0 |
 | 19. Continuous martingales and Brownian motion | 26 | 17 | 5 | 4 | 0 |
 | 20. Semi-martingales and stochastic integration | 25 | 23 | 0 | 2 | 0 |
 | 21. Malliavin calculus | 32 | 28 | 0 | 4 | 0 |
 | 22. Skorohod embedding and functional convergence | 20 | 16 | 1 | 3 | 0 |
 | 23. Convergence in distribution | 25 | 17 | 2 | 6 | 0 |
 | 24. Large deviations | 18 | 17 | 0 | 1 | 0 |
-| 25. Stationary processes and ergodic theory | 30 | 26 | 0 | 4 | 0 |
+| 25. Stationary processes and ergodic theory | 30 | 27 | 0 | 3 | 0 |
 | 26. Ergodic properties of Markov processes | 21 | 19 | 0 | 2 | 0 |
-| 27. Symmetric distributions and predictable maps | 16 | 11 | 1 | 4 | 0 |
-| 28. Multi-variate arrays and symmetries | 25 | 17 | 4 | 4 | 0 |
+| 27. Symmetric distributions and predictable maps | 16 | 12 | 1 | 3 | 0 |
+| 28. Multi-variate arrays and symmetries | 25 | 17 | 3 | 5 | 0 |
 | 29. Local time, excursions, and additive functionals | 25 | 23 | 0 | 2 | 0 |
-| 30. Random measures, smoothing and scattering | 25 | 20 | 1 | 4 | 0 |
-| 31. Palm and Gibbs kernels, local approximation | 20 | 11 | 4 | 5 | 0 |
-| 32. Stochastic equations and martingale problems | 16 | 15 | 0 | 1 | 0 |
+| 30. Random measures, smoothing and scattering | 25 | 21 | 2 | 2 | 0 |
+| 31. Palm and Gibbs kernels, local approximation | 20 | 11 | 2 | 7 | 0 |
+| 32. Stochastic equations and martingale problems | 16 | 15 | 1 | 0 | 0 |
 | 33. One-dimensional SDEs and diffusions | 19 | 17 | 0 | 2 | 0 |
 | 34. PDE connections and potential theory | 32 | 28 | 0 | 4 | 0 |
-| 35. Stochastic differential geometry | 25 | 19 | 0 | 6 | 0 |
-| **All chapters** | **872** | **720** | **50** | **102** | **0** |
-| Appendices A1 to A7 | 45 | 37 | 2 | 6 | 0 |
+| 35. Stochastic differential geometry | 25 | 18 | 0 | 7 | 0 |
+| **All chapters** | **872** | **724** | **38** | **110** | **0** |
+| Appendices A1 to A7 | 45 | 36 | 3 | 6 | 0 |
 <!-- /coverage -->
 
 - **In full**: every part has a proof, of the same statement or of a more general one.

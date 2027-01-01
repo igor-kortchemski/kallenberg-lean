@@ -57,12 +57,11 @@ Here the same functions `f`, `g` work for every measurable realization of the jo
 `ξ ∘ π`, `η ∘ π` on such an extension, see `exists_extension_isUniformFamily_indepFun`.
 
 The space `S` of the values of `ξ` is a Borel space, as needed for Theorem 8.17, which the proof
-uses. Without a restriction on `S` the assertion can fail: if `S` has two points and the trivial
-σ-field, `η` is constant and `ξ_j` takes each value with probability `1/2`, then `g` does not depend
-on its first argument, and `f (η_j, ζ_j)` cannot be equal to `ξ_j` almost surely. The space `T` of
-the values of `η` is arbitrary. The index set need not be countable, as it is in the book; `ξ'_j` is
-then recovered almost surely for each `j` separately. It is not empty, since otherwise `f` need not
-exist for empty `S`. -/
+uses. Without a restriction on `S` the assertion can fail, see
+`Kallenberg.exists_condIndepField_not_exists_measurable_coding`. The space `T` of the values of `η`
+is arbitrary. The index set need not be countable, as it is in the book; `ξ'_j` is then recovered
+almost surely for each `j` separately. It is not empty, since otherwise `f` need not exist for empty
+`S`. -/
 theorem exists_measurable_coding_of_condIndepField {ι : Type*} [Nonempty ι] [StandardBorelSpace S] {ξ : ι → Ω → S} {η : ι → Ω → T}
     (hξ : ∀ j, Measurable (ξ j)) (hη : ∀ j, Measurable (η j))
     (hid : ∀ i j, IdentDistrib (fun ω ↦ (ξ i ω, η i ω)) (fun ω ↦ (ξ j ω, η j ω)) P P)

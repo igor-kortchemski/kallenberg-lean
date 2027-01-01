@@ -87,12 +87,14 @@ variable {d : ℕ} {Ω : ℕ → Type*} {Ω' : Type*} {m : ∀ n, MeasurableSpac
   [∀ n, IsProbabilityMeasure (P n)] {P' : Measure Ω'} [IsProbabilityMeasure P'] {Y : ∀ n, ℕ → Ω n → EuclideanSpace ℝ (Fin d)}
   {r : ℕ → ℝ≥0} {X : ∀ n, Ω n → CadlagMap ℝ≥0 (EuclideanSpace ℝ (Fin d))} {Z : Ω' → CadlagMap ℝ≥0 (EuclideanSpace ℝ (Fin d))}
 
-/-- For [kallenberg2021], Theorem 23.14 (Skorohod), let `Y n` be random walks in `ℝᵈ` and let
-`r n → ∞`. For each `n`, suppose the càdlàg process `X n` satisfies `X n t = Y n ⌊r n t⌋` almost
-surely for all `t` together. Let `Z` be a Lévy process in `ℝᵈ` with càdlàg paths. Then `X n 1 → Z 1`
-in distribution if and only if `X n → Z` in distribution for the Skorohod topology. The numbers
-`r n` correspond to `m_n` in the book. It is not needed that they be integers. The random walks and
-the limit may be defined on different probability spaces. -/
+/-- For [kallenberg2021], Theorem 23.14 (Skorohod), let `Y n` be random walks in `ℝᵈ` started at `0`
+and let `r n → ∞`. For each `n`, suppose the càdlàg process `X n` satisfies `X n t = Y n ⌊r n t⌋`
+almost surely for all `t` together. Let `Z` be a Lévy process in `ℝᵈ` with càdlàg paths. Then
+`X n 1 → Z 1` in distribution if and only if `X n → Z` in distribution for the Skorohod topology.
+The numbers `r n` correspond to `m_n` in the book. It is not needed that they be integers. The
+random walks and the limit may be defined on different probability spaces. The start at `0` is
+needed, see
+`Kallenberg.exists_isRandomWalkFrom_tendstoInDistribution_eval_one_not_tendstoInDistribution`. -/
 theorem tendstoInDistribution_eval_one_iff_of_isRandomWalk (hY : ∀ n, IsRandomWalk (Y n) (P n)) (hr : Tendsto r atTop atTop)
     (hX : ∀ n, ∀ᵐ ω ∂P n, ∀ t, X n ω t = Y n ⌊r n * t⌋₊ ω) (hZ : IsLevyProcess (fun t ω ↦ Z ω t) P') :
     TendstoInDistribution (fun n ω ↦ X n ω 1) atTop (fun ω ↦ Z ω 1) P P' ↔ TendstoInDistribution X atTop Z P P' := by

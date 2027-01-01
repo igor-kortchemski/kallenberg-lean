@@ -250,8 +250,8 @@ theorem continuous_bounded_density_of_hasDivergence_normalized_gradient {ζ : H 
 
 /-- A counterexample for [kallenberg2021], Theorem 21.31, without a condition on the normalized
 gradient: the cube of a standard normal variable satisfies the other hypotheses, and its derivative
-has a divergence, but it has no bounded continuous density. Its normalized gradient is not even in
-`L²`. -/
+has a divergence, but it has no bounded continuous density. Its normalized gradient is not in the
+domain of the divergence. -/
 theorem exists_hasDivergence_gradient_not_exists_bounded_continuous_density :
     let ζ : ℝ → ℝ → ℝ := fun h x ↦ h * x
     let ξ : ℝ → ℝ := fun x ↦ x ^ 3

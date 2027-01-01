@@ -1535,6 +1535,17 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "title": "An arc of a parabola",
+     "text": "The two integrals can differ at a point. Let $C=\\{(x,x^2):0\\le x\\le1\\}$, and let $\\lambda$ be the sum over all $v\\in\\mathbb R^2$ of the laws of $v+(V,V^2)$, where $V$ is uniform on $[0,1]$. A translation permutes the terms, so $\\lambda$ is invariant. For $v\\ne0$ the translate $v+C$ meets $C$ in at most one point, so only the term $v=0$ contributes to $\\lambda(C)$, and $\\lambda(C)=1$. Each $v+C$ meets $-C$ in at most two points, since the first coordinate then solves a quadratic equation, so $\\lambda(-C)=0$. For $f=\\mathbf 1_{-C}$ and $g=\\mathbf 1_C$, the two integrals at $s=0$ are $\\lambda(C)=1$ and $\\lambda(-C)=0$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.ReferenceMeasure.exists_isAddLeftInvariant_lintegral_sub_mul_ne_lintegral_mul_sub",
+       "module": "Kallenberg.Internal.Counterexamples.ReferenceMeasure"
+      }
+     ]
+    },
+    {
      "block": "Modified statement",
      "text": "Mathlib proves that, for an s-finite translation-invariant measure $\\lambda$, the convolution of the measures with densities $f$ and $g$ has the density $s\\mapsto\\int f(t)\\,g(-t+s)\\,\\lambda(dt)$. This is the second formula. The first one follows when the roles of $\\mu$ and $\\nu$ are exchanged, since the convolution is commutative.",
      "lean": [
@@ -1569,9 +1580,23 @@
        "module": "Mathlib.MeasureTheory.Measure.Prod"
       }
      ]
+    },
+    {
+     "block": "Equality of the two integrals",
+     "text": "We show that the image of $\\lambda$ under $t\\mapsto-t$ is $\\lambda$. By invariance, the map $(x,y)\\mapsto(x+y,-x)$ preserves $\\lambda\\otimes\\lambda$. Applied to $A\\times B$, this gives $\\lambda(A)\\,\\lambda(B)=\\lambda(A)\\,\\lambda(-B)$ for all measurable $A$ and $B$. We take first $A=B$, then $A=-B$, and get $\\lambda(B)^2=\\lambda(-B)^2$, that is, $\\lambda(B)=\\lambda(-B)$. Now fix $s$. By invariance again, the substitution $t\\mapsto s-t$ preserves $\\lambda$, and it exchanges the two integrals.",
+     "lean": [
+      {
+       "name": "MeasureTheory.measurePreserving_add_prod_neg",
+       "module": "Mathlib.MeasureTheory.Group.Prod"
+      },
+      {
+       "name": "MeasureTheory.lintegral_sub_mul_eq_lintegral_mul_sub",
+       "module": "Kallenberg.Measure.ConvolutionSymmetry"
+      }
+     ]
     }
    ],
-   "comparison": "The book invokes Fubini and states pointwise equality. Mathlib uses Tonelli and translation invariance for s-finite reference measures. Here commutativity gives two densities, and a counterexample treats unrestricted reference measures."
+   "comparison": "The book invokes Fubini. Mathlib uses Tonelli and translation invariance for s-finite reference measures. Here the symmetry of $\\lambda$ gives equality of the two integrals at every point, and a counterexample treats unrestricted reference measures."
   },
   "1.31": {
    "kind": "line",
@@ -3828,7 +3853,7 @@
      ]
     },
     {
-     "text": "For (iv), cut $S \\times T$ according to the size of a positive weight with finite integrals: the pieces have finite mass by Markov's inequality. Conversely, geometric weights on the disjoint carriers, each divided by 1 plus the mass of the corresponding summand, and any weight elsewhere, give such a function. In (v), any weight given by joint σ-finiteness is divided by its integral, where this integral is positive. In (vi), similar geometric weights on the sets $B_n$, which depend on $s$ only through $\\kappa_s$, are divided by their integral, where it is positive and finite. Part (vii) is in Mathlib.",
+     "text": "For (iv), cut $S \\times T$ according to the size of a positive weight with finite integrals: the pieces have finite mass by Markov's inequality. Conversely, geometric weights on the disjoint carriers, each divided by 1 plus the mass of the corresponding summand, and the weight 1 elsewhere, give such a function. In (v), any weight given by joint σ-finiteness is divided by its integral, where this integral is positive. In (vi), similar geometric weights on the sets $B_n$, which depend on $s$ only through $\\kappa_s$, are divided by their integral, where it is positive and finite. Part (vii) is in Mathlib for a nonempty target. If the target is empty, a probability kernel can exist only for an empty source, and then there is nothing to prove.",
      "lean": [
       {
        "name": "ProbabilityTheory.Kernel.isJointlySigmaFinite_iff_exists_sum_disjoint_carriers",
@@ -3932,8 +3957,20 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "title": "An empty space",
+     "text": "For (iii), let $S$ have one point, let $T$ be empty and let $\\rho=0$. All hypotheses hold, but there is no probability measure on $T$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.DegenerateCases.exists_sigmaFinite_fst_not_exists_isMarkovKernel",
+       "module": "Kallenberg.Internal.Counterexamples.DegenerateCases"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "title": "Probability kernels",
-     "text": "If $S$ is empty, (iii) is trivial. Otherwise $T$ is not empty, and for finite $\\rho$ the result is Mathlib's disintegration theorem. In general, let $g : S \\to (0,\\infty)$ be measurable with $\\int g \\, d\\rho^S < 1$, and disintegrate the finite measure $g(s)\\, \\rho(ds\\,dt)$ as $\\nu \\otimes \\mu$ with probability measures $\\mu_s$. As $g$ depends only on $s$, $\\rho = (g^{-1}\\nu) \\otimes \\mu$, and projecting on $S$ gives $g^{-1}\\nu = \\rho^S$.",
+     "text": "If $S$ is empty, the modified statement of (iii) is trivial. Otherwise $T$ is not empty, and for finite $\\rho$ the result is Mathlib's disintegration theorem. In general, let $g : S \\to (0,\\infty)$ be measurable with $\\int g \\, d\\rho^S < 1$, and disintegrate the finite measure $g(s)\\, \\rho(ds\\,dt)$ as $\\nu \\otimes \\mu$ with probability measures $\\mu_s$. As $g$ depends only on $s$, $\\rho = (g^{-1}\\nu) \\otimes \\mu$, and projecting on $S$ gives $g^{-1}\\nu = \\rho^S$.",
      "lean": [
       {
        "name": "MeasureTheory.Measure.exists_isMarkovKernel_fst_compProd_eq",
@@ -4870,8 +4907,12 @@
     },
     {
      "block": "Modified statement",
-     "text": "Let $e$ be the identity of $G$. By equivariance, $\\nu_r$ is the image under $s \\mapsto rs$ of $\\nu_e$, which is σ-finite because $\\nu$ is jointly σ-finite. With $P$ as in (i), if $\\nu_e(A) = 0$, the set $\\{(r,s) : r^{-1}s \\in A\\}$ is null for $\\lambda \\otimes \\nu$, hence for the projection of $\\rho$, so $P(A \\times T) = 0$ since $\\lambda \\ne 0$. Disintegrating $P$ by [3.4] gives a base measure on $S$ that is absolutely continuous with respect to $\\nu_e$; multiplying the accompanying kernel by an everywhere finite version of this Radon–Nikodym density, obtained by replacing infinite values by zero, yields an s-finite, jointly σ-finite kernel $\\eta$ with $P = \\nu_e \\otimes \\eta$, and $(\\nu_e, \\eta)$ generates $\\rho$.",
+     "text": "Let $e$ be the identity of $G$. By equivariance, $\\nu_r$ is the image under $s \\mapsto rs$ of $\\nu_e$, which is σ-finite because $\\nu$ is jointly σ-finite. Write $\\nu_e$ as a countable sum of finite measures. Their images under $s \\mapsto rs$ form finite kernels in $r$, so $\\nu$ is s-finite. With $P$ as in (i), if $\\nu_e(A) = 0$, the set $\\{(r,s) : r^{-1}s \\in A\\}$ is null for $\\lambda \\otimes \\nu$, hence for the projection of $\\rho$, so $P(A \\times T) = 0$ since $\\lambda \\ne 0$. Disintegrating $P$ by [3.4] gives a base measure on $S$ that is absolutely continuous with respect to $\\nu_e$; multiplying the accompanying kernel by an everywhere finite version of this Radon–Nikodym density, obtained by replacing infinite values by zero, yields an s-finite, jointly σ-finite kernel $\\eta$ with $P = \\nu_e \\otimes \\eta$, and $(\\nu_e, \\eta)$ generates $\\rho$.",
      "lean": [
+      {
+       "name": "ProbabilityTheory.Kernel.IsJointlySigmaFinite.isSFiniteKernel_of_isEquivariant",
+       "module": "Kallenberg.Invariance.EquivariantKernels"
+      },
       {
        "name": "ProbabilityTheory.Kernel.IsJointlySigmaFinite.exists_isEquivariant_eq_compProd_compProd_of_equivalent_fst",
        "module": "Kallenberg.Invariance.Disintegration"
@@ -6126,7 +6167,7 @@
     {
      "block": "Counterexample",
      "title": "Point mass at zero",
-     "text": "The first statement fails for $F(x)=\\mathbf 1\\{x\\ge 0\\}$, the distribution function of the point mass at $0$: (i) holds, but $F(-1)-F(0)=-1<0$, so (ii) fails.",
+     "text": "For $d=1$ the first statement fails for $F(x)=\\mathbf 1\\{x\\ge 0\\}$, the distribution function of the point mass at $0$: (i) holds, but $F(-1)-F(0)=-1<0$, so (ii) fails.",
      "lean": [
       {
        "name": "Kallenberg.not_forall_distribution_function_iff_boxIncrement_nonpos_fin_one",
@@ -6135,6 +6176,17 @@
       {
        "name": "MeasureTheory.boxIncrement_one",
        "module": "Kallenberg.Process.LawsAndPaths"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "title": "Large boxes in odd dimension",
+     "text": "Let $d$ be odd, and suppose that $F$ satisfies (ii) of the first statement. Take $x=(-n,\\dots,-n)$ and $y=(n,\\dots,n)$. In $\\Delta_x^yF$ the term with $J=\\emptyset$ is $F(y)$, which tends to $1$. Every other term has a coordinate equal to $-n$ and tends to $0$. So $(-1)^d\\Delta_x^yF\\to-1$, which contradicts (ii).",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.ReferenceMeasure.not_exists_tendsto_neg_one_pow_mul_boxIncrement_nonneg",
+       "module": "Kallenberg.Internal.Counterexamples.ReferenceMeasure"
       }
      ]
     },
@@ -7780,6 +7832,20 @@
    "route": "same",
    "steps": [
     {
+     "block": "Counterexample",
+     "text": "Let $S$ be the set of all subsets of $\\{0,1\\}^{\\mathbb N}$, with $d(x,y)=1$ for $x\\ne y$. It has more points than the continuum. We show that the diagonal of $S\\times S$ is not measurable. For every measurable $E\\subset S\\times S$ there is a map $\\varphi:S\\to\\{0,1\\}^{\\mathbb N}$ such that $\\{y:(x,y)\\in E\\}=\\{y:(x',y)\\in E\\}$ whenever $\\varphi(x)=\\varphi(x')$. This is clear for rectangles, and it passes to complements and to countable disjoint unions. For the diagonal, $\\varphi$ would be injective, which is impossible. Now let $U=S\\times S$, and let $f_n((x,y),\\mu)$ be $x$ for even $n$ and $y$ for odd $n$. For a constant $\\xi=(x,y)$ the sequence $f_n(\\xi,\\mu)$ converges in probability exactly when $x=y$. If $A$ were as in (a), the diagonal would be the set of the points $p\\in U$ with $\\delta_p\\in A$, which is measurable.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.ReferenceMeasure.exists_completeSpace_not_representationOfLimits",
+       "module": "Kallenberg.Internal.Counterexamples.ReferenceMeasure"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.ReferenceMeasure.not_measurableSet_diagonal_of_continuum_lt",
+       "module": "Kallenberg.Internal.Counterexamples.ReferenceMeasure"
+      }
+     ]
+    },
+    {
      "block": "Modified statement",
      "text": "Let $A$ be the set of laws $\\mu$ under which the sequence $f_n(\\cdot, \\mu)$ is Cauchy in probability: the integrals $\\int \\min\\big(d(f_m(u, \\mu), f_n(u, \\mu)), 1\\big)\\,\\mu(du)$ tend to $0$ as $m, n \\to \\infty$. This is necessary for convergence and depends only on the law of $\\xi$. The integrals are measurable in $\\mu$, so $A$ is measurable.",
      "lean": [
@@ -7795,7 +7861,7 @@
     },
     {
      "block": "Modified statement",
-     "text": "For $\\mu \\in A$, let $n_k(\\mu)$ be the first index after $n_{k-1}(\\mu)$ from which on all these integrals are at most $4^{-k}$; it is measurable in $\\mu$. By Markov's inequality, the terms $n_k(\\mu)$ and $n_{k+1}(\\mu)$ are at distance at least $2^{-k}$ with probability at most $2^{-k}$. By the Borel–Cantelli lemma and completeness, this subsequence converges a.s. Let $g$ be its limit, with a fixed value where there is none. Then $g$ is measurable in $(u, \\mu)$, and the whole sequence converges to it in probability.",
+     "text": "For $\\mu \\in A$, let $n_k(\\mu)$ be the first index greater than $n_{k-1}(\\mu)+1$ from which on all these integrals are at most $4^{-k}$; it is measurable in $\\mu$. By Markov's inequality, the terms $n_k(\\mu)$ and $n_{k+1}(\\mu)$ are at distance at least $2^{-k}$ with probability at most $2^{-k}$. By the Borel–Cantelli lemma and completeness, this subsequence converges a.s. Let $g$ be its limit, with a fixed value where there is none. Then $g$ is measurable in $(u, \\mu)$, and the whole sequence converges to it in probability.",
      "lean": [
       {
        "name": "Kallenberg.Internal.LimitTheorems.ae_tendsto_probabilityLimit",
@@ -7818,6 +7884,20 @@
    "kind": "idea",
    "route": "same",
    "steps": [
+    {
+     "block": "Counterexample",
+     "text": "Take $S$ as in the counterexample of [5.32], let $T=S\\times S$, and let $X_n((x,y),\\omega)$ be $x$ for even $n$ and $y$ for odd $n$. The sequence converges in probability exactly when $x=y$. So a set $A$ as in (a) would be the diagonal of $S\\times S$, which is not measurable.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.ReferenceMeasure.exists_completeSpace_not_strickerYor",
+       "module": "Kallenberg.Internal.Counterexamples.ReferenceMeasure"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.ReferenceMeasure.not_measurableSet_diagonal_of_continuum_lt",
+       "module": "Kallenberg.Internal.Counterexamples.ReferenceMeasure"
+      }
+     ]
+    },
     {
      "block": "Modified statement",
      "text": "The construction of [5.32] works for any parameter $t$ and any probability kernel $t \\mapsto P_t$ on $\\Omega$; there, the parameter is $\\mu$, the space is $U$, and $P_\\mu = \\mu$. Here $P_t = P$ for every $t$. So $A$ is the set of all $t$ for which the sequence $X_n(t, \\cdot)$ is Cauchy in probability. For $t \\in A$, $Y(t, \\cdot)$ is the a.s. limit of a subsequence whose indices depend measurably on $t$, with a fixed value where there is no convergence.",
@@ -8435,6 +8515,22 @@
    "route": "partly",
    "steps": [
     {
+     "block": "Counterexample",
+     "title": "Dependent rows",
+     "text": "Without independence in the rows, neither implication holds. First let $R$ be a fair sign, and let row $n$ consist of $n$ pairs $\\pm R/\\sqrt{2n}$. The variances have sum $1$ and (b) holds, but every row sum is $0$. For the other implication, let $Z$ be standard normal, and let $B_n$ be independent of $Z$ with values $1$ and $-1$ with probability $1/(4n)$ each, and $0$ otherwise. Let row $n$ consist of $n$ terms $Z/n$, $n$ terms $B_n$ and $n$ terms $-B_n$. Its sum is $Z$. Its variances have sum $1+1/n$ and a maximum that tends to $0$, so (a) holds. But for $0<\\varepsilon<1$ the sum in (b) is at least $2n\\,E[B_n^2]=1$.",
+     "lean": [
+      {
+       "name": "Kallenberg.not_lindebergFellerWithoutIndependence",
+       "module": "Kallenberg.LimitTheorems.NullArrays"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.IncrementArray.exists_tendstoInDistribution_gaussianReal_not_lindeberg",
+       "module": "Kallenberg.Internal.Counterexamples.IncrementArray"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "title": "From products to exponentials",
      "text": "Let $\\varphi_{nj}$ be the characteristic function of $\\xi_{nj}$. The variances are finite for large $n$. Suppose that $\\sup_j \\operatorname{Var}(\\xi_{nj}) \\to 0$. As the means are $0$, [6.15] gives $|\\varphi_{nj}(t) - 1| \\le t^2 E[\\xi_{nj}^2]/2$, which is at most $1$ for large $n$. By [6.14] and the bound $|e^z - 1 - z| \\le |z|^2$ for $|z| \\le 1$,\n$$\\Bigl| \\prod_j \\varphi_{nj}(t) - \\exp \\sum_j (\\varphi_{nj}(t) - 1) \\Bigr| \\le \\sum_j |\\varphi_{nj}(t) - 1|^2 \\to 0 .$$\nHere [6.14] applies because $|\\exp(\\varphi_{nj}(t) - 1)| \\le 1$.",
      "lean": [
@@ -8449,8 +8545,9 @@
      ]
     },
     {
+     "block": "Modified statement",
      "title": "From (b) to (a)",
-     "text": "Let $L_n(\\varepsilon)$ be the sum in (b). Then $E[\\xi_{nj}^2] \\le \\varepsilon^2 + L_n(\\varepsilon)$ for all $j$, so $\\sup_j \\operatorname{Var}(\\xi_{nj}) \\to 0$. By [6.15], $|e^{iu} - 1 - iu + u^2/2| \\le \\min(u^2, |u|^3/6)$. Using the second bound on $\\{|\\xi_{nj}| \\le \\varepsilon\\}$ and the first elsewhere, we get\n$$\\Bigl| \\varphi_{nj}(t) - 1 + \\frac{t^2}{2} E[\\xi_{nj}^2] \\Bigr| \\le \\frac{|t|^3 \\varepsilon}{6} E[\\xi_{nj}^2] + t^2 E\\bigl[\\xi_{nj}^2 \\mathbf 1_{\\{|\\xi_{nj}| > \\varepsilon\\}}\\bigr] .$$\nWe sum over $j$ and let $n \\to \\infty$, then $\\varepsilon \\to 0$. This gives $\\sum_j (\\varphi_{nj}(t) - 1) \\to -t^2/2$. The first step and Lévy's theorem, as in [6.3], then give (a).",
+     "text": "Let $L_n(\\varepsilon)$ be the sum in (b). Then $E[\\xi_{nj}^2] \\le \\varepsilon^2 + L_n(\\varepsilon)$ for all $j$, so $\\sup_j \\operatorname{Var}(\\xi_{nj}) \\to 0$. By [6.15], $|e^{iu} - 1 - iu + u^2/2| \\le \\min(u^2, |u|^3/6)$. Using the second bound on $\\{|\\xi_{nj}| \\le \\varepsilon\\}$ and the first elsewhere, we get\n$$\\Bigl| \\varphi_{nj}(t) - 1 + \\frac{t^2}{2} E[\\xi_{nj}^2] \\Bigr| \\le \\frac{|t|^3 \\varepsilon}{6} E[\\xi_{nj}^2] + t^2 E\\bigl[\\xi_{nj}^2 \\mathbf 1_{\\{|\\xi_{nj}| > \\varepsilon\\}}\\bigr] .$$\nWe sum over $j$ and let $n \\to \\infty$, then $\\varepsilon \\to 0$. This gives $\\sum_j (\\varphi_{nj}(t) - 1) \\to -t^2/2$. The product approximation above and Lévy's theorem, as in [6.3], then give (a).",
      "lean": [
       {
        "name": "Kallenberg.Internal.LimitTheorems.Lind.eventually_forall_integral_sq_le_of_lindeberg",
@@ -8467,8 +8564,9 @@
      ]
     },
     {
+     "block": "Modified statement",
      "title": "From (a) to (b)",
-     "text": "The first step gives $\\exp \\sum_j (\\varphi_{nj}(t) - 1) \\to e^{-t^2/2}$. Taking moduli and logarithms, we get $\\sum_j E[1 - \\cos(t\\xi_{nj})] \\to t^2/2$. Now $1 - \\cos(tx) \\le t^2x^2/2$ for all $x$, and $1 - \\cos(tx) \\le 2 \\le 2x^2/\\varepsilon^2$ if $|x| > \\varepsilon$. Hence\n$$\\frac{t^2}{2} L_n(\\varepsilon) \\le \\Bigl( \\frac{t^2}{2} + \\frac{2}{\\varepsilon^2} \\Bigr) \\sum_j E[\\xi_{nj}^2] - \\sum_j E[1 - \\cos(t\\xi_{nj})] \\to \\frac{2}{\\varepsilon^2} .$$\nSo $\\limsup_n L_n(\\varepsilon) \\le 4/(\\varepsilon^2 t^2)$ for every $t > 0$, and we let $t \\to \\infty$.",
+     "text": "By independence, (a) and the product approximation above give $\\exp \\sum_j (\\varphi_{nj}(t) - 1) \\to e^{-t^2/2}$. Taking moduli and logarithms, we get $\\sum_j E[1 - \\cos(t\\xi_{nj})] \\to t^2/2$. Now $1 - \\cos(tx) \\le t^2x^2/2$ for all $x$, and $1 - \\cos(tx) \\le 2 \\le 2x^2/\\varepsilon^2$ if $|x| > \\varepsilon$. Hence\n$$\\frac{t^2}{2} L_n(\\varepsilon) \\le \\Bigl( \\frac{t^2}{2} + \\frac{2}{\\varepsilon^2} \\Bigr) \\sum_j E[\\xi_{nj}^2] - \\sum_j E[1 - \\cos(t\\xi_{nj})] \\to \\frac{2}{\\varepsilon^2} .$$\nSo $\\limsup_n L_n(\\varepsilon) \\le 4/(\\varepsilon^2 t^2)$ for every $t > 0$, and we let $t \\to \\infty$.",
      "lean": [
       {
        "name": "Kallenberg.Internal.LimitTheorems.Lind.tendsto_sum_integral_one_sub_cos",
@@ -8485,7 +8583,7 @@
      ]
     }
    ],
-   "comparison": "Both proofs use product comparison and Taylor estimates. The book introduces Gaussian variables of matching variances and invokes [6.16] for necessity. Here exponential approximations to the factors and a large-frequency cosine estimate give the two implications."
+   "comparison": "For the modified statement, both proofs use product comparison and Taylor estimates. The book introduces Gaussian variables of matching variances and invokes [6.16] for necessity. Here exponential approximations to the factors and a large-frequency cosine estimate give the two implications."
   },
   "6.14": {
    "kind": "idea",
@@ -9421,8 +9519,24 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "title": "A cutoff in each coordinate",
+     "text": "In (iii), with the cutoff $x_i\\le h$ for every $i$, take $d=2$, $h=1$, $y_n=(1+1/n,1)$ and $y=(1,1)$. Then $\\delta_{y_n}\\to\\delta_y$ away from 0. The integral defining $b^h$ is $y$ for $\\delta_y$ and $0$ for every $\\delta_{y_n}$. For $\\mu_n$ with $b_n=(1,1)$, $\\nu_n=\\delta_{y_n}$ and $\\mu$ with $b=0$, $\\nu=\\delta_y$, we get $b_n^h=b^h=(1,1)$. With the cutoff $|x|\\le1$, which excludes $y$ and all $y_n$, we get $(1,1)$ for $\\mu_n$ and $0$ for $\\mu$, so by the modified statement $\\mu_n$ does not converge to $\\mu$. For $b_n=b=0$ and the same $\\nu_n$ and $\\nu$, the Laplace transforms $\\exp(-(1-e^{-\\langle u,y_n\\rangle}))$, $u\\in[0,\\infty)^2$, converge to that of $\\mu$, so $\\mu_n\\to\\mu$. But $b_n^h=0$ and $b^h=(1,1)$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.IncrementArray.exists_tendsto_componentwiseTruncDrift_not_tendsto",
+       "module": "Kallenberg.Internal.Counterexamples.IncrementArray"
+      },
+      {
+       "name": "Kallenberg.Internal.InfinitelyDivisible.not_tendstoIffOrthantCharacteristicsComponentwiseCutoff",
+       "module": "Kallenberg.Internal.InfinitelyDivisible.Necessity"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "title": "The orthant",
-     "text": "The proof of (iii) has the same structure, with the exponents $\\Phi$ of [7.5], for which $\\Phi(u)=\\langle u,b^h\\rangle+\\int\\big(1-e^{-\\langle u,x\\rangle}-\\mathbf 1_{\\{|x|\\le h\\}}\\langle u,x\\rangle\\big)\\,\\nu(dx)$. The integrand is $O(|x|^2)$ near 0, and $\\int_{|x|\\le h}|x|\\,\\nu_n(dx)$ is bounded because $b_n^h$ is bounded and $b_n$ has nonnegative coordinates. For the necessity, the bounds and the uniqueness of [7.5] give $\\nu_n\\to\\nu$ away from 0 along a further subsequence. The values of $\\Phi_n$ at the unit vectors then give $b_n^h\\to b^h$.",
+     "text": "The proof of the modified statement of (iii) has the same structure. By [7.6] the Laplace transform at $u\\in[0,\\infty)^d$ is $e^{-\\Phi(u)}$, where $\\Phi(u)=\\langle u,b^h\\rangle+\\int\\big(1-e^{-\\langle u,x\\rangle}-\\mathbf 1_{\\{|x|\\le h\\}}\\langle u,x\\rangle\\big)\\,\\nu(dx)$. The integrand is $O(|x|^2)$ near 0, and $\\int_{|x|\\le h}|x|\\,\\nu_n(dx)$ is bounded because $b_n^h$ is bounded and $b_n$ has nonnegative coordinates. For the necessity, the bounds and the uniqueness of [7.5] give $\\nu_n\\to\\nu$ away from 0 along a further subsequence. The values of $\\Phi_n$ at the unit vectors then give $b_n^h\\to b^h$.",
      "lean": [
       {
        "name": "Kallenberg.Internal.InfinitelyDivisible.tendsto_orthant_of_truncDrift_punctured",
@@ -9463,7 +9577,7 @@
     },
     {
      "title": "Necessity in (ii)",
-     "text": "Let $\\Phi(u)=au+\\int(1-e^{-ux})\\,\\nu(dx)$ for $u\\ge0$, and define $\\Phi_n$ in the same way. By [7.6], $\\mu$ and $\\mu_n$ have the Laplace transforms $e^{-\\Phi}$ and $e^{-\\Phi_n}$. If $\\mu_n\\to\\mu$, then $\\Phi_n\\to\\Phi$ pointwise by [6.3]. As in the uniqueness part of [7.5], $\\int e^{-ux}\\,\\tilde\\nu(dx)=\\Phi(u+1)-\\Phi(u)$, so the Laplace transforms of $\\tilde\\nu_n$ converge to that of $\\tilde\\nu$. At $u=0$ this is the convergence of the total masses. After normalisation, [6.3] gives $\\tilde\\nu_n\\to\\tilde\\nu$ weakly; if $\\tilde\\nu=0$, the convergence of the masses is enough.",
+     "text": "Let $\\Phi(u)=au+\\int(1-e^{-ux})\\,\\nu(dx)$ for $u\\ge0$, and define $\\Phi_n$ in the same way. By [7.6], $\\mu$ and $\\mu_n$ have the Laplace transforms $e^{-\\Phi}$ and $e^{-\\Phi_n}$. If $\\mu_n\\to\\mu$, then $\\Phi_n\\to\\Phi$ pointwise by [6.3]. As in the uniqueness part of [7.5], $\\int e^{-ux}\\,\\tilde\\nu(dx)=\\Phi(u+1)-\\Phi(u)$, so the Laplace transforms of $\\tilde\\nu_n$ converge to that of $\\tilde\\nu$. At $u=0$ this is the convergence of the total masses. After normalization, [6.3] gives $\\tilde\\nu_n\\to\\tilde\\nu$ weakly; if $\\tilde\\nu=0$, the convergence of the masses is enough.",
      "lean": [
       {
        "name": "Kallenberg.Internal.InfinitelyDivisible.integral_exp_neg_inner_orthantMeasure",
@@ -10425,7 +10539,7 @@
      ]
     }
    ],
-   "comparison": "For the modified statement, both arguments start from 8.9 and projections. The book works with the span of two subspaces. Here simple functions and centered indicators test the full space of the joined σ-field."
+   "comparison": "For the modified statement, both arguments start from 8.9 and projections. The book works with the span of two subspaces. Here simple functions and centred indicators test the full space of the joined σ-field."
   },
   "8.14": {
    "kind": "summary",
@@ -10956,7 +11070,7 @@
      ]
     },
     {
-     "text": "Statements (i) and (iv) are theorems of Mathlib. For $\\tau = t$, the set $A \\cap \\{\\tau \\le t\\}$ is $A$ itself, so $\\mathcal F_\\tau \\subseteq \\mathcal F_t$; the other inclusion is also in Mathlib. For $\\tau = \\infty$, all the sets $A \\cap \\{\\tau \\le t\\}$ are empty, so every $A \\in \\mathcal F$ is in $\\mathcal F_\\tau$.",
+     "text": "Statement (i) is a theorem of Mathlib. So is (iv) for a smaller stopped σ-field, whose sets belong to the σ-field generated by all the $\\mathcal F_t$. For $\\tau = t$, the set $A \\cap \\{\\tau \\le t\\}$ is $A$ itself, so $\\mathcal F_\\tau \\subseteq \\mathcal F_t$; the other inclusion is also in Mathlib. For $\\tau = \\infty$, all the sets $A \\cap \\{\\tau \\le t\\}$ are empty, so every $A \\in \\mathcal F$ is in $\\mathcal F_\\tau$.",
      "lean": [
       {
        "name": "MeasureTheory.IsStoppingTime.measurable",
@@ -13336,6 +13450,21 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "title": "A deterministic time",
+     "text": "Let $\\tau=1$ and let $S$ be a single point. Nothing depends on $\\omega$, so $\\eta=\\delta_1$ is a compensator for every filtration. For $\\zeta=c\\,\\delta_1$ with $0<c\\le1$, the denominator of (5) at time $1$ is $c$, so the right side is $\\delta_1=\\eta$. Thus $\\zeta$ is not unique. For $c=\\frac12$ we have $Z_t=1$ for $t<1$ and $Z_t=\\frac12$ for $t\\ge1$. Then $(1-\\zeta([0,t)\\times S))\\,\\eta(dt\\,dx)=\\delta_1\\ne\\zeta$. At $t=1$ the right sides of the equation for $Z$, of the product formula and of the equation for $1/Z$ are $1-1=0$, $1-\\bar\\eta\\{1\\}=0$ and $1+2=3$, whereas $Z_1=\\frac12$ and $1/Z_1=2$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.JumpSemigroup.exists_isTailDiscountedCompensator_not_unique",
+       "module": "Kallenberg.Internal.Counterexamples.JumpSemigroup"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.JumpSemigroup.exists_isTailDiscountedCompensator_survivalProcess_ne",
+       "module": "Kallenberg.Internal.Counterexamples.JumpSemigroup"
+      }
+     ]
+    },
+    {
      "block": "The equation for Z (i)",
      "title": "Inverting the density",
      "text": "The localized martingales give $E\\,\\bar\\eta([0,\\infty)) \\le P(\\tau < \\infty)$, so a.s. $\\bar\\eta$ is finite. The times $t$ with $\\zeta([0,t) \\times S) = 1$ form a half-line that $\\zeta$ does not charge. So the relation between $\\eta$ and $\\zeta$ can be inverted, $\\zeta(dt \\, dx) = Z_{t-} \\, \\eta(dt \\, dx)$, and the equation for $Z$ follows by integration over $(0,t] \\times S$.",
@@ -13469,6 +13598,26 @@
       {
        "name": "Kallenberg.Internal.Discounted.exists_fundamentalProcess_not_tendsto_indicator",
        "module": "Kallenberg.Internal.Discounted.Counterexample"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "text": "For the maximal inequality, let instead $\\tau=\\infty$ with probability $q$ and $\\tau=1$ with probability $1-q$, and let $V=1$. As before, $\\eta=\\zeta=(1-q)\\,\\delta_1$. So $Z_1=q$ and $U_1=1+(1-q)/q=1/q$. On $\\{\\tau=\\infty\\}$, $M_t=-(1-q)/q$ for $t\\ge1$. Hence $\\|\\sup_t|M_t|\\|_p\\ge(1-q)\\,q^{1/p-1}$, which tends to $\\infty$ as $q\\to0$, whereas $\\|V_\\tau\\mathbf 1_{\\{\\tau<\\infty\\}}\\|_p\\le1$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.JumpSemigroup.exists_mul_eLpNorm_indicator_lt_eLpNorm_iSup_fundamentalProcess",
+       "module": "Kallenberg.Internal.Counterexamples.JumpSemigroup"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "text": "For formula (5) of [10.24], take $\\tau=1$, $\\eta=\\delta_1$ and $\\zeta=\\frac12\\delta_1$ as in the second counterexample there, and $V=1$. Then $U_1=1+2\\cdot\\frac12=2$, so $M_t=2-\\int U\\,d\\eta=0$ for $t\\ge1$, whereas $V_\\tau=1$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.JumpSemigroup.exists_isTailDiscountedCompensator_fundamentalProcess_not_tendsto",
+       "module": "Kallenberg.Internal.Counterexamples.JumpSemigroup"
       }
      ]
     },
@@ -15646,6 +15795,39 @@
    "route": "same",
    "steps": [
     {
+     "block": "Counterexample",
+     "text": "Let $\\xi$ be a random measure on $\\mathbb R$ with $\\xi((-\\infty,0))<\\infty$ a.s., and suppose that the law of $B\\mapsto\\xi(B-t)$ on $\\mathbb R_+$ does not depend on $t\\ge0$. For $b>0$ and every $n$, $E[\\xi([0,b))\\wedge1]=E[\\xi([-n,b-n))\\wedge1]$. The right side tends to $0$ as $n\\to\\infty$, so $\\xi$ has a.s. no mass on $\\mathbb R_+$. In (i) and (ii), however, a.s. only finitely many points are negative and at least one is not. For unit steps and a uniform start on $[0,1]$, this is seen directly: a.s. there is a point in $[0,1)$, but none after the points are moved by $1$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.ae_measure_Ici_eq_zero_of_isRightShiftStationaryOnHalfLine",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.not_exists_isRightShiftStationaryOnHalfLine_delay",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.not_isRightShiftStationaryOnHalfLine_occupationMeasure",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.exists_isRandomWalkFrom_uniform_not_isRightShiftStationaryOnHalfLine",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "text": "For (iii), let $\\mu$ be an exponential law, which satisfies $\\tilde\\mu=\\mu$. The walk with $X_0=0$ a.s. has a point at $0$, whereas a Poisson process with intensity $c\\lambda$ has a.s. none there.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.exists_isRandomWalk_equilibriumDelay_eq_not_isPoissonProcess",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "text": "The walk is transient by [12.15], so $E\\xi$ is finite on bounded sets by [12.23], and $H(t)=E\\xi([0,t])$ solves the renewal equation of [12.24] (i) with $f(t)=\\nu([0,t])$. If $\\xi$ is stationary, $E\\xi([0,t))$ is additive in $t$, so $H(t)=ct$. Hence $\\nu([0,t])=c\\int_0^t\\mu((s,\\infty))\\,ds$, and $t\\to\\infty$ gives $cm=1$, so that $m<\\infty$ and $\\nu=\\tilde\\mu$. Conversely, if $\\nu=\\tilde\\mu$, the function $t/m$ solves the equation, so $H(t)=t/m$ by uniqueness. For $t\\ge 0$, the walk $X-t$ from its first entrance into $[0,\\infty)$ on has the same intensity on $\\mathbb R_+$, hence the same initial law by the equation, and the same law. This is stationarity. In (i), use the product space $\\Omega\\times\\mathbb R$ with $P\\otimes\\tilde\\mu$.",
      "lean": [
       {
@@ -15663,6 +15845,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "text": "In (iii), $\\nu=\\tilde\\mu$, so (a) is an equation for the tail $G(t)=\\mu((t,\\infty))$, $mG'=-G$ with $G(0)=1$: it holds exactly in case (d). If (a) and (d) hold, $X_0$ and the steps are i.i.d. exponential variables, a.s. positive. So $\\xi_+$ is a simple point process with these spacings, a Poisson process by [13.6]. Conversely, a Poisson process of positive rate is a.s. simple, and its spacings are i.i.d. exponential by [13.6], which gives (a) and (d).",
      "lean": [
       {
@@ -15687,6 +15870,21 @@
    "route": "same",
    "steps": [
     {
+     "block": "Counterexample",
+     "text": "Suppose that the law of $B\\mapsto\\xi(B-t)$ on $\\mathbb R_+$ does not depend on $t\\ge0$. Since $X_n\\to\\infty$ a.s., $\\xi((-\\infty,0))<\\infty$ a.s. So $\\xi$ has a.s. no mass on $\\mathbb R_+$, as shown in the first counterexample of [12.19]. This is impossible, as $X_n\\ge0$ for large $n$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.not_isRightShiftStationaryOnHalfLine_occupationMeasure",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.ae_measure_Ici_eq_zero_of_isRightShiftStationaryOnHalfLine",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "text": "Let $T_0=0<T_1<\\cdots$ be the strict ascending ladder times of $X-X_0$, and let $Y_j=X_{T_j}$. This is a random walk with step law $\\eta$, carried by $(0,\\infty)$, whose initial law $\\tilde\\nu$ is the equilibrium law of $\\eta$. By [12.19], its occupation measure $\\xi^Y$ is stationary, so its overshoot over any level $t\\ge 0$ has law $\\tilde\\nu$. The walk $X$ has the same overshoot, since it enters $[t,\\infty)$ at one of the times $T_j$. From then on, $X-t$ thus has the law of $X$: this is stationarity.",
      "lean": [
       {
@@ -15704,6 +15902,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "text": "For the intensity, group the times in blocks $T_j\\le n<T_{j+1}$. In each block, the walk $X-Y_j$ is independent of $Y_j$ and is distributed as $S$ before $\\tau$. Hence $E\\xi(B)=\\int E\\xi^Y(B-y)\\,\\kappa(dy)$, where $\\kappa(A)$ is the expected number of $n<\\tau$ with $S_n\\in A$. This measure is carried by $(-\\infty,0]$ and has mass $E\\tau$. So $E\\xi(B)=\\lambda(B)\\,E\\tau/\\int x\\,\\eta(dx)$ by [12.19], and this is $\\lambda(B)/m$ by [12.15].",
      "lean": [
       {
@@ -15724,7 +15923,26 @@
    "route": "partly",
    "steps": [
     {
-     "block": "Statement (i), finite positive mean",
+     "block": "Counterexample",
+     "title": "Moving the points to the right",
+     "text": "Let $f(x)=(1-|x-1|)^+$, which vanishes outside $(0,2)$ and is symmetric about $1$. Write $\\xi'_t(B)=\\xi(B-t)$, so that $\\int f\\,d\\xi'_t=\\sum_nf(X_n+t)$. If $m>0$, then $X_n\\to\\infty$ a.s., so this sum is $0$ for large $t$, whereas $E\\int f\\,d\\xi^Y=m^{-1}\\int f\\,d\\lambda>0$ by [12.20]. If $m<0$, then by symmetry the sum is $\\sum_nf(-X_n-(t-2))$. This is the integral for the walk $-X$, of mean $-m>0$, seen from $t-2$. By the modified statement (i) it converges in distribution to a variable that is not a.s. $0$. For (ii), the same symmetry and the modified statement give the limit $\\max(-1/m,0)\\int f\\,d\\lambda$, and not $\\max(1/m,0)\\int f\\,d\\lambda$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.not_tendstoVaguelyInDistribution_translate_occupationMeasure",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.not_tendstoVaguelyInDistribution_translate_occupationMeasure_zero",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.RenewalShift.not_tendstoVaguely_translate_occupationIntensity",
+       "module": "Kallenberg.Internal.Counterexamples.RenewalShift"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement (i), finite positive mean",
      "title": "Restart at a high level",
      "text": "Extend $f$ by $0$ to $(-\\infty,0)$. A.s. the walk enters $[t,\\infty)$, and from then on it is $t+A_t+W$, where $A_t$ is the overshoot and $W$, independent of $A_t$, is a random walk with step law $\\mu$ and $W_0=0$. So for $\\varphi$ bounded and continuous,\n$$E\\varphi\\Bigl(\\int f\\,d\\xi_t\\Bigr)=E\\,h(A_t),\\qquad h(a)=E\\varphi\\Bigl(\\sum_{n\\ge 0}f(a+W_n)\\Bigr).$$\nSimilarly, $E\\varphi(\\int_{\\mathbb R_+}f\\,d\\xi^Y)=\\int h\\,d\\tilde\\nu$.",
      "lean": [
@@ -15739,7 +15957,7 @@
      ]
     },
     {
-     "block": "Statement (i), finite positive mean",
+     "block": "Modified statement (i), finite positive mean",
      "title": "Passage to the limit",
      "text": "The extended $f$ is continuous except perhaps at $0$, and a.s. $W$ visits each bounded set finitely often. So $h$ is continuous at $a$ unless $P(W_n=-a)>0$ for some $n$. The set of these $a$ is countable, so $\\tilde\\nu$, which has a density, does not charge it. By [12.22] and the continuous mapping theorem [5.27], $h(A_t)$ converges in distribution to the image of $\\tilde\\nu$ by $h$. As $h$ is bounded, $E\\,h(A_t)\\to\\int h\\,d\\tilde\\nu$.",
      "lean": [
@@ -15758,7 +15976,7 @@
      ]
     },
     {
-     "block": "Statement (i), other cases",
+     "block": "Modified statement (i), other cases",
      "title": "Negative mean",
      "text": "If $m<0$, then $X_n\\to-\\infty$ a.s. by [12.15], applied to $X_0-X_n$. So a.s. $\\xi_t=0$ for all large $t$.",
      "lean": [
@@ -15773,7 +15991,7 @@
      ]
     },
     {
-     "block": "Statement (i), other cases",
+     "block": "Modified statement (i), other cases",
      "title": "Infinite mean, reduction",
      "text": "Let $m=\\infty$ and $U=\\sum_n\\mu^{*n}$. Let $F\\ge 0$ be a continuous extension of $f$ to $\\mathbb R$, zero outside $[-R,R]$, and let $u(t)=\\int F(x-t)\\,U(dx)$. By [12.23], $U$ is bounded on the intervals of a given length, so $u$ is bounded and uniformly continuous. It suffices to show that $u(t)\\to 0$ as $t\\to\\infty$: then $E\\int f\\,d\\xi_t\\le\\int u(t-y)\\,\\nu(dy)\\to 0$ by dominated convergence, and $\\int f\\,d\\xi_t\\to 0$ in probability.",
      "lean": [
@@ -15788,7 +16006,7 @@
      ]
     },
     {
-     "block": "Statement (i), other cases",
+     "block": "Modified statement (i), other cases",
      "title": "Propagation of the limit superior",
      "text": "Let $\\ell=\\limsup_{t\\to\\infty}u(t)$ and $t_k\\to\\infty$ with $u(t_k)\\to\\ell$. Let $y$ be in the support of $\\mu$. Then $u(t_k-y)\\to\\ell$. Otherwise, along a subsequence, $u(t_k-w)$ stays below $\\ell$ by a fixed amount for $w=y$, and by uniform continuity for all $w$ in a ball around $y$, which has positive measure. As $u(t)=\\int u(t-w)\\,\\mu(dw)$ for $t>R$ and $\\limsup_k u(t_k-w)\\le\\ell$ for every $w$, Fatou's lemma would give $\\lim_k u(t_k)<\\ell$. By iteration, $u(t_k-y)\\to\\ell$ for all finite sums $y$ of points of the support.\n\nSince $\\mu$ is non-arithmetic and charges $(0,\\infty)$, for every $\\delta>0$ there are two such sums $a>b>0$ with $a-b<\\delta$. The sums $ia+(n-i)b$, $0\\le i\\le n$, divide $[nb,na]$ into intervals of length $a-b$, and these intervals $[nb,na]$ cover a half-line. So every large $x$ is within $\\delta$ of a finite sum. Suppose that $\\ell>0$. By uniform continuity, for every large $x$ we have $u(t_k-x)\\ge\\ell/2$ for all large $k$, how large depending on $x$. Then $U([t_k-x-R,t_k-x+R])\\ge\\beta$, with $\\beta>0$ independent of $x$ and $k$.",
      "lean": [
@@ -15803,7 +16021,7 @@
      ]
     },
     {
-     "block": "Statement (i), other cases",
+     "block": "Modified statement (i), other cases",
      "title": "Counting crossings",
      "text": "For a walk started at $0$, the expected number of upward crossings of the level $t$ is $\\int_{(-\\infty,t]}\\mu((t-x,\\infty))\\,U(dx)$. It is at most one plus the expected number of downward crossings, which is bounded in $t$ because $\\int x^-\\,\\mu(dx)<\\infty$ and $U$ is bounded on unit intervals. Let $x_1,x_2,\\dots$ be large points in arithmetic progression, for which the intervals above are disjoint. For given $N$, take $t=t_k$ with $k$ so large that the lower bound holds for $x_1,\\dots,x_N$. It follows that $\\beta\\sum_{i\\le N}\\mu((x_i+R,\\infty))$ is bounded by a constant independent of $N$. This contradicts $\\int x^+\\,\\mu(dx)=\\infty$, so $\\ell=0$.",
      "lean": [
@@ -15814,7 +16032,7 @@
      ]
     },
     {
-     "block": "Statement (ii)",
+     "block": "Modified statement (ii)",
      "text": "The case $m=\\infty$ has just been treated. Otherwise, $\\int f\\,d\\xi_t\\le C\\,\\xi([t,t+R])$ for some constants $C$ and $R$, and these bounds are uniformly integrable by [12.23]. So the convergence in (i) also holds for the means. The limit is $0$ if $m<0$, and $\\frac1m\\int f\\,d\\lambda$ if $m>0$, by [12.20]. The last assertions follow from [12.20] and the definition of $c$.",
      "lean": [
       {
@@ -16113,6 +16331,17 @@
       {
        "name": "Kallenberg.Internal.PureJump.exists_isPureJumpPath_not_exponential_not_indepFun_not_isEmbeddedChain",
        "module": "Kallenberg.Internal.PureJump.HiddenCoordinate"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "title": "Each property alone",
+     "text": "In the same example, let $C$ be the measurable set of the states with first coordinate $0$. Every kernel on $S$ depends only on the first coordinate. Let $x\\in C$, so that the first coordinate of $X^x$ becomes $1$ at an exponential time $T$. If $Y$ were a chain with kernel $\\kappa$ that describes the states of $X^x$, put $p=\\kappa(x,C)$. Then $p=P(Y_1\\in C)>0$, since $T>1$ with positive probability, and so $P(Y_1\\in C,\\,Y_2\\in C)=p^2>0$. But after the second jump the first coordinate is a.s. $1$. Now let $x$ be any state. If $Y$ and $\\gamma$ gave only the jump times, for a kernel $\\alpha'$, then $\\gamma_0/\\alpha'(Y_0,S)=\\tau_1$ would be in $(0,1]$, so that $\\alpha'(Y_0,S)$ would be a.s. finite and positive. It takes at most two values, so $\\gamma_0$ would be bounded.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.JumpSemigroup.exists_isPureJumpPath_not_eq_chain_not_jumpTime_eq_holdingSum",
+       "module": "Kallenberg.Internal.Counterexamples.JumpSemigroup"
       }
      ]
     },
@@ -16533,6 +16762,17 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "title": "The same process is Markov",
+     "text": "For (i) ⇒ (iii), note that $X$ is also a Markov process, since all probability measures on $S$ are equal. For each $x\\in S$ the process $x+X$ jumps from $x$ to $x+1$ at time $1$, which is a stopping time. So $\\alpha(x,\\cdot)=\\delta_{x+1}$ is a rate kernel with an optional first jump. It is translation invariant, and the conclusion fails as before.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.JumpSemigroup.exists_hasOptionalRateKernel_invariant_not_isCompoundPoisson",
+       "module": "Kallenberg.Internal.Counterexamples.JumpSemigroup"
+      }
+     ]
+    },
+    {
      "block": "Modified statement",
      "title": "From (a) to (b)",
      "text": "For $a\\in S$, the kernels $\\mu^a_t(x,B)=\\mu_t(x+a,B+a)$ have rate kernel $\\alpha(x+a,B+a)$, because translating a path keeps its jump times. This equals $\\alpha(x,B)$, and a rate kernel determines its semigroup [13.3], so $\\mu^a_t=\\mu_t$. Hence $\\mu_t(x,B)=\\mu_t(0,B-x)$. The Markov property then gives $P(A,\\,X_t-X_s\\in B)=P(A)\\,\\mu_{t-s}(0,B)$ for $A\\in\\mathcal F^X_s$.",
@@ -16716,13 +16956,39 @@
      ]
     },
     {
-     "block": "The first jump as a stopping time",
-     "title": "The canonical filtration",
-     "text": "On a standard Borel space the diagonal is measurable. A jump by $t$ is detected by two unequal values at times from a countable dense set in $[0,t]$ augmented by $t$. Thus $\\tau_1$ is a stopping time for the canonical filtration, and the same $P_x$ and rate formula suffice.",
+     "block": "Without a rate kernel",
+     "title": "Countably many sets at a time",
+     "text": "Now suppose only that there is a pure jump family, and fix $x$. Given countably many measurable sets, take a countable class $\\mathcal C$ that contains them, is stable under finite intersections and contains $\\{y:\\mu_q(y,B)<r\\}$ for all $B\\in\\mathcal C$ and rational $q\\ge0$ and $r$. Identify the points of $S$ that belong to the same sets of $\\mathcal C$. The sets of $\\mathcal C$ generate the σ-field of the quotient and separate its points, so its diagonal is measurable. At rational times, $y\\mapsto\\mu_q(y,B)$ is a measurable function on the quotient for $B\\in\\mathcal C$. The paths are constant to the right of each time, so this extends to all times by bounded convergence. Hence the kernels $\\mu_t$ pass to the quotient. There the projected processes form a pure jump family, to which the preceding result applies. Hence for every measurable $B$ with $x\\notin B$ the function $t\\mapsto\\mu_t(x,B)$ has a finite derivative $r(B)$ at $0$, and $r$ is countably additive on such sets.",
      "lean": [
       {
-       "name": "Kallenberg.Internal.JumpProcess.isStoppingTime_jumpTime",
+       "name": "Kallenberg.Internal.PureJump.SemigroupDifferentiability.existsUnique_isFiniteMeasure_hasDerivWithinAt_semigroup",
+       "module": "Kallenberg.Internal.PureJump.SemigroupDifferentiability"
+      }
+     ]
+    },
+    {
+     "block": "Without a rate kernel",
+     "title": "A set of largest rate",
+     "text": "The rates $r(B)$ are bounded. Otherwise, a quotient defined from sets $B_n$ with $r(B_n)>n$ would have an infinite rate measure. Let $W$ be the union of a sequence of sets whose rates tend to the supremum. Then $r(B\\setminus W)=0$ for every measurable $B$ with $x\\notin B$, and $\\nu(B)=r(B\\cap W)$ defines a finite measure which vanishes outside $W$. For bounded measurable $f$, take a quotient defined from $W$ and the sets $\\{f<q\\}$ with $q$ rational. On it $f$ is a measurable function and the rate measure is the image of $\\nu$, which gives the equation. If $\\nu'$ is another solution, let $N\\ni x$ be a measurable set on which both measures vanish. The equation at $t=0$ for $f=\\mathbf 1_{B\\setminus N}$ gives $\\nu(B)=r(B\\setminus N)=\\nu'(B)$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.PureJump.SemigroupDifferentiability.existsUnique_isFiniteMeasure_hasDerivWithinAt_semigroup",
+       "module": "Kallenberg.Internal.PureJump.SemigroupDifferentiability"
+      }
+     ]
+    },
+    {
+     "block": "The first jump as a stopping time",
+     "title": "The canonical filtration",
+     "text": "Suppose that the diagonal of $S\\times S$ is measurable, as it is on a standard Borel space. A jump by $t$ is detected by two unequal values at times from a countable dense set in $[0,t]$ augmented by $t$. Thus $\\tau_1$ is a stopping time for the canonical filtration. So the laws $P_x$, the coordinate process and $\\tau_1$ satisfy the definition of a rate kernel with an optional first jump.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.JumpProcess.isStoppingTime_jumpTime_of_measurableEq",
        "module": "Kallenberg.Internal.JumpProcess.Paths"
+      },
+      {
+       "name": "Kallenberg.hasOptionalRateKernel_of_hasRateKernel_of_measurableEq",
+       "module": "Kallenberg.JumpProcess.MeasurableDiagonal"
       },
       {
        "name": "Kallenberg.hasOptionalRateKernel_of_hasRateKernel",
@@ -18686,7 +18952,7 @@
    "steps": [
     {
      "title": "Generating identity for Wick products",
-     "text": "Each $\\zeta h$ is centered Gaussian with variance $\\|h\\|^2$, so Hölder's inequality places every Wick product in $L^p(P)$ for all $p < \\infty$. Splitting the involutions of $\\{1,\\dots,m+1\\}$ ($m \\ge 1$) according to whether $1$ is fixed or swapped with $i+1$ rewrites ${:}\\zeta(a)\\zeta(u_1)\\cdots\\zeta(u_m){:}$ as $(\\zeta a)\\,{:}\\zeta(u_1)\\cdots\\zeta(u_m){:}$ minus $\\sum_{i=1}^m \\langle a, u_i\\rangle$ times the Wick product with $u_i$ omitted. Strong induction on $n$ then gives, for all $h_1,\\dots,h_n, t \\in H$,\n$$E\\bigl[{:}\\zeta(h_1)\\cdots\\zeta(h_n){:}\\,e^{\\zeta t}\\bigr] = e^{\\|t\\|^2/2}\\prod_{i=1}^n \\langle t, h_i\\rangle.$$\nFor $n = 0$ this is the Gaussian moment generating function. For the step to $m + 1$, the covariance structure gives $\\zeta(t + sa) = \\zeta t + s\\,\\zeta a$ a.s.; differentiating the identity for $(u_1,\\dots,u_m)$ at $s = 0$ under the integral sign, dominated for $|s| < 1$ by $|{:}\\zeta(u_1)\\cdots\\zeta(u_m){:}\\,\\zeta a|\\,(e^{\\zeta t + \\zeta a} + e^{\\zeta t - \\zeta a})$, evaluates $E[{:}\\zeta(u_1)\\cdots\\zeta(u_m){:}\\,(\\zeta a)\\,e^{\\zeta t}]$, and the Wick recursion cancels the lower-order sum. Setting $t = 0$ shows that Wick products of order $n \\ge 1$ have mean zero.",
+     "text": "Each $\\zeta h$ is centred Gaussian with variance $\\|h\\|^2$, so Hölder's inequality places every Wick product in $L^p(P)$ for all $p < \\infty$. Splitting the involutions of $\\{1,\\dots,m+1\\}$ ($m \\ge 1$) according to whether $1$ is fixed or swapped with $i+1$ rewrites ${:}\\zeta(a)\\zeta(u_1)\\cdots\\zeta(u_m){:}$ as $(\\zeta a)\\,{:}\\zeta(u_1)\\cdots\\zeta(u_m){:}$ minus $\\sum_{i=1}^m \\langle a, u_i\\rangle$ times the Wick product with $u_i$ omitted. Strong induction on $n$ then gives, for all $h_1,\\dots,h_n, t \\in H$,\n$$E\\bigl[{:}\\zeta(h_1)\\cdots\\zeta(h_n){:}\\,e^{\\zeta t}\\bigr] = e^{\\|t\\|^2/2}\\prod_{i=1}^n \\langle t, h_i\\rangle.$$\nFor $n = 0$ this is the Gaussian moment generating function. For the step to $m + 1$, the covariance structure gives $\\zeta(t + sa) = \\zeta t + s\\,\\zeta a$ a.s.; differentiating the identity for $(u_1,\\dots,u_m)$ at $s = 0$ under the integral sign, dominated for $|s| < 1$ by $|{:}\\zeta(u_1)\\cdots\\zeta(u_m){:}\\,\\zeta a|\\,(e^{\\zeta t + \\zeta a} + e^{\\zeta t - \\zeta a})$, evaluates $E[{:}\\zeta(u_1)\\cdots\\zeta(u_m){:}\\,(\\zeta a)\\,e^{\\zeta t}]$, and the Wick recursion cancels the lower-order sum. Setting $t = 0$ shows that Wick products of order $n \\ge 1$ have mean zero.",
      "lean": [
       {
        "name": "Kallenberg.Internal.WienerChaos.WickSplit.cons",
@@ -19746,7 +20012,21 @@
    "route": "same",
    "steps": [
     {
-     "text": "For bounded rectangles $B$ and $\\varepsilon>0$ choose $M$ with $P(\\xi(B)>M)<\\varepsilon/2$. Only finitely many sites have occupation probability above $\\varepsilon$ there, since each contributes over $\\varepsilon/2$ to $E[\\xi(B)\\mathbf1_{\\{\\xi(B)\\le M\\}}]$. Exhaustion and $\\varepsilon\\downarrow0$ make $D$ countable. On bounded rectangles we refine partitions generating the site σ-field. The marks over cell intersections with $B_i$ determine each restriction. Exhaustion gives independent restrictions over disjoint site sets, including fixed sites and their complement. For bounded measurable $U\\subseteq D^c\\times T$, projecting $\\xi|_U$ onto $S$ gives a finite simple process $\\eta$ with independent masses and no fixed sites. Independence and bounded convergence make $\\rho(A)=-\\log E e^{-\\eta(A)}$ a finite diffuse measure. A Poisson process of intensity $\\rho/(1-e^{-1})$ is simple [15.6] with matching transforms at indicators [15.22] (i), hence has law $\\mathcal L(\\eta)$ [15.8]. Thus $\\xi(U)$ is Poisson, identifying the remainder by [15.9]. Conversely, adding independent fixed sites preserves independence since each contributes to at most one $B_i$.",
+     "block": "Counterexample",
+     "text": "To a rate-one Poisson process on $[0,1]$ we add a point at $2$ in two ways: exactly when the process is empty, or independently of it with probability $e^{-1}$. Both processes satisfy (a) and (b), and their intensities agree. Only the second can be empty, with probability $e^{-1}(1-e^{-1})$, so the laws differ. If (a) and (b) implied independent increments, then both would be extended Poisson processes with the same intensity. By the modified statement on the law, they would have the same law.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.PointProcesses.exists_isExtendedPoissonProcessWithoutIndepOfComplement_not_identDistrib",
+       "module": "Kallenberg.Internal.PointProcesses.ExtendedPoissonCounterexample"
+      },
+      {
+       "name": "Kallenberg.not_forall_hasIndepMarkedMasses_of_isExtendedPoissonProcessWithoutIndepOfComplement",
+       "module": "Kallenberg.Counterexamples.ExtendedPoisson"
+      }
+     ]
+    },
+    {
+     "text": "For bounded rectangles $B$ and $\\varepsilon>0$ choose $M$ with $P(\\xi(B)>M)<\\varepsilon/2$. Only finitely many sites have occupation probability above $\\varepsilon$ there, since each contributes over $\\varepsilon/2$ to $E[\\xi(B)\\mathbf1_{\\{\\xi(B)\\le M\\}}]$. Exhaustion and $\\varepsilon\\downarrow0$ make $D$ countable. Let $B_1,\\ldots,B_n$ be disjoint sets of sites. On bounded rectangles we refine partitions generating the site σ-field. The marks over the intersections of the cells with $B_i$ determine the restriction to $B_i\\times T$. Exhaustion gives independent restrictions over disjoint site sets, including fixed sites and their complement. For bounded measurable $U\\subseteq D^c\\times T$, projecting $\\xi|_U$ onto $S$ gives a finite simple process $\\eta$ with independent masses and no fixed sites. Independence and bounded convergence make $\\rho(A)=-\\log E e^{-\\eta(A)}$ a finite diffuse measure. A Poisson process of intensity $\\rho/(1-e^{-1})$ is simple [15.6] with matching transforms at indicators [15.22] (i), hence has law $\\mathcal L(\\eta)$ [15.8]. Thus $\\xi(U)$ is Poisson, identifying the remainder by [15.9]. Conversely, adding independent fixed sites preserves independence since each contributes to at most one $B_i$.",
      "lean": [
       {
        "name": "Kallenberg.Internal.PointProcesses.iIndepFun_restrict_of_hasIndepMarkedMasses",
@@ -19760,20 +20040,11 @@
        "name": "Kallenberg.Internal.PointProcesses.hasIndepMarkedMasses_iff_isExtendedPoissonProcess",
        "module": "Kallenberg.Internal.PointProcesses.IndependentMarkedIncrements"
       }
-     ]
+     ],
+     "block": "Modified statement: independent increments"
     },
     {
-     "block": "Counterexample",
-     "text": "To a rate-one Poisson process on $[0,1]$ we add site $2$ when the process is empty, or independently with probability $e^{-1}$. Intensities agree. Only the second can be empty, with probability $e^{-1}(1-e^{-1})$.",
-     "lean": [
-      {
-       "name": "Kallenberg.Internal.PointProcesses.exists_isExtendedPoissonProcessWithoutIndepOfComplement_not_identDistrib",
-       "module": "Kallenberg.Internal.PointProcesses.ExtendedPoissonCounterexample"
-      }
-     ]
-    },
-    {
-     "block": "Modified statement",
+     "block": "Modified statement: law determined by the intensity",
      "text": "Each fixed site carries at most one mark, so its intensity determines its law. Joint independence with the Poisson remainder determines the sum's law.",
      "lean": [
       {
@@ -19873,9 +20144,9 @@
      ]
     },
     {
-     "block": "Counterexample",
+     "block": "Stationary processes",
      "title": "The empty process",
-     "text": "Every future of the zero measure is zero. Its constant counts are independent and Poisson with mean zero. The set defining $\\tau_1$ is empty, so $\\tau_1=\\infty$.",
+     "text": "Every future of the zero measure is zero. Its constant counts are independent and Poisson with mean zero, so it satisfies (b) with $c=0$. The set defining $\\tau_1$ is empty, so $\\tau_1=\\infty$, and the spacings are zero by convention. They are not exponential. For this reason (e) and (f) treat the zero process separately.",
      "lean": [
       {
        "name": "Kallenberg.Internal.PointProcesses.zero_isPoissonProcess_and_pointTime_eq_top",
@@ -19884,7 +20155,7 @@
      ]
     },
     {
-     "block": "Modified statement",
+     "block": "Stationary processes",
      "title": "Consequences of stationarity",
      "text": "For each $\\varepsilon>0$ all singletons have the same probability of carrying mass above $\\varepsilon$. Among the sites $1/(n+1)$ only finitely many do so a.s., so by continuity from above this probability is zero. Letting $\\varepsilon\\downarrow0$, we see that a.s. a given site is not occupied. Thus (a), (c) and (d) are equivalent by the first part. In (a), stationarity makes $t\\mapsto E\\xi(0,t]$ additive. Being finite and nondecreasing it equals $ct$, giving (b). Conversely $c\\,dt$ is locally finite.",
      "lean": [
@@ -19899,9 +20170,9 @@
      ]
     },
     {
-     "block": "Modified statement",
+     "block": "Stationary processes",
      "title": "Exponential spacings",
-     "text": "Rate zero gives the empty process a.s., and conversely. For $c>0$, the Poisson probabilities $P(\\xi[0,n)\\le k)$ tend to zero for each $k$, so every point time is finite a.s. On a grid of mesh $d$, let $R$ be the first grid point strictly after $\\tau_k$. For an event $G$ specifying the preceding spacings, $G\\cap\\{R=r\\}$ depends only on points strictly before $r$. By independent increments, summing over grid points gives\n$$P(G,\\xi[R,R+s)=0)=P(G)e^{-cs}.$$\nFor $0<d<s$, $D_k>s$ implies a void of length $s-d$ starting at $R$. Conversely a void of length $s$ implies $D_k>s$ unless $D_k\\le d$. As $d\\downarrow0$, this exception has probability tending to zero by simplicity and absence of a point at zero. Thus $D_k$ has the exponential law and is independent of earlier spacings, proving (e) and hence (f).",
+     "text": "Rate zero gives the empty process a.s., and conversely. For $c>0$, the Poisson probabilities $P(\\xi[0,n)\\le k)$ tend to zero as $n\\to\\infty$ for each $k$, so every point time is finite a.s. On a grid of mesh $d$, let $R$ be the first grid point strictly after $\\tau_k$. For an event $G$ specifying the preceding spacings, $G\\cap\\{R=r\\}$ depends only on points strictly before $r$. By independent increments, summing over grid points gives\n$$P(G,\\xi[R,R+s)=0)=P(G)e^{-cs}.$$\nFor $0<d<s$, $D_k>s$ implies a void of length $s-d$ starting at $R$. Conversely a void of length $s$ implies $D_k>s$ unless $D_k\\le d$. As $d\\downarrow0$, this exception has probability tending to zero by simplicity and absence of a point at zero. Thus $D_k$ has the exponential law and is independent of earlier spacings, proving (e) and hence (f).",
      "lean": [
       {
        "name": "Kallenberg.Internal.JumpProcess.iid_pointSpacing_of_isPoissonProcess",
@@ -19914,7 +20185,7 @@
      ]
     },
     {
-     "block": "Modified statement",
+     "block": "Stationary processes",
      "title": "Recovering the first spacing",
      "text": "In the nonzero case of (f), the partial sums starting with $D_0$ have occupation measure $\\xi$. The characterization of stationary delayed renewal processes gives the independent delay $D_0$ the equilibrium law of the later spacings. Its density is their tail divided by their mean, hence $ce^{-ct}$. This gives (e). Now the spacings have the same joint law as those of a rate-$c$ Poisson process. Counting partial sums up to each $t$ recovers $\\xi[0,t]$, so the laws agree, proving (b).",
      "lean": [
@@ -19929,7 +20200,7 @@
      ]
     },
     {
-     "block": "Modified statement",
+     "block": "Stationary processes",
      "title": "The linear compensator",
      "text": "We set $\\xi$ to zero on exceptional paths where local finiteness, simplicity or absence of a point at zero fails. This leaves the augmented filtration $(\\mathcal F_t)$ unchanged. Under (b), independent increments make $N_t-ct$ a martingale. Right-continuity preserves the martingale property under augmentation, and $ct$ is predictable by continuity [10.2], giving (g).",
      "lean": [
@@ -19940,7 +20211,7 @@
      ]
     },
     {
-     "block": "Modified statement",
+     "block": "Stationary processes",
      "title": "Recovering the increments",
      "text": "Under (g), for $A\\in\\mathcal F_s$ and $u>0$, put $F(t)=E[\\mathbf1_A e^{-uN_t}]$. Summing over unit jumps after $s$ and compensating the predictable factor $\\mathbf1_A e^{-uN_{r-}}$ gives\n$$F(t)-F(s)=c(e^{-u}-1)\\int_s^t F(r)\\,dr\\qquad(t\\ge s).$$\nBoundedness permits Fubini, and there are no fixed jumps. The solution is $F(s)e^{-c(t-s)(1-e^{-u})}$. To see uniqueness, take successive intervals of length $h$ with $hc(1-e^{-u})\\le1/2$. If two solutions agree at the left endpoint, the supremum of their absolute difference on that interval is at most half itself. Since $A$ is arbitrary, cancelling $e^{-uN_s}$ gives the conditional Laplace transform of $N_t-N_s$. Uniqueness gives Poisson increments independent of the past, hence (b).",
      "lean": [
@@ -19962,6 +20233,17 @@
    "route": "same",
    "steps": [
     {
+     "block": "Counterexample",
+     "text": "Let $S$ have one point, let $T$ be empty and let $\\xi=0$. Then $\\xi$ is a Poisson process with intensity $0$, and (b) is trivial. But there is no probability kernel from $S$ to $T$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.DegenerateCases.exists_isPoissonProcess_hasIndepMarkedMasses_not_exists_isRandomization",
+       "module": "Kallenberg.Internal.Counterexamples.DegenerateCases"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "text": "Poisson restrictions over disjoint site sets are independent, hence (a) gives (b). Conversely, simplicity of $\\zeta$ makes $\\xi$ a marked point process. By [15.10] it is extended Poisson, with no fixed sites since $E\\zeta$ is diffuse. Thus it is Poisson. Its intensity is locally finite since $E e^{-\\xi(B)}>0$ for bounded measurable $B$, forcing finite intensity there by [15.22] (i).",
      "lean": [
       {
@@ -19971,6 +20253,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "text": "Under (a) write $\\lambda$ for the intensity. The same positivity argument on $B\\times T$ uses local finiteness of $\\zeta$ to show that the first marginal $\\mu$ of $\\lambda$ is locally finite. Projection gives $\\zeta$ the Poisson law of intensity $\\mu$. On successive differences of the exhaustion of $S$, finite-measure disintegration gives probability kernels which together yield $\\lambda(ds,dt)=\\mu(ds)\\nu_s(dt)$. Let $\\zeta'$ be a separate Poisson process of intensity $\\mu$. On an extension [15.5] we randomize it by $\\nu$ to obtain $\\xi'$. By [15.3], $\\xi'$ has law $\\mathcal L(\\xi)$, and its first marginal is $\\zeta'$ a.s. Taking first marginals thus gives $\\mathcal L(\\zeta',\\xi')=\\mathcal L(\\zeta,\\xi)$, proving (c). Conversely [15.3] gives (a).",
      "lean": [
       {
@@ -19980,7 +20263,7 @@
      ]
     }
    ],
-   "comparison": "Here the same disintegration and marking argument uses a separate copy of the projected process."
+   "comparison": "For the modified statement, the same disintegration and marking argument is used here with a separate copy of the projected process."
   },
   "15.14": {
    "kind": "summary",
@@ -21357,6 +21640,17 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "title": "Orthogonal jumps",
+     "text": "For the inner product of the jumps, let $N$ be a Poisson counting process of rate $1$, and let $X=(N,0)$ and $Y=(0,N)$ in $\\mathbb R^2$. The pair has independent increments, and neither path jumps at a fixed time, a.s. The jumps $(\\Delta N_t,0)$ and $(0,\\Delta N_t)$ are orthogonal. But $P(X_1=0,\\,Y_1=0)=P(N_1=0)=e^{-1}$, whereas $P(X_1=0)\\,P(Y_1=0)=e^{-2}$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.IncrementArray.exists_inner_pathJump_eq_zero_and_not_indepFun",
+       "module": "Kallenberg.Internal.Counterexamples.IncrementArray"
+      }
+     ]
+    },
+    {
      "block": "Modified statement",
      "title": "Necessity at fixed times",
      "text": "For fixed $r>0$, a jump is detected by failure of convergence to the value at $r$ along a fixed sequence approaching $r$ from below. Thus independence of paths makes the two jump events independent. Their intersection is null, so one is null. At zero both jumps vanish by convention.",
@@ -21488,7 +21782,7 @@
      ]
     }
    ],
-   "comparison": "The book cancels deterministic jumps by symmetrization and then centers increments by medians. Here symmetrization gives moment bounds that establish regularity of the mean before the centered process is shown to be Gaussian."
+   "comparison": "The book cancels deterministic jumps by symmetrization and then centres increments by medians. Here symmetrization gives moment bounds that establish regularity of the mean before the centred process is shown to be Gaussian."
   },
   "16.10": {
    "kind": "idea",
@@ -21700,7 +21994,7 @@
     {
      "block": "On an extension",
      "title": "Coupling with the given process",
-     "text": "We kill $Y$ at an independent exponential time of rate $q$, which puts the missing mass at infinity. By (a), on the grid of mesh $1/n$ both processes add an increment with the same law while they are finite. So they have the same law on each grid, and hence on the rationals. By [8.18] we can realize the killed subordinator on an extension so that it equals $X\\circ\\pi$ at rational times. Conversely, the first statement on the extension, applied to the events $\\pi^{-1}A$ with $A$ in the past of $X$, gives (a) since $\\pi$ preserves the measure.",
+     "text": "We kill $Y$ at an independent exponential time of rate $q$, which puts the missing mass at infinity. By (a), on the grid of mesh $1/n$ both processes add an increment with the same law while they are finite. So they have the same law on each grid, and hence on the rationals. By [8.18] we can realize the killed subordinator on an extension so that it equals $X\\circ\\pi$ at rational times. Conversely, the identity proved first, on the extension, applied to the events $\\pi^{-1}A$ with $A$ in the past of $X$, gives (a) since $\\pi$ preserves the measure.",
      "lean": [
       {
        "name": "Kallenberg.Internal.LevyProcesses.exists_killed_subordinator_model",
@@ -21719,7 +22013,7 @@
     {
      "block": "On the same probability space",
      "title": "Sampling with a uniform variable",
-     "text": "Using $U$ as in [8.17], we sample the subordinator's rational values and killing time given the observed rational path. Independence gives $((X_r)_{r\\in\\mathbb Q_{\\ge0}},U)$ the product law, so the sampled values and the observed path have the joint law of the model, and killing the former gives the latter a.s. In both cases the infima $\\inf_{r>t}Y_r$ over the rationals recover the subordinator at all times, and right continuity extends the identity with $X$ from rational to all times, giving (b). The first statement gives (a).",
+     "text": "Using $U$ as in [8.17], we sample the subordinator's rational values and killing time given the observed rational path. Independence gives $((X_r)_{r\\in\\mathbb Q_{\\ge0}},U)$ the product law, so the sampled values and the observed path have the joint law of the model, and killing the former gives the latter a.s. In both cases the infima $\\inf_{r>t}Y_r$ over the rationals recover the subordinator at all times, and right continuity extends the identity with $X$ from rational to all times, giving (b). The identity proved first gives (a).",
      "lean": [
       {
        "name": "Kallenberg.Internal.Conditioning.exists_randomization_eq_comp",
@@ -21732,6 +22026,17 @@
       {
        "name": "Kallenberg.condExp_indicator_sub_eq_iff_isExtendedSubordinator_of_indepFun",
        "module": "Kallenberg.LevyProcesses.KilledSubordinators"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "title": "A process that is never killed",
+     "text": "For the process $X=0$ both sides of the conditional law are the same. If $X$ were an extended subordinator with $q>0$, then $X_1<\\infty$ would give $\\zeta>1$ a.s., but $P\\{\\zeta>1\\}=e^{-q}<1$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.DegenerateCases.exists_condExp_indicator_sub_eq_not_exists_isKilledSubordinator_pos",
+       "module": "Kallenberg.Internal.Counterexamples.DegenerateCases"
       }
      ]
     }
@@ -21872,6 +22177,20 @@
       {
        "name": "Kallenberg.Internal.Feller.exists_isPoissonCounting_type",
        "module": "Kallenberg.Internal.Feller.PseudoPoissonExistence"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "text": "Two more examples have walks that start at $0$. First let $X_t=1$ for all $t$, and let $S^n_k=k/n$ for $n\\ge1$ and $S^0_k=0$. Then $S^n_n=1=X_1$ for $n\\ge1$, but $W^n_0=0$ a.s., whereas $X_0=1$. Now let $a:\\mathbb R\\to\\mathbb R$ be $\\mathbb Q$-linear with $a(1)=0$ and $a(\\sqrt2)=1$, let $X_t=a(t)$, and let all the walks be $0$. The increments of $X$ are nonrandom and stationary, and $S^n_n=0=X_1$. Since $a=0$ on $\\mathbb Q$, the process is not continuous in probability at $\\sqrt2$. But $W^n_{\\sqrt2}=0$ a.s., whereas $X_{\\sqrt2}=1$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.IncrementArray.exists_isContinuousInProbability_not_tendstoInMeasure_runningSup_comp_poissonCounting",
+       "module": "Kallenberg.Internal.Counterexamples.IncrementArray"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.IncrementArray.exists_hasStationaryIncrements_not_tendstoInMeasure_runningSup_comp_poissonCounting",
+       "module": "Kallenberg.Internal.Counterexamples.IncrementArray"
       }
      ]
     },
@@ -22105,7 +22424,7 @@
      ]
     },
     {
-     "block": "Modified statement: standard extension",
+     "block": "Standard extension",
      "title": "Extension by Gaussian and jump drivers",
      "text": "After replacing $C$ and $\\nu$ by adapted versions for which $C_t - C_s$ is positive semidefinite ($s \\le t$) and $\\nu(\\{t\\}\\times(\\mathbb R^d)^\\circ) \\le 1$ everywhere, a Markov kernel sends $(C(\\omega),\\nu(\\omega))$ to the product of a continuous centred Gaussian path law of covariance $C_{s\\wedge t}(\\omega)$ [8.23] and a point-measure law of intensity $\\nu(\\omega)$ with independent counts on disjoint time strips [15.10]. Completing the semidirect product with $P$ gives $(\\Omega',\\mathcal F',P')$ and $\\pi$, whose path coordinate defines a continuous driver $W$ that, conditionally on $\\pi^{-1}\\mathcal F$, is centred Gaussian with covariance $C'_{s\\wedge t}$. Resetting the measure coordinate to $0$ outside the locally finite measures that vanish on $\\{0\\}\\times(\\mathbb R^d)^\\circ$ and give mass at most $1$ to each set $\\{t\\}\\times(\\mathbb R^d)^\\circ$ yields a marked random measure $\\zeta$ compensated by $\\nu'$. Augmenting [9.8] the drivers up to $t$ with $\\pi^{-1}\\mathcal F_t$ defines $(\\mathcal G_t)$, and augmenting them with $\\pi^{-1}\\mathcal F$ defines $(\\mathcal H_t)$ (so $\\mathcal K \\subseteq \\pi^{-1}\\mathcal F \\subseteq \\mathcal H_0$); adding $W$, $A'$, and the compensated jump-sum limit of $\\zeta$ yields $Y$.",
      "lean": [
@@ -22120,7 +22439,7 @@
      ]
     },
     {
-     "block": "Modified statement: standard extension",
+     "block": "Standard extension",
      "title": "Conditional path law given the triple",
      "text": "Let $\\chi$ denote the characteristic triple of $(\\nu',C',A')$, which is $\\mathcal H_0$-measurable. The drift jump identity gives $J_Y=\\zeta$ a.s. Since $\\nu'$ is known at time zero, the compensator identity determines the conditional Laplace functionals of $J_Y$, giving the extended Poisson law of intensity $\\nu'$ [15.10]. Changing probability by the terminal value of a continuous martingale starting at $1$ and staying between $1/2$ and $3/2$ preserves the compensator and the probabilities of initial events. It therefore preserves the probabilities of intersections of initial events with events of $J_Y$. For linear combinations of the stopped coordinates of $W$, multiply the complex exponential local martingale [19.1] by $\\exp(-q/2)$, where $q$ is its terminal quadratic variation known at time zero. The resulting bounded martingale has real and imaginary parts whose increments from time zero, divided by four and added to one, give such densities. This identifies the conditional joint law of $(W,J_Y)$ given $\\mathcal H_0$ as the product driver kernel at $(C',\\nu')$. For each $t$, choose radii tending to zero along which the jump-sum approximation converges a.s. Pushing the driver kernel forward by the resulting coordinate limits gives a Markov kernel $\\kappa$ satisfying $P'(Y\\in B\\mid\\mathcal G)=\\kappa(\\chi,B)$ a.s. whenever $\\mathcal K\\subseteq\\mathcal G\\subseteq\\mathcal H_0$. Comparing $\\mathcal G=\\pi^{-1}\\mathcal F\\vee\\mathcal K$ with $\\mathcal G=\\mathcal K$ gives conditional independence of $\\sigma(Y)$ and $\\pi^{-1}\\mathcal F$ given $\\mathcal K$ [8.9]. For each increment, a common subsequence at its two endpoints expresses it, given the triple, using only the Gaussian increment and jump measure on that time strip. Independence on disjoint strips therefore gives conditionally independent increments.",
      "lean": [
@@ -22420,7 +22739,7 @@
      ]
     }
    ],
-   "comparison": "Both use [16.20] and [16.22]. Here the original processes are centered for the comparison with their copies. A common conditional law identifies the copies, and equal initial laws allow the starting values to be restored."
+   "comparison": "Both use [16.20] and [16.22]. Here the original processes are centred for the comparison with their copies. A common conditional law identifies the copies, and equal initial laws allow the starting values to be restored."
   },
   "17.1": {
    "kind": "idea",
@@ -23905,6 +24224,17 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "title": "An absorbing starting point",
+     "text": "For one given family of processes, let $S=\\{0,1\\}$, let $T^{(n)}_t$ be the identity, and let $(T_t)$ be the semigroup of a process that jumps from $1$ to $0$ at rate $1$. Since $0$ is absorbing for all these semigroups, the constant process $0$ is a Feller process for each of them. So we may take $X^n=Z=0$. But for $f=\\mathbf 1_{\\{0\\}}$ and $t>0$, $T_tf(1)=1-e^{-t}$, whereas $T^{(n)}_tf(1)=f(1)=0$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.JumpSemigroup.exists_isFellerProcess_tendstoInDistribution_not_tendsto",
+       "module": "Kallenberg.Internal.Counterexamples.JumpSemigroup"
+      }
+     ]
+    },
+    {
      "block": "Modified statement",
      "title": "Moving starts on the compactification",
      "text": "Conversely, assume convergence of Feller paths from $S_\\infty$ and fix $t > 0$ and $f \\in C_0(S,\\mathbb R)$, extended by $0$ at $\\infty$. On the compact first-countable space $S_\\infty$, uniform convergence $T^{(n)}_t f \\to T_t f$ reduces to diagonal convergence $(T^{(n)}_t f)(x_n) \\to (T_t f)(z)$ whenever $x_n \\to z$ in $S_\\infty$. Since $\\delta_{x_n} \\to \\delta_z$ weakly, path convergence yields $Q^{(n)}_{x_n} \\to Q_z$ weakly on Skorohod space. The constant time $t$ is predictable, so [17.29] gives $y_{t-} = y_t$ for $Q_z$-almost every path $y$. Path evaluation at $t$ is therefore continuous $Q_z$-a.s. in the Skorohod topology, and the continuous mapping theorem [5.27] yields $(T^{(n)}_t f)(x_n) = \\int f(y_t)\\,Q^{(n)}_{x_n}(dy) \\to \\int f(y_t)\\,Q_z(dy) = (T_t f)(z)$. When $S$ is compact, the same diagonal argument on $S$ derives (ii) from (iv).",
@@ -24065,6 +24395,17 @@
       {
        "name": "ZeroAtInftyContinuousMap.uniformContinuous",
        "module": "Mathlib.Topology.ContinuousMap.ZeroAtInfty"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "title": "Chains that do not move",
+     "text": "For one given family of chains, let $S$ and $(T_t)$ be as in the last counterexample of [17.25], and let $\\kappa_n(k,\\cdot)=\\delta_k$. Take $Y^n=0$ and $Z=0$, so that $X^n=Z$. But for $f=\\mathbf 1_{\\{0\\}}$ and $t>0$, $\\kappa_n^{\\lfloor t/h_n\\rfloor}f(1)=f(1)=0$, whereas $T_tf(1)=1-e^{-t}$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.JumpSemigroup.exists_markovChain_tendstoInDistribution_not_tendsto",
+       "module": "Kallenberg.Internal.Counterexamples.JumpSemigroup"
       }
      ]
     },
@@ -24849,7 +25190,7 @@
      ]
     }
    ],
-   "comparison": "Here the modified statement uses pathwise dominated convergence for the sum of the bracket and variation measures. Convergence and domination need only hold almost everywhere for this measure."
+   "comparison": "Here pathwise dominated convergence is applied to the sum of the bracket and variation measures. Convergence and domination need only hold almost everywhere for this measure."
   },
   "18.14": {
    "kind": "idea",
@@ -26227,6 +26568,17 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "title": "Another starting point",
+     "text": "Let $a\\ne0$, let $\\beta$ be a bridge with respect to the filtration, and let $X_t=a(1-t\\wedge1)+\\beta_t$. Since $1-(u+(1-u)s)=(1-s)(1-u)$, the term $a(1-t)$ cancels in $X_{u+(1-u)s}-(1-s)X_u$. So $X$ has all the properties of a bridge except that $X_0=a$ a.s. For $V^t=\\mathbf 1_{(0,t]}$ the integral at time $1$ is $X_t-X_0=\\beta_t-at$. Hence $Y_1=-a$ a.s., whereas a Brownian bridge has mean $0$ at time $1$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.PathFunctional.exists_isConditionalBrownianBridge_isSemimartingaleIntegral_not_isBrownianBridgeReal",
+       "module": "Kallenberg.Internal.Counterexamples.PathFunctional"
+      }
+     ]
+    },
+    {
      "block": "Modified statement",
      "title": "Applying the bridge integral identity",
      "text": "The diagonal hypothesis gives $\\int_0^1(V^t_r)^2\\,dr=t$ a.s., so the conditional moment bound in [19.10] holds. Also $\\int_0^1 V^t_r\\,dr=t$ is known at time zero. With $\\bar V^t$ the tail average defined there, the modified part (i) of [19.10] gives $J^t_u\\to N^t_1$ in probability, where $N^t=(V^t-\\bar V^t)\\cdot B$. Part (ii) of [19.10] gives $\\langle N^s,N^t\\rangle_1=s\\wedge t-st$. Applying [19.2] after stopping at one makes the terminal values jointly centred Gaussian.",
@@ -26268,6 +26620,7 @@
    "route": "same",
    "steps": [
     {
+     "block": "Counterexample",
      "text": "The reflected indicator $v_{1/2}$ of [19.9] is deterministic, Borel and square-integrable. Its integral and squared norm are both $1/2$, so both hypotheses hold, yet integrability against the drift fails with positive probability.",
      "lean": [
       {
@@ -26277,6 +26630,17 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "text": "If $X$ may start at $a\\ne0$, take $X_t=a(1-t\\wedge1)+\\beta_t$ as in the last counterexample of [19.9], and $V=1$. Then $Y_1=X_1-X_0=-a$ a.s. If $\\beta$ has the martingale part $B$, then $X$ has the martingale part $B+a$, since the finite variation part starts at $0$. The constant does not change the integral against the martingale part, so the modified statement for $\\beta$ gives $J_1=\\beta_1-\\beta_0=0$ a.s.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.PathFunctional.exists_isConditionalBrownianBridge_isSemimartingaleIntegral_not_ae_eq",
+       "module": "Kallenberg.Internal.Counterexamples.PathFunctional"
+      }
+     ]
+    },
+    {
+     "block": "Part (ii)",
      "text": "For part (ii), we first take a bounded function $f$. Integrating\n$$d[(1-u)\\bar f(u)^2]=(\\bar f(u)^2-2f(u)\\bar f(u))\\,du$$\ngives the identity with both arguments equal to $f$. Hence $\\|f-\\bar f\\|_2\\le\\|f\\|_2$ and $\\|\\bar f\\|_2\\le2\\|f\\|_2$. Truncation and Fatou's lemma extend the bound to $L^2$. The same calculation now applies because Cauchy–Schwarz gives $(1-u)\\bar f(u)^2\\le\\int_u^1f^2\\to0$. Polarization gives (ii).",
      "lean": [
       {
@@ -26286,6 +26650,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "text": "In the modified part (i), the conditional bound gives $\\int_0^1 V_s^2\\,ds<\\infty$ a.s. Let $m$ be the $\\mathcal F_0$-measurable version of $\\int_0^1 V_s\\,ds$. Then $(m-\\int_0^u V_s\\,ds)/(1-u)$ gives a progressive version of $\\bar V_u$ before one. By uniqueness [18.13], the decomposition is that of [19.9]. Thus $\\langle B\\rangle_u=u\\wedge1$, and (ii) gives the square integrability needed for $J$. Before one, $d\\bar V_u=(\\bar V_u-V_u)\\,du/(1-u)$. In the product rule for $X\\bar V$, this combines with the bridge drift to give $H_u=J_u+X_u\\bar V_u$. The error vanishes in probability since $X_u/\\sqrt{1-u}$ stays bounded in $L^2$ and $\\sqrt{1-u}\\bar V_u\\to0$ a.s. by the preceding estimate. Thus $H_u\\to J_1$ in probability by continuity of $J$. Uniqueness of the improper limit gives $Y_1=J_1$ for any continuous integral $Y$, and uniqueness of integration against $B$ allows any $J$.",
      "lean": [
       {
@@ -26605,7 +26970,7 @@
      ]
     }
    ],
-   "comparison": "The book includes the Gaussian exponential in a product of martingales for centered mark indicators. Here a bounded change of probability preserves the compensators and yields the mixed expectations."
+   "comparison": "The book includes the Gaussian exponential in a product of martingales for centred mark indicators. Here a bounded change of probability preserves the compensators and yields the mixed expectations."
   },
   "19.16": {
    "kind": "summary",
@@ -29220,7 +29585,7 @@
     {
      "block": "Part (i)",
      "title": "Normalization and orthogonal decomposition",
-     "text": "For any scalars $a,b\\in\\mathbb R$ and vectors $u,k\\in H$, the centered variable $\\zeta(au+bk)-a\\,\\zeta u-b\\,\\zeta k$ has variance $0$ from the covariance formula, so $\\zeta(au+bk)=a\\,\\zeta u+b\\,\\zeta k$ a.s. for each fixed choice of $a,b,u,k$. In particular, if $h=0$, then $\\zeta 0=0$ a.s. and both sides of (i) vanish. Assume $h\\ne 0$ and set $e=h/\\|h\\|$. Since $\\zeta h=\\|h\\|\\,\\zeta e$ a.s., dividing by $\\|h\\|$ reduces (i) to $e$. Write $\\xi=f(\\zeta a_1,\\dots,\\zeta a_n)$ as a smooth variable. For $1\\le i\\le n$, set $c_i=\\langle a_i,e\\rangle$. Define $r_i=a_i-c_i e$, so that $\\zeta a_i=\\zeta r_i+c_i\\,\\zeta e$ a.s. Let $R=(\\zeta r_1,\\dots,\\zeta r_n)$, which is jointly Gaussian with $\\zeta e$. Because $\\|e\\|=1$, each covariance $\\operatorname{Cov}(\\zeta r_i,\\zeta e)=\\langle r_i,e\\rangle$ vanishes, so $R$ is independent of $\\zeta e$.",
+     "text": "For any scalars $a,b\\in\\mathbb R$ and vectors $u,k\\in H$, the centred variable $\\zeta(au+bk)-a\\,\\zeta u-b\\,\\zeta k$ has variance $0$ from the covariance formula, so $\\zeta(au+bk)=a\\,\\zeta u+b\\,\\zeta k$ a.s. for each fixed choice of $a,b,u,k$. In particular, if $h=0$, then $\\zeta 0=0$ a.s. and both sides of (i) vanish. Assume $h\\ne 0$ and set $e=h/\\|h\\|$. Since $\\zeta h=\\|h\\|\\,\\zeta e$ a.s., dividing by $\\|h\\|$ reduces (i) to $e$. Write $\\xi=f(\\zeta a_1,\\dots,\\zeta a_n)$ as a smooth variable. For $1\\le i\\le n$, set $c_i=\\langle a_i,e\\rangle$. Define $r_i=a_i-c_i e$, so that $\\zeta a_i=\\zeta r_i+c_i\\,\\zeta e$ a.s. Let $R=(\\zeta r_1,\\dots,\\zeta r_n)$, which is jointly Gaussian with $\\zeta e$. Because $\\|e\\|=1$, each covariance $\\operatorname{Cov}(\\zeta r_i,\\zeta e)=\\langle r_i,e\\rangle$ vanishes, so $R$ is independent of $\\zeta e$.",
      "lean": [
       {
        "name": "Kallenberg.Internal.MalliavinCalculus.integral_inner_smoothCylinderDerivative",
@@ -30084,7 +30449,7 @@
     {
      "block": "Modified statement",
      "title": "Construction from orthogonal indicators",
-     "text": "Since $A$ and $B$ are disjoint with $0 < \\mu(B) < \\infty$, $\\mathbf 1_A$ and $\\mathbf 1_B$ are orthogonal in $L^2(\\mu)$ and $\\zeta(\\mathbf 1_B)$ is centered Gaussian of variance $\\mu(B) > 0$, so $S = \\{\\zeta(\\mathbf 1_B) > 0\\} \\in \\sigma(\\zeta)$ satisfies $0 < P(S) < 1$. We set $X_t(\\omega) = \\mathbf 1_A(t)\\mathbf 1_S(\\omega)$, $Y = \\mathbf 1_S \\mathbf 1_A$, and $\\gamma = \\mathbf 1_S\\,\\zeta(\\mathbf 1_A)$. Let $\\theta : \\mathbb R \\to [0,1]$ be a $C^1$ transition function vanishing on $(-\\infty, 0]$ and equal to $1$ on $[1, \\infty)$ with bounded derivative. The smooth variables $F_n = \\theta(n\\,\\zeta(\\mathbf 1_B))$ have smooth derivatives along $\\mathbf 1_B$, hence orthogonal to $\\mathbf 1_A$, so $\\delta(F_n\\mathbf 1_A) = F_n\\,\\zeta(\\mathbf 1_A)$ and dominated convergence gives $\\delta Y = \\gamma$.",
+     "text": "Since $A$ and $B$ are disjoint with $0 < \\mu(B) < \\infty$, $\\mathbf 1_A$ and $\\mathbf 1_B$ are orthogonal in $L^2(\\mu)$ and $\\zeta(\\mathbf 1_B)$ is centred Gaussian of variance $\\mu(B) > 0$, so $S = \\{\\zeta(\\mathbf 1_B) > 0\\} \\in \\sigma(\\zeta)$ satisfies $0 < P(S) < 1$. We set $X_t(\\omega) = \\mathbf 1_A(t)\\mathbf 1_S(\\omega)$, $Y = \\mathbf 1_S \\mathbf 1_A$, and $\\gamma = \\mathbf 1_S\\,\\zeta(\\mathbf 1_A)$. Let $\\theta : \\mathbb R \\to [0,1]$ be a $C^1$ transition function vanishing on $(-\\infty, 0]$ and equal to $1$ on $[1, \\infty)$ with bounded derivative. The smooth variables $F_n = \\theta(n\\,\\zeta(\\mathbf 1_B))$ have smooth derivatives along $\\mathbf 1_B$, hence orthogonal to $\\mathbf 1_A$, so $\\delta(F_n\\mathbf 1_A) = F_n\\,\\zeta(\\mathbf 1_A)$ and dominated convergence gives $\\delta Y = \\gamma$.",
      "lean": [
       {
        "name": "Kallenberg.exists_hasDivergence_not_memMalliavinSobolevProcess_of_disjoint",
@@ -30103,7 +30468,7 @@
     {
      "block": "Modified statement",
      "title": "Nontrivial indicators are not differentiable",
-     "text": "If a two-time derivative $W$ existed, then since $\\mu(A) > 0$, some $s \\in A$ with $\\mathbf 1_A(s) = 1$ would make $X_s = \\mathbf 1_S$ differentiable in $L^2$. As in [21.10], choose smooth pairs converging in $L^2$ to $\\mathbf 1_S$ and its proposed derivative, and pass to a subsequence along which the variables converge a.s. Composing the variables with $x\\mapsto(1-\\cos(\\pi x))/2$, whose bounded derivative vanishes at $0$ and $1$, gives $D\\mathbf 1_S=0$ in $L^2$. When $D\\xi = 0$ in $L^2$, for each $h \\in L^2(\\mu)$ the function $\\phi(t) = E\\bigl((\\xi - E\\xi)\\cos(t\\,\\zeta h)\\bigr)$ satisfies $\\phi(0) = 0$ and $\\phi'(t) = -t\\|h\\|^2\\phi(t)$ by applying the rank-one divergence formula to $\\sin(t\\,\\zeta h)\\,h$, so $\\phi \\equiv 0$, and similarly for $\\sin(t\\,\\zeta h)$. All finite-dimensional characteristic functionals of $(\\xi - E\\xi)\\,dP$ along $\\zeta$ therefore vanish, giving $\\xi = E\\xi$ a.s. and contradicting $0 < P(S) < 1$.",
+     "text": "If a two-time derivative $W$ existed, then since $\\mu(A) > 0$, some $s \\in A$ would make $X_s = \\mathbf 1_S$ differentiable in $L^2$. As in [21.10], choose smooth pairs converging in $L^2$ to $\\mathbf 1_S$ and its proposed derivative, and pass to a subsequence along which the variables converge a.s. Composing the variables with $x\\mapsto(1-\\cos(\\pi x))/2$, which fixes $0$ and $1$ and has a bounded derivative vanishing there, gives $D\\mathbf 1_S=0$ in $L^2$. When $D\\xi = 0$ in $L^2$, for each $h \\in L^2(\\mu)$ the function $\\phi(t) = E\\bigl((\\xi - E\\xi)\\cos(t\\,\\zeta h)\\bigr)$ satisfies $\\phi(0) = 0$ and $\\phi'(t) = -t\\|h\\|^2\\phi(t)$ by applying the rank-one divergence formula to $\\sin(t\\,\\zeta h)\\,h$, so $\\phi \\equiv 0$, and similarly for $\\sin(t\\,\\zeta h)$. All finite-dimensional characteristic functionals of $(\\xi - E\\xi)\\,dP$ along $\\zeta$ therefore vanish, giving $\\xi = E\\xi$ a.s. and contradicting $0 < P(S) < 1$.",
      "lean": [
       {
        "name": "Kallenberg.Internal.MalliavinCalculus.hasMalliavinDerivative_indicator_iff_measure_eq_zero_or_one",
@@ -30118,9 +30483,32 @@
        "module": "Kallenberg.Internal.WienerChaos.FourierTotal"
       }
      ]
+    },
+    {
+     "block": "Modified statement",
+     "title": "Equality in dimension at most one",
+     "text": "Suppose that no two disjoint measurable sets both have positive measure. Then every measurable set $A$ satisfies $\\mu(A)=0$ or $\\mu(A^c)=0$. It follows that a permutation of the coordinates changes a set $\\{x:x_i\\in A\\}$ in $T^{n+1}$ only by a null set. This property is stable under complements and countable unions, so it holds for all measurable sets of $T^{n+1}$, and every kernel is a.e. equal to its symmetrization. By [14.27], $X$ has a chaos expansion, with a kernel $f_n$ on $T^{n+1}$ for each $n\\ge0$. Since $Y$ admits a divergence, [21.15] gives $\\sum_n(n+1)!\\,\\|f_n\\|^2<\\infty$, where the symmetrized kernels have been replaced by the $f_n$. As $n\\,n!\\le(n+1)!$, the series $\\sum_n n\\,n!\\,\\|f_n\\|^2$ converges too, and this is the condition for the existence of a two-time derivative.",
+     "lean": [
+      {
+       "name": "Kallenberg.exists_memMalliavinSobolevProcess_of_hasDivergence_of_forall_disjoint",
+       "module": "Kallenberg.MalliavinCalculus.DivergenceDomainEquality"
+      },
+      {
+       "name": "Kallenberg.Internal.MalliavinCalculus.OneDimensionalDomain.isSymmetricKernel",
+       "module": "Kallenberg.Internal.MalliavinCalculus.OneDimensionalDomain"
+      },
+      {
+       "name": "Kallenberg.exists_hasDivergence_iff_summable_symmetrizedKernel",
+       "module": "Kallenberg.MalliavinCalculus.ChaosDuality"
+      },
+      {
+       "name": "Kallenberg.Internal.MalliavinCalculus.ProcessEnergy.criterion",
+       "module": "Kallenberg.Internal.MalliavinCalculus.ProcessEnergy"
+      }
+     ]
     }
    ],
-   "comparison": "For inclusion the book estimates chaos coefficients. Here a covariance identity for elementary processes extends by continuity and gives a norm bound. Both strictness arguments use the indicator of a Gaussian half-space."
+   "comparison": "For inclusion the book estimates chaos coefficients. Here a covariance identity for elementary processes gives a norm bound, and chaos coefficients serve only in dimension at most one. Both strictness arguments use the indicator of a Gaussian half-space."
   },
   "21.17": {
    "kind": "idea",
@@ -30826,7 +31214,7 @@
     },
     {
      "title": "Progressive integrand and terminal divergence",
-     "text": "In the unit-interval situation, $B$ is centered Gaussian with covariance $\\min(s, t, 1)$ and independent increments, so under $\\tilde P$ and $(\\mathcal G_t)$ (right-continuous by [9.8] together with a.s. continuity and independence of future increments) it is a continuous local martingale with $\\langle B\\rangle_t = \\min(t, 1)$ (while $\\langle B\\rangle_t = t$ on $[0,\\infty)$). For $X \\in L^2(\\nu_1 \\otimes P)$ a.e. adapted to $(\\mathcal F^B_t)$, measurable versions of $t \\mapsto E[X_t \\mid \\mathcal F^B_q]$ as $q = \\lfloor 2^n t\\rfloor / 2^n \\uparrow t$ (using continuity of $B$, with $V_t = 0$ for $t > 1$) define a progressively measurable $V$ equal $(\\nu_1 \\otimes P)$-a.e. to $X$. By Fubini's theorem $\\int_{(0,t]} V_s^2\\,d\\langle B\\rangle_s < \\infty$ a.s., so [18.11] gives $J=V\\cdot B$. The quadratic variation formula and the second-moment bound for continuous local martingales give $\\|J_r\\|_{L^2(\\tilde P)}\\le\\|V\\|_{L^2(dt\\otimes P)}$. Truncation, time-smoothing, and dyadic sampling approximate any progressively measurable $X \\in L^2(\\mu \\otimes P)$ by bounded adapted dyadic step processes. On each cell $\\eta \\mathbf 1_{(a,b]}$ with $\\eta$ bounded and $\\mathcal G_a$-measurable, $\\eta$ depends a.s. on noise on $[0,a]$, and $\\mathbf 1_{(a,b]}$ is orthogonal to the functions supported there. With measurable versions of the Gaussian coordinates, [21.19] gives $\\delta(\\eta\\mathbf 1_{(a,b]})=\\eta\\,\\zeta(\\mathbf 1_{(a,b]})=\\eta(B_b-B_a)$ a.s.; the $L^2$ limit gives $Y$ with process version $X$ and $\\delta Y = J_1$ (or $\\delta Y = \\gamma$ via [9.23] and [18.11]).",
+     "text": "In the unit-interval situation, $B$ is centred Gaussian with covariance $\\min(s, t, 1)$ and independent increments, so under $\\tilde P$ and $(\\mathcal G_t)$ (right-continuous by [9.8] together with a.s. continuity and independence of future increments) it is a continuous local martingale with $\\langle B\\rangle_t = \\min(t, 1)$ (while $\\langle B\\rangle_t = t$ on $[0,\\infty)$). For $X \\in L^2(\\nu_1 \\otimes P)$ a.e. adapted to $(\\mathcal F^B_t)$, measurable versions of $t \\mapsto E[X_t \\mid \\mathcal F^B_q]$ as $q = \\lfloor 2^n t\\rfloor / 2^n \\uparrow t$ (using continuity of $B$, with $V_t = 0$ for $t > 1$) define a progressively measurable $V$ equal $(\\nu_1 \\otimes P)$-a.e. to $X$. By Fubini's theorem $\\int_{(0,t]} V_s^2\\,d\\langle B\\rangle_s < \\infty$ a.s., so [18.11] gives $J=V\\cdot B$. The quadratic variation formula and the second-moment bound for continuous local martingales give $\\|J_r\\|_{L^2(\\tilde P)}\\le\\|V\\|_{L^2(dt\\otimes P)}$. Truncation, time-smoothing, and dyadic sampling approximate any progressively measurable $X \\in L^2(\\mu \\otimes P)$ by bounded adapted dyadic step processes. On each cell $\\eta \\mathbf 1_{(a,b]}$ with $\\eta$ bounded and $\\mathcal G_a$-measurable, $\\eta$ depends a.s. on noise on $[0,a]$, and $\\mathbf 1_{(a,b]}$ is orthogonal to the functions supported there. With measurable versions of the Gaussian coordinates, [21.19] gives $\\delta(\\eta\\mathbf 1_{(a,b]})=\\eta\\,\\zeta(\\mathbf 1_{(a,b]})=\\eta(B_b-B_a)$ a.s.; the $L^2$ limit gives $Y$ with process version $X$ and $\\delta Y = J_1$ (or $\\delta Y = \\gamma$ via [9.23] and [18.11]).",
      "lean": [
       {
        "name": "Kallenberg.Internal.MalliavinCalculus.AdaptedVersion.raw",
@@ -30963,7 +31351,7 @@
     {
      "block": "(ii)",
      "title": "Continuous modification and moment bound",
-     "text": "In the first situation, $X_t=\\zeta(\\mathbf 1_{(0,t]})$ is centered Gaussian with covariance $\\min(s,t,1)$, so $E|X_s-X_t|^4$ is bounded by a constant multiple of $|s-t|^2$; the Kolmogorov–Chentsov theorem gives a continuous modification $B$, and we let $(\\mathcal F_t)$ be its own filtration. Statement (i) then applies in both situations, giving $\\xi=E\\xi+J_1$ a.s. with $J=V\\cdot B$, $V_t=E[U_t\\mid\\mathcal F_t]$ a.s. for $\\nu_1$-a.e. $t$, and $V=0$ a.e. on $(1,\\infty)\\times\\Omega$. Since $d\\langle B\\rangle\\le dt$, the terminal value of $\\langle J\\rangle$ is a.s. at most $\\int_0^1 V_t^2\\,dt$; by [18.7] (the Burkholder–Davis–Gundy inequality) with constant $c_p$, the bound $(\\int_0^1 V_t^2\\,dt)^{p/2}\\le\\int_0^1|V_t|^p\\,dt$ under $\\nu_1$, Tonelli's theorem, and $L^p$-contraction of conditional expectation,\n$$E|J_1|^p\\le c_p E\\biggl[\\biggl(\\int_0^1 V_t^2\\,dt\\biggr)^{p/2}\\biggr]\\le c_p\\int_0^1 E|V_t|^p\\,dt\\le c_p\\int_0^1 E|U_t|^p\\,dt,$$\nand $|E\\xi+J_1|^p\\le 2^{p-1}(|E\\xi|^p+|J_1|^p)$ gives the inequality with $C=2^{p-1}(1+c_p)$.",
+     "text": "In the first situation, $X_t=\\zeta(\\mathbf 1_{(0,t]})$ is centred Gaussian with covariance $\\min(s,t,1)$, so $E|X_s-X_t|^4$ is bounded by a constant multiple of $|s-t|^2$; the Kolmogorov–Chentsov theorem gives a continuous modification $B$, and we let $(\\mathcal F_t)$ be its own filtration. Statement (i) then applies in both situations, giving $\\xi=E\\xi+J_1$ a.s. with $J=V\\cdot B$, $V_t=E[U_t\\mid\\mathcal F_t]$ a.s. for $\\nu_1$-a.e. $t$, and $V=0$ a.e. on $(1,\\infty)\\times\\Omega$. Since $d\\langle B\\rangle\\le dt$, the terminal value of $\\langle J\\rangle$ is a.s. at most $\\int_0^1 V_t^2\\,dt$; by [18.7] (the Burkholder–Davis–Gundy inequality) with constant $c_p$, the bound $(\\int_0^1 V_t^2\\,dt)^{p/2}\\le\\int_0^1|V_t|^p\\,dt$ under $\\nu_1$, Tonelli's theorem, and $L^p$-contraction of conditional expectation,\n$$E|J_1|^p\\le c_p E\\biggl[\\biggl(\\int_0^1 V_t^2\\,dt\\biggr)^{p/2}\\biggr]\\le c_p\\int_0^1 E|V_t|^p\\,dt\\le c_p\\int_0^1 E|U_t|^p\\,dt,$$\nand $|E\\xi+J_1|^p\\le 2^{p-1}(|E\\xi|^p+|J_1|^p)$ gives the inequality with $C=2^{p-1}(1+c_p)$.",
      "lean": [
       {
        "name": "Kallenberg.Internal.MalliavinCalculus.RestrictedBound.exists_stoppedBrownian",
@@ -31002,6 +31390,17 @@
       {
        "name": "Kallenberg.Internal.MalliavinCalculus.CubicNormal.not_exists_bounded_density",
        "module": "Kallenberg.Internal.MalliavinCalculus.CubicNormal"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "title": "No density bounded near zero",
+     "text": "The last argument uses the bound on $g$ only near $0$. It suffices that $g\\le C$ almost everywhere on $(-\\varepsilon,\\varepsilon)$ for some $\\varepsilon>0$, and that $r^3<\\varepsilon$. So no density of the law of $\\xi$ is essentially bounded near $0$. A real-valued density that is continuous at $0$ would be bounded near $0$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.PathFunctional.exists_hasDivergence_gradient_not_exists_density_bounded_near_zero",
+       "module": "Kallenberg.Internal.Counterexamples.PathFunctional"
       }
      ]
     },
@@ -31777,7 +32176,7 @@
      ]
     }
    ],
-   "comparison": "Here Glivenko–Cantelli controls the largest centered count over a deterministic range of sample sizes. Chebyshev’s inequality bounds the probability that the Poisson sample size falls outside that range."
+   "comparison": "Here Glivenko–Cantelli controls the largest centred count over a deterministic range of sample sizes. Chebyshev’s inequality bounds the probability that the Poisson sample size falls outside that range."
   },
   "22.16": {
    "kind": "idea",
@@ -34250,7 +34649,7 @@
      ]
     }
    ],
-   "comparison": "Here the neighborhood argument works on arbitrary topological spaces for regularization and on regular spaces for uniqueness."
+   "comparison": "Here the neighbourhood argument works on arbitrary topological spaces for regularization and on regular spaces for uniqueness."
   },
   "24.9": {
    "kind": "idea",
@@ -34400,7 +34799,7 @@
      ]
     }
    ],
-   "comparison": "Here the inverse argument obtains an open neighborhood directly by removing the image of the compact set outside the given open set."
+   "comparison": "Here the inverse argument obtains an open neighbourhood directly by removing the image of the compact set outside the given open set."
   },
   "24.12": {
    "kind": "idea",
@@ -34501,6 +34900,17 @@
       {
        "name": "Kallenberg.Internal.LargeDeviations.not_hasLargeDeviationPrinciple_with_deriv_mem_l2",
        "module": "Kallenberg.Internal.LargeDeviations.HalfLineSchilderPrinciple"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "title": "A rate that is not lower semicontinuous",
+     "text": "On $\\mathbb R^2$ let $b(z)=(1\\wedge(1-z_2)^+,0)$, and let $e_1,e_2$ be the unit vectors. The path $x^n(t)=(t\\wedge n,(t-n)^+\\wedge1)$ has the density $e_1$ on $(0,n]$, $e_2$ on $(n,n+1]$ and $0$ afterwards. The integrand $\\|f-b(x^n)\\|^2$ is at most $2$ on $(n,n+1]$ and $0$ almost everywhere else, so the rate of $x^n$ is at most $1$. Uniformly on compact intervals, $x^n$ converges to $y(t)=(t,0)$. Every density of $y$ is almost everywhere equal to $e_1$, which is not square-integrable, so the rate of $y$ is $\\infty$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.PathFunctional.exists_lipschitzWith_not_isGoodRateFunction_with_deriv_mem_l2",
+       "module": "Kallenberg.Internal.Counterexamples.PathFunctional"
       }
      ]
     },
@@ -35196,6 +35606,20 @@
       {
        "name": "Kallenberg.Internal.ErgodicTheory.exists_tendsto_eLpNorm_not_tendsto_eLpNorm_average",
        "module": "Kallenberg.Internal.ErgodicTheory.VaryingAverageCounterexample"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "text": "One array serves for all $p>1$. Let $F_{m,0}=2^m(m+1)^{-2}\\mathbf1_{(0,2^{-m})}$, and set all other entries to zero. The $L^1$ norms $(m+1)^{-2}$ are summable, so the supremum is integrable. For $1<p\\le\\infty$ the $L^p$ norms of $F_{m,0}$ tend to $\\infty$. Hence for each fixed $n$ the norm of $A_{m,n}=n^{-1}F_{m,0}$ tends to $\\infty$ as $m\\to\\infty$, which is impossible if $A_{m,n}\\to g$ in $L^p$. On a one-point space, $F_{m,0}=m$ and $F_{m,k}=0$ for $k\\ge1$ give $A_{m,n}=m/n$, and the same argument applies for $1\\le p\\le\\infty$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.AverageRotation.exists_lintegral_iSup_lt_top_forall_not_tendsto_eLpNorm_average_sub",
+       "module": "Kallenberg.Internal.Counterexamples.AverageRotation"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.AverageRotation.exists_tendsto_eLpNorm_dirac_forall_not_tendsto_eLpNorm_average_sub",
+       "module": "Kallenberg.Internal.Counterexamples.AverageRotation"
       }
      ]
     },
@@ -36192,6 +36616,32 @@
        "module": "Kallenberg.ErgodicTheory.ShiftCoupling"
       }
      ]
+    },
+    {
+     "block": "Shifts measurable along the two processes",
+     "title": "Equal laws at almost every time",
+     "text": "Let $(\\sigma,\\theta_\\sigma X)\\overset d=(\\tau,\\theta_\\tau Y)$. By transfer there is on an extension a $Y'$ such that $(\\sigma,\\theta_\\sigma X,Y')\\overset d=(\\tau,\\theta_\\tau Y,Y)$. Applying $\\theta_r$ gives $(\\sigma+r,\\theta_{\\sigma+r}X,Y')\\overset d=(\\tau+r,\\theta_{\\tau+r}Y,Y)$ for every $r\\ge0$. We integrate over $r$ and substitute $t=\\sigma+r$ on the left and $t=\\tau+r$ on the right. By Fubini's theorem, for every measurable $D\\subset U\\times U$ and almost every $t$, the events $\\{\\sigma\\le t,\\,(\\theta_tX,Y')\\in D\\}$ and $\\{\\tau\\le t,\\,(\\theta_tY,Y)\\in D\\}$ have the same probability. Since $U\\times U$ is standard Borel, countably many sets $D$ determine a law, so for almost every $t$ this holds for all $D$ at once. For $D=\\{(u,v):u\\ne\\theta_tv\\}$ the second event is empty. Hence $\\theta_tX=\\theta_tY'$ a.s. on $\\{\\sigma\\le t\\}$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.ErgodicTheory.PathwiseShiftCoupling.exists_extension_shift_eq_of_identDistrib_prodMk",
+       "module": "Kallenberg.Internal.ErgodicTheory.PathwiseShiftCoupling"
+      }
+     ]
+    },
+    {
+     "block": "Shifts measurable along the two processes",
+     "title": "A random additional delay",
+     "text": "Choose such times $t_k\\ge k$ for all integers $k\\ge0$, and put $\\delta=t_{\\lceil\\sigma\\rceil}-\\sigma\\ge0$. Then $\\theta_{\\sigma+\\delta}X=\\theta_{\\sigma+\\delta}Y'$ a.s. If only $\\theta_\\sigma X\\overset d=\\theta_\\tau Y$, transfer gives $(\\theta_\\sigma X,\\tau',Y')\\overset d=(\\theta_\\tau Y,\\tau,Y)$, and we substitute $t=\\tau'+r$ on the left. The same argument gives $\\theta_{\\sigma+t-\\tau'}X=\\theta_tY'$ a.s. on $\\{\\tau'\\le t\\}$ for almost every $t$, and we take $\\delta=t_{\\lceil\\tau'\\rceil}-\\tau'$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.ErgodicTheory.PathwiseShiftCoupling.exists_extension_shift_eq_of_identDistrib_prodMk",
+       "module": "Kallenberg.Internal.ErgodicTheory.PathwiseShiftCoupling"
+      },
+      {
+       "name": "Kallenberg.Internal.ErgodicTheory.PathwiseShiftCoupling.exists_extension_shift_eq_of_identDistrib_shift",
+       "module": "Kallenberg.Internal.ErgodicTheory.PathwiseShiftCoupling"
+      }
+     ]
     }
    ],
    "comparison": "The book uses Zorn’s lemma to obtain a maximal pair. Here successive matches give the pair, and finiteness of occupation time separates the remaining measures in the invariant case."
@@ -36201,7 +36651,7 @@
    "route": "same",
    "steps": [
     {
-     "block": "Modified statement",
+     "block": "Equivalence",
      "text": "We apply the maximal matching argument [25.25] to $(g,x)\\mapsto g\\cdot x$ on $G\\times S$, starting from the laws of $\\xi$ and $\\eta$. The remainders agree on invariant sets. We act on each remainder by an independent group element whose law is equivalent to Haar measure. The images are mutually singular. Let $A$ separate these images. By Fubini, the set of $x$ for which $g\\cdot x\\notin A$ for Haar-almost every $g$ separates the remainders. This set is invariant because right translations preserve Haar null sets. Hence both remainders vanish.",
      "lean": [
       {
@@ -36215,7 +36665,7 @@
      ]
     },
     {
-     "block": "Modified statement",
+     "block": "Equivalence",
      "text": "Since $G$ is standard Borel [A2.4], we can sample conditional laws on $G$ using independent uniform variables on extensions. First we sample $\\sigma$ given $\\xi$ according to the first matched law. Then $\\sigma\\cdot\\xi$ has the common image law. Under the second matched law, we take the conditional law of $g$ given $g\\cdot x$. Sampling from it at $\\sigma\\cdot\\xi$ gives $\\tau$. Hence $\\tau^{-1}\\cdot(\\sigma\\cdot\\xi)$ has the law of $\\eta$, as required with $\\gamma=\\tau^{-1}\\sigma$. Conversely, the action preserves membership in every invariant set.",
      "lean": [
       {
@@ -36229,7 +36679,7 @@
      ]
     },
     {
-     "block": "Counterexample",
+     "block": "The need for an extension",
      "text": "Take $\\xi=1$ and let $\\eta$ be a fair random sign. Transitivity makes the invariant σ-field trivial, but $\\gamma\\xi$ on a one-point space is constant.",
      "lean": [
       {
@@ -37585,17 +38035,7 @@
      ]
     },
     {
-     "block": "Counterexample",
-     "text": "The zero sequence on a one-point probability space is exchangeable. Every variable there is constant, so even $\\alpha$ cannot have the uniform law.",
-     "lean": [
-      {
-       "name": "Kallenberg.Internal.Exchangeability.exists_isExchangeable_not_exists_measurable_isUniformFamily_ae_eq",
-       "module": "Kallenberg.Internal.Exchangeability.ExchangeableSequenceCoding"
-      }
-     ]
-    },
-    {
-     "block": "Modified statement",
+     "block": "Coding",
      "text": "For standard Borel $S$, a representation on an extension gives exchangeability by [27.2], and $\\pi$ preserves the sequence law. Conversely, an exchangeable sequence has a directing measure $\\nu$ by [27.2]. Choose a countable generating π-system $(B_n)$ and put $Y=(\\nu(B_n))_n$. The conditional law $\\kappa(Y,\\cdot)$ of $\\xi_0$ given $Y$ agrees with $\\nu$ a.s. Indeed, conditioning first on $\\nu$ and then on $Y$ gives $\\kappa(Y,B_n)=\\nu(B_n)$ since each $\\nu(B_n)$ is a coordinate of $Y$. By randomization we generate a copy of $Y$ from $\\alpha$ and sample independently from the corresponding kernel using the $\\zeta_j$. This gives the same mixture of product laws as for $\\xi$. The extension theorem [8.18] transfers the uniforms to an extension where the coding holds a.s. for the whole sequence.",
      "lean": [
       {
@@ -37609,6 +38049,16 @@
       {
        "name": "Kallenberg.exists_extension_eq_comp",
        "module": "Kallenberg.Conditioning.Disintegration"
+      }
+     ]
+    },
+    {
+     "block": "The need for an extension",
+     "text": "The zero sequence on a one-point probability space is exchangeable. Every variable there is constant, so even $\\alpha$ cannot have the uniform law.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Exchangeability.exists_isExchangeable_not_exists_measurable_isUniformFamily_ae_eq",
+       "module": "Kallenberg.Internal.Exchangeability.ExchangeableSequenceCoding"
       }
      ]
     }
@@ -38463,6 +38913,21 @@
      ]
     },
     {
+     "block": "Counterexample for (ii)",
+     "title": "One exceptional random time",
+     "text": "For equality at all times at once, let $U$ be uniform on $[0,1]$. Let $X_t=(1,\\ldots,1)$ for $t=U$ with $t\\ne0$, and $X_t=0$ otherwise. For each fixed $t$, $X_t=0$ a.s., so $X$ is continuous in probability and has rotatable increments. But a.s. the path of $X$ is $0$ except at one point, and is not continuous, whereas the path of $\\sigma B$ is a.s. continuous.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.AverageRotation.exists_isRotatableProcess_forall_not_ae_forall_eq_toEuclideanLin_isBrownianVec",
+       "module": "Kallenberg.Internal.Counterexamples.AverageRotation"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.AverageRotation.exists_isRotatableProcess_forall_not_ae_forall_eq_toEuclideanLin_isBrownianVecOnUnitInterval",
+       "module": "Kallenberg.Internal.Counterexamples.AverageRotation"
+      }
+     ]
+    },
+    {
      "block": "Modified statement for (ii)",
      "title": "One sequence for all grids",
      "text": "We standardize each increment by dividing by the square root of its interval length. Consider the sequence\n$$R_k=2^{(k+1)/2}(X_{2^{-k}}-X_{2^{-k-1}}),\\qquad k\\ge0.$$\nOn a sufficiently fine dyadic grid, any $m$ distinct terms are sums over disjoint blocks of standardized increments, divided by the square roots of the block sizes. The coefficient rows are orthonormal and remain so after rotation. Completing them to an orthogonal matrix shows that the selected vector and its rotation both have the law of the first $m$ standardized grid increments. Thus $R$ is rotatable. By the same argument on a common refinement, each finite dyadic grid’s standardized increments have the law of an initial segment of $R$.",
@@ -38512,6 +38977,25 @@
       {
        "name": "Kallenberg.Internal.Exchangeability.isRotatableProcess_iff_exists_isIndepMatrixTransform_isBrownianVecOnUnitInterval",
        "module": "Kallenberg.Internal.Exchangeability.RotatableBrownianMixtures"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample for the law",
+     "title": "A sign that depends on the sequence",
+     "text": "Let $\\sigma$ be the identity matrix $I$ if the first coordinate of $\\zeta_0$ is nonnegative and $-I$ otherwise, and let $\\sigma'=I$. Then $\\sigma\\sigma^{\\mathsf T}=\\sigma'(\\sigma')^{\\mathsf T}=I$. But the first coordinate of $\\sigma\\zeta_0$ is never negative, whereas that of $\\zeta_0$ is negative with positive probability. For a Brownian motion $B$ on either interval, use $B_1$ in place of $\\zeta_0$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.AverageRotation.exists_mul_transpose_eq_not_identDistrib_toEuclideanLin_isStandardGaussianSequence",
+       "module": "Kallenberg.Internal.Counterexamples.AverageRotation"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.AverageRotation.exists_mul_transpose_eq_not_identDistrib_toEuclideanLin_isBrownianVec",
+       "module": "Kallenberg.Internal.Counterexamples.AverageRotation"
+      },
+      {
+       "name": "Kallenberg.Internal.Counterexamples.AverageRotation.exists_mul_transpose_eq_not_identDistrib_toEuclideanLin_isBrownianVecOnUnitInterval",
+       "module": "Kallenberg.Internal.Counterexamples.AverageRotation"
       }
      ]
     },
@@ -38881,6 +39365,16 @@
       {
        "name": "Kallenberg.Internal.Exchangeability.exists_extension_inverse_coding",
        "module": "Kallenberg.Internal.Exchangeability.ArrayCodingExtension"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample for equality at every point",
+     "text": "Let $f(a,x,y,z)=\\mathbf 1_{\\{x=y\\}}$ and $g=0$, and let the two uniform families be the coordinates of a product space. For $i\\ne j$, $\\xi_{\\{i\\}}\\ne\\xi_{\\{j\\}}$ a.s. So $A_f(\\xi)=0$ a.s., and (i) and (ii) hold. At the sample point where all coordinates are $0$, the second and third arguments of $f$ are equal, and they remain equal after any transformation. There the left sides of (iii) and (iv) are $1$ and the right sides are $0$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.DegenerateCases.exists_identDistrib_offDiag_not_exists_forall_eq",
+       "module": "Kallenberg.Internal.Counterexamples.DegenerateCases"
       }
      ]
     },
@@ -41644,25 +42138,6 @@
    "route": "partly",
    "steps": [
     {
-     "block": "Counterexample",
-     "title": "Dirac masses escaping bounded sets",
-     "text": "Take a one-point probability space and set $\\xi_{nj}(\\omega) = \\delta_n$ on $\\mathbb R$ for all $n, j \\ge 0$, where $\\delta_n$ is the Dirac measure at $n$. Being deterministic, each row is independent and each $\\delta_n$ is a point process. Every bounded measurable set $B \\subseteq \\mathbb R$ lies in some interval $[-r, r]$, so $\\xi_{nj}(\\omega)(B) = 0$ for all $n > r$, which also gives the null-array condition. Yet for every $n$, $\\sum_{j \\ge 0} \\delta_n(\\{n\\}) = \\infty$ on the bounded singleton $\\{n\\}$, so $\\sum_{j \\ge 0} \\xi_{nj}$ is never locally finite.",
-     "lean": [
-      {
-       "name": "Kallenberg.exists_isNullRandomMeasureArray_ae_not_isBoundedlyFinite_sum",
-       "module": "Kallenberg.ParticleSystems.PoissonSuperpositions"
-      },
-      {
-       "name": "Kallenberg.Internal.ParticleSystems.exists_isNullRandomMeasureArray_ae_not_isBoundedlyFinite_sum",
-       "module": "Kallenberg.Internal.ParticleSystems.EscapingMass"
-      },
-      {
-       "name": "Kallenberg.Internal.PointProcesses.dirac_isPointMeasure",
-       "module": "Kallenberg.Internal.PointProcesses.ExtendedPoissonDirac"
-      }
-     ]
-    },
-    {
      "block": "One-point space",
      "title": "Powers of the exponential map",
      "text": "Write $S_n = \\sum_{j \\in I_n} \\xi_{nj}$ in $[0,\\infty]$ and take $e^{-\\infty} = 0$. Since $[0,\\infty]$ is compact and $x \\mapsto e^{-x}$ is continuous and injective, the span of its powers $x \\mapsto e^{-kx}$, $k \\ge 0$, separates points, so $S_n \\to Y$ in distribution if and only if $E[e^{-k S_n}] \\to \\exp(c(e^{-k}-1))$ for every integer $k \\ge 0$. By row independence and dominated convergence over finite subsums, $E[e^{-k S_n}] = \\prod_{j \\in I_n} (1 - q_{nj,k})$ where $q_{nj,k} = 1 - E[e^{-k \\xi_{nj}}]$. Since $\\xi_{nj} \\in \\{0,1,2,\\ldots\\}$, we have $q_{nj,k} \\le E[|\\xi_{nj}| \\wedge 1]$, so $\\delta_n = \\sup_{j \\in I_n} q_{nj,k} \\to 0$, and $q \\le -\\log(1-q) \\le q/(1-\\delta_n)$ reduces $E[e^{-k S_n}] \\to \\exp(c(e^{-k}-1))$ to $\\sum_{j \\in I_n} q_{nj,k} \\to c(1-e^{-k})$.",
@@ -41750,6 +42225,25 @@
       {
        "name": "Kallenberg.Internal.ParticleSystems.RowLaplace.criterion",
        "module": "Kallenberg.Internal.ParticleSystems.RowLaplace"
+      }
+     ]
+    },
+    {
+     "block": "Finiteness of the row sums",
+     "title": "Dirac masses escaping bounded sets",
+     "text": "The hypothesis on the row sums does not follow from the other conditions. Take a one-point probability space and set $\\xi_{nj}(\\omega) = \\delta_n$ on $\\mathbb R$ for all $n, j \\ge 0$, where $\\delta_n$ is the Dirac measure at $n$. The $\\xi_{nj}$ are deterministic, so they are independent in each row, and each $\\delta_n$ is a point process. Every bounded measurable set $B \\subseteq \\mathbb R$ lies in some interval $[-r, r]$, so $\\xi_{nj}(\\omega)(B) = 0$ for all $n > r$, which also gives the null-array condition. Yet for every $n$, $\\sum_{j \\ge 0} \\delta_n(\\{n\\}) = \\infty$ on the bounded singleton $\\{n\\}$, so $\\sum_{j \\ge 0} \\xi_{nj}$ is never locally finite. Both limits hold with $\\lambda=0$.",
+     "lean": [
+      {
+       "name": "Kallenberg.exists_isNullRandomMeasureArray_ae_not_isBoundedlyFinite_sum",
+       "module": "Kallenberg.ParticleSystems.PoissonSuperpositions"
+      },
+      {
+       "name": "Kallenberg.Internal.ParticleSystems.exists_isNullRandomMeasureArray_ae_not_isBoundedlyFinite_sum",
+       "module": "Kallenberg.Internal.ParticleSystems.EscapingMass"
+      },
+      {
+       "name": "Kallenberg.Internal.PointProcesses.dirac_isPointMeasure",
+       "module": "Kallenberg.Internal.PointProcesses.ExtendedPoissonDirac"
       }
      ]
     }
@@ -42145,26 +42639,7 @@
    "route": "partly",
    "steps": [
     {
-     "block": "Counterexample",
-     "title": "A two-rate Cox law on measures",
-     "text": "Write $S = \\{s_0\\}$. Let $Q_0 = \\frac12\\delta_{\\delta_{s_0}} + \\frac12\\delta_{2\\delta_{s_0}}$ on $\\mathcal M(S)$. Under $Q(d\\mu, dm) = Q_0(d\\mu)\\Pi_\\mu(dm)$ on $\\mathcal M(S)^2$, the second coordinate is a Cox process directed by the first ([15.5]). Take $\\Omega = \\mathcal M(S)$, $P$ the law of that second coordinate, and $\\xi$ the identity on $\\Omega$. By the next step, for every $p \\in (0, 1)$, $\\xi$ has the law of a thinning with retention function $p$. If $\\xi$ were a Cox process on $\\Omega$ directed by $\\eta$, then $\\mathcal L(\\eta) = Q_0$ ([15.7]), so $\\mathcal L(\\eta, \\xi) = Q$. Since $\\Pi_\\mu\\{m : m(S) = 0\\} = e^{-\\mu(S)} > 0$ for finite $\\mu$ ([15.22]), both $\\{\\eta(S) = 1,\\, \\xi(S) = 0\\}$ and $\\{\\eta(S) = 2,\\, \\xi(S) = 0\\}$ have positive $P$-probability. Any $\\omega \\in \\Omega$ in either event satisfies $\\omega(S) = \\xi(\\omega)(S) = 0$, so $\\omega = 0$, forcing $\\eta(0)(S)$ to be both $1$ and $2$.",
-     "lean": [
-      {
-       "name": "Kallenberg.exists_forall_isThinning_and_not_isCoxProcess",
-       "module": "Kallenberg.ParticleSystems.CoxThinnings"
-      },
-      {
-       "name": "Kallenberg.identDistrib_iff_of_isCoxProcess",
-       "module": "Kallenberg.PointProcesses.CoxAndThinning"
-      },
-      {
-       "name": "Kallenberg.measure_poisson_pos",
-       "module": "Kallenberg.PointProcesses.DoublePoissonIntegrals"
-      }
-     ]
-    },
-    {
-     "block": "Modified statement",
+     "block": "Equivalence",
      "title": "Scaled Cox parent for thinnings",
      "text": "Fix $p \\in (0, 1]$ and any Cox process on $S$ directed by $D$. On $\\mathcal M(S)^2$, [15.5] gives a Cox process directed by a measure of law $\\mathcal L(p^{-1}D)$. On an extension carrying independent uniform $[0,1]$ marks ([15.5]), let $Y$ and $H$ be the pullbacks of this process and its directing measure. Then $Y$ is Cox directed by $H$, with $\\mathcal L(H)=\\mathcal L(p^{-1}D)$. Retaining the points with marks below $p$ gives the thinning $Z$ of $Y$. Take measurable $f : S \\to [0, \\infty)$ with $\\{f \\ne 0\\}$ bounded. Set $g = -\\log(1 - p(1 - e^{-f}))$, with $-\\log 0 = \\infty$. Conditioning on $Y$ and $H$ via [15.2], using $1 - e^{-g} = p(1 - e^{-f})$ ($e^{-\\infty} = 0$) and $\\mathcal L(H) = \\mathcal L(p^{-1}D)$, gives\n$$\\int e^{-m f}\\,\\mathcal L(Z)(dm) = \\int \\exp\\Bigl(-\\int_S (1 - e^{-g})\\,d\\mu\\Bigr)\\mathcal L(H)(d\\mu) = \\int \\exp\\Bigl(-\\int_S (1 - e^{-f})\\,d\\mu\\Bigr)\\mathcal L(D)(d\\mu),$$\nmatching the original Cox process ([15.2]). By [15.1], $Z$ has the same law, so (a) implies (c), and $p_n = 2^{-(n+1)}$ gives (d).",
      "lean": [
@@ -42183,7 +42658,7 @@
      ]
     },
     {
-     "block": "Modified statement",
+     "block": "Equivalence",
      "title": "Compatible Polish metric and thinning limit",
      "text": "Assume (d), and choose bounded measurable sets $K_0 \\subseteq K_1 \\subseteq \\cdots$ exhausting the bounded sets of $S$. Let $k(x)$ be the least integer $n \\ge 0$ with $x \\in K_n$. Choose a Polish topology generating the given σ-field on $S$, which is possible because $S$ is standard Borel. Since $k$ is measurable, refine this topology to a Polish topology with the same Borel σ-field on which $k$ is continuous. Pick a complete metric $d_0$ for this topology. Define\n$$d(x, y) = \\min\\bigl(1, d_0(x, y)\\bigr) + |k(x) - k(y)|.$$\nSince $k$ is locally constant for $d_0$, $d$ shares the Polish topology and Cauchy sequences of $d_0$, while $d$-boundedness means boundedness of $k$, hence containment in some $K_n$. Under $d$, the thinnings $\\zeta_n$ from (d) are point processes with the law of $\\zeta_0$, so $\\zeta_n \\to \\zeta_0$ vaguely in law and [30.7] gives (b).",
      "lean": [
@@ -42202,7 +42677,7 @@
      ]
     },
     {
-     "block": "Modified statement",
+     "block": "Equivalence",
      "title": "Transferring the directing measure",
      "text": "Assume (b), so $\\zeta$ is a Cox process directed by $\\eta$ on $\\Omega_0$ with $\\mathcal L(\\xi) = \\mathcal L(\\zeta)$. Replacing $\\eta$ by $0$ where it is not locally finite gives a $\\mathcal M_b(S)$-valued map equal to $\\eta$ a.s. Since $\\mathcal M_b(S)$ is standard Borel, [8.17] yields an extension of $\\Omega$ with projection $\\pi$ and a random measure $\\eta'$ satisfying $\\mathcal L(\\eta', \\xi \\circ \\pi) = \\mathcal L(\\eta, \\zeta)$, so $\\xi \\circ \\pi$ is a Cox process directed by $\\eta'$ with $\\mathcal L(\\eta') = \\mathcal L(\\eta)$, proving (a).",
      "lean": [
@@ -42221,8 +42696,8 @@
      ]
     },
     {
-     "block": "Modified statement",
-     "title": "The thinning parent",
+     "block": "The thinning parent",
+     "title": "Transfer to the parent",
      "text": "Finally, let $\\xi$ be a Cox process directed by $\\eta$, $p \\in (0, 1]$, and $\\zeta$ a thinning of $\\xi_0$ on $\\Omega_0$ with retention function $p$ and $\\mathcal L(\\xi) = \\mathcal L(\\zeta)$. The scaled-parent step yields a Cox process $Y$ directed by $H$ of law $\\mathcal L(p^{-1}\\eta)$ and a thinning $Z$ of $Y$ with retention function $p$ and $\\mathcal L(Z) = \\mathcal L(\\zeta)$, so $\\mathcal L(\\xi_0) = \\mathcal L(Y)$ by [15.7]. Transferring $H$ from $Y$ to $\\xi_0$ gives an extension of $\\Omega_0$ carrying $\\theta$ of law $\\mathcal L(p^{-1}\\eta)$ that directs $\\xi_0 \\circ \\pi$.",
      "lean": [
       {
@@ -42232,6 +42707,25 @@
       {
        "name": "Kallenberg.identDistrib_iff_of_isThinning",
        "module": "Kallenberg.PointProcesses.CoxAndThinning"
+      }
+     ]
+    },
+    {
+     "block": "The need for an extension",
+     "title": "A two-rate Cox law on measures",
+     "text": "In general the directing measure in (a) is not defined on $\\Omega$ itself. Write $S = \\{s_0\\}$. Let $Q_0 = \\frac12\\delta_{\\delta_{s_0}} + \\frac12\\delta_{2\\delta_{s_0}}$ on $\\mathcal M(S)$. Under $Q(d\\mu, dm) = Q_0(d\\mu)\\Pi_\\mu(dm)$ on $\\mathcal M(S)^2$, the second coordinate is a Cox process directed by the first ([15.5]). Take $\\Omega = \\mathcal M(S)$, $P$ the law of that second coordinate, and $\\xi$ the identity on $\\Omega$. So (b) holds, and hence (c). If $\\xi$ were a Cox process on $\\Omega$ directed by $\\eta$, then $\\mathcal L(\\eta) = Q_0$ ([15.7]), so $\\mathcal L(\\eta, \\xi) = Q$. Since $\\Pi_\\mu\\{m : m(S) = 0\\} = e^{-\\mu(S)} > 0$ for finite $\\mu$ ([15.22]), both $\\{\\eta(S) = 1,\\, \\xi(S) = 0\\}$ and $\\{\\eta(S) = 2,\\, \\xi(S) = 0\\}$ have positive $P$-probability. Any $\\omega \\in \\Omega$ in either event satisfies $\\omega(S) = \\xi(\\omega)(S) = 0$, so $\\omega = 0$, forcing $\\eta(0)(S)$ to be both $1$ and $2$.",
+     "lean": [
+      {
+       "name": "Kallenberg.exists_forall_isThinning_and_not_isCoxProcess",
+       "module": "Kallenberg.ParticleSystems.CoxThinnings"
+      },
+      {
+       "name": "Kallenberg.identDistrib_iff_of_isCoxProcess",
+       "module": "Kallenberg.PointProcesses.CoxAndThinning"
+      },
+      {
+       "name": "Kallenberg.measure_poisson_pos",
+       "module": "Kallenberg.PointProcesses.DoublePoissonIntegrals"
       }
      ]
     }
@@ -42557,6 +43051,17 @@
       {
        "name": "Kallenberg.Internal.ParticleSystems.exists_addSubgroup_ne_top_and_isWeaklyAsymptoticallyInvariant_convPower",
        "module": "Kallenberg.Internal.ParticleSystems.DenseCarrier"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "title": "Uniform law on three points",
+     "text": "Now let $\\mu$ be the uniform distribution on $\\{0,1,\\sqrt2\\}$. The subgroup generated by $1$ and $\\sqrt2$ contains these three points, and it is countable, hence proper. If a closed additive subgroup $K$ satisfies $\\mu(a+K)=1$, then $-a$, $1-a$ and $\\sqrt2-a$ belong to $K$, and so do $1$ and $\\sqrt2$. Hence $K=\\mathbb R$, as $\\sqrt2$ is irrational. Thus $\\mu$ is a non-lattice measure, and the modified statement applies again.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.IncrementArray.exists_support_subset_addSubgroup_and_isWeaklyAsymptoticallyInvariant_convPower",
+       "module": "Kallenberg.Internal.Counterexamples.IncrementArray"
       }
      ]
     },
@@ -43423,6 +43928,7 @@
    "route": "same",
    "steps": [
     {
+     "block": "Part (i)",
      "text": "Translating both coordinates of the Campbell measure gives the Campbell measure of the translated pair. By stationarity the translated random measure is still locally finite a.s. The s-finite version from [31.1] lets us compute the Campbell measure from the joint law alone, so it is invariant. In (i) the normalizing function lets us apply the invariant disintegration theorem [3.14]. It gives an equivariant kernel and an invariant measure equivalent to the first marginal, hence to $E\\xi$ by [31.1].",
      "lean": [
       {
@@ -43440,6 +43946,17 @@
      ]
     },
     {
+     "block": "Counterexample",
+     "text": "For (ii), let $\\zeta=0$ and let $T$ have one point. The pair $(\\zeta,\\eta)$ is stationary and its Campbell measure is $0$. But $E\\zeta=0$ and $\\lambda\\ne0$, so these measures do not have the same null sets.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.DegenerateCases.exists_isSMulStationaryPair_not_isSupportingMeasure",
+       "module": "Kallenberg.Internal.Counterexamples.DegenerateCases"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "text": "In (ii), [3.14] gives an equivariant disintegration over $\\lambda$ directly. For any such Palm kernel, $t\\mapsto (rp^{-1})t$ sends $\\kappa_p$ to $\\kappa_r$. Thus $\\int f((rp^{-1})t)\\,\\kappa_p(dt)$ is independent of $p$. Averaging over $B$ with weight $\\mathbf 1_B/\\lambda(B)$ and replacing $\\lambda(dp)\\,\\kappa_p(dt)$ by the Campbell measure gives the formula.",
      "lean": [
       {
@@ -43457,6 +43974,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "text": "Equivariance also gives $\\kappa_p(T)=\\kappa_1(T)$, so taking first marginals gives $E\\zeta=\\kappa_1(T)\\lambda$. If the factor were zero, then $E\\zeta(G)=0$ and $\\zeta=0$ a.s. A positive factor, even an infinite one, preserves the null sets of $\\lambda$.",
      "lean": [
       {
@@ -43612,6 +44130,18 @@
    "route": "partly",
    "steps": [
     {
+     "block": "Counterexample",
+     "title": "The zero process",
+     "text": "For $\\xi=0$, the quantities $P\\{\\xi(B_n)=1\\}$, $P\\{\\xi(B_n)>0\\}$ and $E\\xi(B_n)$ are all $0$. So both quotients in (i) are $0/0=0$ for every $n$.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.DegenerateCases.exists_isVAddStationaryPair_not_tendsto_measure_apply_div",
+       "module": "Kallenberg.Internal.Counterexamples.DegenerateCases"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "title": "The Palm mass",
      "text": "Let $p_n=P\\{\\xi(B_n)=1\\}$. Write $q_n=P\\{\\xi(B_n)>0\\}$. By the refined Campbell formula [31.3], the Palm measure on $B_n$ equals the volume of $B_n$ times $Q$. Its total mass is $m_n=E\\xi(B_n)$. Since $B_0$ has positive volume and finite intensity, $Q$ is finite. If it were zero, stationarity would give zero intensity on every integer translate of the unit cube. These translates cover space, contradicting $P\\{\\xi\\ne0\\}>0$.",
      "lean": [
@@ -43626,6 +44156,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "title": "Counting isolated points",
      "text": "In (i) we use a constant mark and write $Q^*$ for the resulting Palm distribution. Once $B_n\\subseteq B(0,\\varepsilon/2)$, each $\\varepsilon$-ball centred in $B_n$ contains $B_n$. Counting only points of $B_n$ with no other point within distance $\\varepsilon$ gives\n$$m_n Q^*\\{\\mu(B(0,\\varepsilon))=1\\}\\le p_n\\le q_n\\le m_n.$$\nThe Palm probability tends to one as $\\varepsilon\\downarrow0$ since the point at zero is simple and isolated. For large $n$, $B_n$ is bounded with positive volume, so $0<m_n<\\infty$. Choosing $\\varepsilon$ with the Palm probability positive then gives $0<p_n\\le q_n\\le m_n<\\infty$ eventually. The squeeze gives $p_n/m_n\\to1$ and $q_n/m_n\\to1$, hence (i). We use only these large indices below.",
      "lean": [
@@ -43640,6 +44171,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "title": "Total variation",
      "text": "In (ii), on the one-point event the Palm integral over $B_n$ counts just the pair recentred at $\\sigma_n$. Its contribution has mass $p_n$ out of $m_n$. After normalization the Palm distribution therefore contains the conditional law with weight $p_n/m_n$. The remaining mass bounds the total variation distance by $2(1-p_n/m_n)$, which tends to zero.",
      "lean": [
@@ -43650,6 +44182,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "title": "Continuity under translation",
      "text": "In (iii) $Q^*$ denotes the Palm distribution of the pair. We compare $E[f(\\xi,\\eta)\\mathbf 1_{\\{\\xi(B_n)>0\\}}]$ with $m_n\\int f\\,dQ^*$. Multiple hits have probability $q_n-p_n$ and contribute $m_n-p_n$ to the expected count. Their combined contribution to the error is at most $\\|f\\|_\\infty((q_n-p_n)+(m_n-p_n))$. Once $B_n\\subseteq B(0,\\varepsilon)$, undoing the recentering on single hits costs at most $m_n$ times the Palm mean of $\\sup_{\\|x\\|<\\varepsilon}|f(x+z)-f(z)|$. Applying the continuity assumption at every translate lets us take the supremum over a countable dense set, making it measurable. After division by $q_n$, (i) makes the multiple-hit error vanish and $m_n/q_n$ tend to one. The Palm mean tends to zero by bounded convergence as $\\varepsilon\\downarrow0$.",
      "lean": [
@@ -45551,7 +46084,7 @@
      ]
     },
     {
-     "block": "Counterexample",
+     "block": "The need for an extension",
      "text": "An independent fair coin revealed at zero chooses $X_t=0$ or $X_t=t$. Both solve the equation since their drifts for $t>0$ are respectively zero and one. On completed Wiener space with $B'$ the identity and $\\xi=0$, matching the joint law would make $\\{X'_1=1\\}$ an event of probability $1/2$ independent of every Borel path event. Using its Borel representative gives $1/2=1/4$.",
      "lean": [
       {
@@ -46028,6 +46561,17 @@
       {
        "name": "Kallenberg.exists_isTimeChangeMeasure_ne",
        "module": "Kallenberg.OneDimensionalDiffusions.ClockLaws"
+      }
+     ]
+    },
+    {
+     "block": "Counterexample",
+     "title": "An endpoint that is never reached",
+     "text": "Let $I=[0,\\infty)$, and let $\\nu$ be the sum of Lebesgue measure on $I$, the masses $2^k$ at $2^{-k}$ for $k\\ge0$, and an infinite mass at $0$. Since $0$ lies in the singular set of $\\nu$, Statement (ii) [modified] gives a regular diffusion in $(0,\\infty)$ for $\\nu$. With $0$ as an absorbing state it is a diffusion in $I$ with speed measure $\\nu$. Started from $x>0$, it can reach $0$ with positive probability only if $\\int_{(0,1)}y\\,\\nu(dy)<\\infty$. But each atom with $k\\ge1$ contributes $2^k2^{-k}=1$ to this integral. So $0$ is a.s. never reached. A regular diffusion in $I$ with time-change measure $\\nu$ would reach $0$ from $1$ with positive probability, which the same criterion excludes.",
+     "lean": [
+      {
+       "name": "Kallenberg.Internal.Counterexamples.PathFunctional.exists_isDiffusion_isSpeedMeasure_not_isRegularDiffusion",
+       "module": "Kallenberg.Internal.Counterexamples.PathFunctional"
       }
      ]
     },
@@ -47761,7 +48305,7 @@
      ]
     }
    ],
-   "comparison": "Both average over short intervals before the last exit. The book divides by the Green function for a fixed starting point. Here we average starting points over a neighborhood of $K$ and use symmetry between two such averages."
+   "comparison": "Both average over short intervals before the last exit. The book divides by the Green function for a fixed starting point. Here we average starting points over a neighbourhood of $K$ and use symmetry between two such averages."
   },
   "34.15": {
    "kind": "idea",
@@ -50564,6 +51108,26 @@
    "route": "partly",
    "steps": [
     {
+     "block": "Counterexample",
+     "title": "Adding the value at time one",
+     "text": "Let $W$ be a real Brownian motion with continuous paths, and let $X=e^{iW}$ in the unit circle, with the metric induced by $\\mathbb C$. Then $X$ is a continuous left Lévy process with respect to the filtration of $W$, hence also with respect to its own. Now add $W_1$ to the filtration at time $0$, and make the result complete and right-continuous. As for a Brownian bridge, $W$ gets the drift $\\beta_t=(W_1-W_t)/(1-t)$ for $t<1$, and $\\beta_t=0$ for $t\\ge1$. Its quadratic variation is still $t$. So $X$ has the local drift $A_t=\\beta_t\\,v(X_t)$ with $v(z)=iz$, and it has a local diffusion rate. Suppose that a.s. $A_t=a(X_t)$ for a.e. $t$, with $a$ left-invariant. A time $t>1$ shows that $a$ vanishes at one point, hence everywhere. So $\\beta_t=0$, that is, $W_t=W_1$, for a.e. $t<1$. Letting $t\\downarrow0$ we get $W_0=W_1$ a.s., which does not hold for a Brownian motion.",
+     "lean": [
+      {
+       "name": "Kallenberg.exists_isContinuousLeftLevyProcess_induced_and_not_isLeftInvariantVectorField",
+       "module": "Kallenberg.StochasticGeometry.InvariantDiffusions"
+      },
+      {
+       "name": "Kallenberg.Internal.StochasticGeometry.EndpointDrift.example_space",
+       "module": "Kallenberg.Internal.StochasticGeometry.EndpointDrift"
+      },
+      {
+       "name": "Kallenberg.Internal.StochasticGeometry.isContinuousLeftLevyProcess_circleExp",
+       "module": "Kallenberg.Internal.StochasticGeometry.IncrementChecks"
+      }
+     ]
+    },
+    {
+     "block": "Modified statement",
      "title": "Affine left translations and smoothed increments",
      "text": "Left multiplication $L_g$ preserves the metric pairing of gradients. Differentiate this identity and use metric compatibility to express both sides in terms of Hessians. Combining the three cyclic permutations of the resulting identity and using Hessian symmetry gives $\\nabla(f\\circ L_g)=L_g^*(\\nabla f)$ on pairs of gradients, hence on all tangent vectors, for every $f\\in C^\\infty(G)$. Assume $X$ is a continuous left Lévy process, and fix a compactly supported $f\\in C^\\infty(G)$. For $v\\ge0$, let $P_v f(x)=E[f(x X_0^{-1}X_v)]$. For integers $n\\ge0$, define the time average $u_n(x)=(n+1)\\int_{(0,1/(n+1)]}P_v f(x)\\,dv$. Differentiating under the integral sign gives $u_n\\in C^\\infty(G)$, while path continuity of $X$ and a coordinate expansion via Christoffel symbols [35.6] at the identity $1\\in G$ give $(du_n)_1\\to df_1$ and $(\\nabla u_n)_1\\to(\\nabla f)_1$. Put $\\psi_n(x)=(n+1)(P_{1/(n+1)}f(x)-f(x))$. By independent and stationary left increments [11.5], $E[f(gX_{r+v})\\mid\\mathcal F_r]=P_vf(gX_r)$. Test this identity against events in $\\mathcal F_s$ for $s\\le r$, average over $v\\in(0,1/(n+1)]$, and take the difference of the sliding integrals at $s$ and $t$. This gives the continuous martingale $u_n(gX_t)-\\int_{(0,t]}\\psi_n(gX_r)\\,dr$ for each $g\\in G$. Comparing this with the local drift and local diffusion rate decomposition of $(u_n\\circ L_g)(X_t)$ via [18.2] equates their Lebesgue integrands a.s. for $dt$-a.e. $t$, simultaneously for all $g\\in G$ by continuity from a countable dense set. Setting $g=X_t^{-1}$, using $\\nabla(u_n\\circ L_{X_t^{-1}})=L_{X_t^{-1}}^*(\\nabla u_n)$, and letting $n\\to\\infty$ gives a.s., for $dt$-a.e. $t$,\n$$df_1\\bigl((dL_{X_t^{-1}})_{X_t}(A_t)\\bigr)+\\tfrac12\\,\\bigl(((dL_{X_t^{-1}})_{X_t})_* C_t\\bigr)\\bigl((\\nabla f)_1\\bigr)=\\lim_{n\\to\\infty}\\psi_n(1).$$",
      "lean": [
@@ -50578,6 +51142,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "title": "Reconstructing the fields at the identity",
      "text": "We choose smooth local coordinates $z=(z^1,\\dots,z^d)$ around $1\\in G$. Let $\\partial_{1,1},\\dots,\\partial_{d,1}\\in T_1 G$ be the dual coordinate tangent vectors at $1$. Multiplying $z^i-z^i(1)$ by a compactly supported cutoff in $C^\\infty(G)$ equal to $1$ near $1$ yields compactly supported functions $f_1,\\dots,f_d\\in C^\\infty(G)$ with $f_i(1)=0$ and $(df_i)_1=(dz^i)_1$. Applying the deterministic limit above to $f_i f_j$ gives constants $d_{ij}$. Because $f_i(1)=f_j(1)=0$, we have $d(f_i f_j)_1=0$ and $(\\nabla(f_i f_j))_1=(dz^i)_1\\otimes(dz^j)_1+(dz^j)_1\\otimes(dz^i)_1$, so transpose symmetry of $C_t$ gives $(((dL_{X_t^{-1}})_{X_t})_* C_t)((dz^i)_1\\otimes(dz^j)_1)=d_{ij}$ a.s. for $dt$-a.e. $t$. Since $(dz^i)_1\\otimes(dz^j)_1$ span all bilinear forms on $T_1 G$, $((dL_{X_t^{-1}})_{X_t})_* C_t$ equals the fixed functional $Q_0(\\beta)=\\sum_{i,j}d_{ij}\\,\\beta(\\partial_{i,1},\\partial_{j,1})$. Substituting $Q_0$ into the limit for $f_i$ fixes $(dL_{X_t^{-1}})_{X_t}(A_t)$ to a constant $u_0\\in T_1 G$, so $a(x)=(dL_x)_1(u_0)$ and $c(x)=((dL_x)_1)_* Q_0$ are smooth left-invariant fields matching $(A_t,C_t)$ a.s. for $dt$-a.e. $t$.",
      "lean": [
@@ -50596,6 +51161,7 @@
      ]
     },
     {
+     "block": "Modified statement",
      "title": "Equivariant diffusion laws and left increments",
      "text": "Conversely, suppose $A_t=a(X_t)$ and $C_t=c(X_t)$ a.s. for $dt$-a.e. $t$, with $a$ and $c$ smooth and left-invariant. Because $\\int_{(0,t]}C_s(b_{X_s})\\,ds$ is a nondecreasing covariation $b[X]$ for $b\\ge0$, differentiating over rational positive-semidefinite forms in countably many charts shows that $C_t$ is nonnegative a.s. for $dt$-a.e. $t$, and left translation from one such time and outcome proves $c(x)(\\beta)\\ge0$ whenever $\\beta(u,u)\\ge0$. Let $G_\\infty=G\\cup\\{\\infty\\}$ be the one-point compactification of $G$. By [35.18], the full killed problem on $C([0,\\infty),G_\\infty)$ for $(\\nabla,a,c)$ admits a probability kernel $\\kappa$ on $G_\\infty$ determined uniquely by initial laws. Since $\\nabla(f\\circ L_g)=L_g^*(\\nabla f)$ and $a,c$ are left-invariant, the operator $f\\mapsto\\tfrac12 c(\\nabla f)+df(a)$ commutes with left translations; extending $L_g$ to $G_\\infty$ by fixing $\\infty$, uniqueness gives $\\kappa_{gx}=\\kappa_x\\circ L_g^{-1}$ and hence $\\kappa_1=\\kappa_x\\circ L_{x^{-1}}^{-1}$ for all $x\\in G$. Fix $s,h\\ge0$ and an event $E_0\\in\\mathcal F_s$ with $P(E_0)>0$. Conditioning $P$ on $E_0$ makes $(X_{s+t})_{t\\ge0}$ a full solution in $G_\\infty$, so its conditional law equals $\\int\\kappa_x\\,\\nu(dx)$, where $\\nu$ is the conditional law of $X_s$ given $E_0$. Because $x^{-1}y_h$ under $\\kappa_x$ has the law of $y_h$ under $\\kappa_1$ independently of $x\\in G$, integrating over $\\nu$ gives\n$$P\\bigl(E_0\\cap\\{X_s^{-1}X_{s+h}\\in B\\}\\bigr)=P(E_0)\\,\\kappa_1(\\{y:y_h\\in B\\}),$$\nwhich proves stationary left increments (for $E_0=\\Omega$) and independent left increments.",
      "lean": [
@@ -51378,7 +51944,7 @@
      ]
     }
    ],
-   "comparison": "The book gives no proof. Here weak-star continuous linear forms are evaluations. For the modified norm criterion, a weak neighborhood inside the unit ball gives finitely many linear forms separating points of $X^*$."
+   "comparison": "The book gives no proof. Here weak-star continuous linear forms are evaluations. For the modified norm criterion, a weak neighbourhood inside the unit ball gives finitely many linear forms separating points of $X^*$."
   },
   "A3.6": {
    "kind": "line",

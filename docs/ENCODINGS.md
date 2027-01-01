@@ -58,13 +58,14 @@ not show what the author intended. For example, for Theorem 6.17 with `1 < p < 2
 is a nonzero constant variable, and the modified statement assumes mean zero.
 
 When a convention of the book excludes the reading, the theorem counts as the book's statement and the
-index only mentions the counterexample, which shows that the hypothesis is needed. For example, the
-terms within each row of the triangular arrays in Theorem 6.13 are independent:
-`Kallenberg.lindeberg_feller` assumes it, and `Kallenberg.not_lindebergFellerWithoutIndependence`
-concerns arrays without this independence.
+index only mentions the counterexample, which shows what happens without the convention. For example,
+independence within each row is part of the definition of a null array, in Lemma 6.6 (i):
+`Kallenberg.isNullArray_iff_tendsto_iSup_norm_one_sub_charFun` assumes it, and
+`Kallenberg.not_isNullArrayIffCharFunTendstoWithoutIndependence` concerns arrays without it.
 
 The definition is named after the claim it makes, often with `Without` and the missing hypothesis, and
-the name of its counterexample usually starts with `not_`.
+the name of its counterexample usually starts with `not_`. Other counterexamples state directly that an
+example exists, and their names usually start with `exists_`.
 
 ## Measures and kernels (Chapters 1 to 3)
 

@@ -1369,10 +1369,11 @@ theorem compoundPoisson_p1_to_p3 [StandardBorelSpace S] {X : ℝ≥0 → Ω → 
     ⟨κ, hκmap, hpp⟩
   exact ⟨Ω', m', P', π, Y, N, q, c, hP', hπ, hsurj, hq, hcp⟩
 
-/-- [kallenberg2021], Corollary 13.8: for a pure jump-type process `X` in a measurable Abelian
-group, equivalent are: (i) `X` is Markov with an invariant rate kernel, `α(x, B) = α(0, B - x)`;
-(ii) `X` has stationary increments, and `X_t - X_s` is independent of `{X_r ; r ≤ s}` for `s ≤ t`;
-(iii) `X` is compound Poisson, on an extension of the probability space. -/
+/-- [kallenberg2021], Corollary 13.8, for a measurable Abelian group that is a standard Borel space:
+for a pure jump-type process `X` in it, equivalent are: (i) `X` is Markov with an invariant rate
+kernel, `α(x, B) = α(0, B - x)`; (ii) `X` has stationary increments, and `X_t - X_s` is independent
+of `{X_r ; r ≤ s}` for `s ≤ t`; (iii) `X` is compound Poisson, on an extension of the probability
+space. -/
 theorem compoundPoisson_tfae {X : ℝ≥0 → Ω → S} [StandardBorelSpace S] (hXm : ∀ t, Measurable (X t))
     (hj : ∀ᵐ ω ∂P, IsPureJumpPath fun t ↦ X t ω) :
     [∃ (μ : ℝ≥0 → Kernel S S) (α : Kernel S S), HasRateKernel μ α ∧

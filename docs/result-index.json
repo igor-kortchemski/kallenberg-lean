@@ -822,22 +822,30 @@
       {
        "name": "Kallenberg.not_convWithDensityWithoutSFinite",
        "module": "Kallenberg.Counterexamples.Measure"
+      },
+      {
+       "name": "Kallenberg.exists_isAddLeftInvariant_lintegral_sub_mul_ne_lintegral_mul_sub",
+       "module": "Kallenberg.Counterexamples.ReferenceMeasures"
       }
      ],
-     "qualification": "The reading displayed here assumes no s-finiteness of λ: on ℝ², the invariant measure summing Lebesgue measure over all horizontal and vertical lines, and indicators of a vertical and a horizontal unit segment, give zero section integrals but nonzero convolution."
+     "qualification": "The reading displayed here assumes no s-finiteness of λ. In one example on ℝ², with the sum of Lebesgue measure over all horizontal and vertical lines, both section integrals vanish but the convolution does not. In another, built from the translates of an arc of a parabola, the two section integrals differ at s = 0."
     },
     {
      "part": "(ii)",
      "variant": "modified",
-     "relationship": "partial",
+     "relationship": "equivalent",
      "result": "theorem",
      "declarations": [
       {
        "name": "MeasureTheory.Measure.conv_withDensity_eq_withDensity_lintegral_of_sFinite",
        "module": "Kallenberg.Measure.Supplements"
+      },
+      {
+       "name": "MeasureTheory.lintegral_sub_mul_eq_lintegral_mul_sub",
+       "module": "Kallenberg.Measure.ConvolutionSymmetry"
       }
      ],
-     "qualification": "The invariant measure λ is s-finite. Each of the two section integrals is proved to be a density of μ ∗ ν with respect to λ; equality of the two functions is not part of the declaration."
+     "qualification": "The invariant measure λ is s-finite. Each of the two section integrals is a density of μ ∗ ν with respect to λ, and the two integrals are equal for every s, not only almost everywhere."
     }
    ]
   },
@@ -1690,7 +1698,7 @@
        "module": "Kallenberg.Measure.Definitions"
       }
      ],
-     "qualification": "The sum runs over all sets of indices of the finitely many points, the empty set included, so that different sets may give the same measure. Singletons are measurable. The identity for all nonnegative measurable functions determines the measures among those invariant under permutations of the coordinates."
+     "qualification": "The sum runs over all sets of indices of the finitely many points, the empty set included, so that different sets may give the same measure. Singletons are measurable. The identity determines the measures among those invariant under permutations of the coordinates, but not without this invariance, see `Kallenberg.exists_generating_identity_not_eq_factorialOfAtoms`."
     }
    ]
   },
@@ -2098,7 +2106,7 @@
        "module": "Kallenberg.Kernel.Disintegration"
       }
      ],
-     "qualification": "Proves the equivalence using pairwise disjoint jointly measurable carriers on the product; the converse from merely fibre-wise singularity is not covered."
+     "qualification": "The equivalence uses pairwise disjoint jointly measurable carriers on the product. If the finite kernels are only mutually singular at each source point, their sum need not be jointly σ-finite, even for probability kernels, see `Kallenberg.exists_sum_mutuallySingular_not_isJointlySigmaFinite`."
     },
     {
      "part": "(v)",
@@ -2124,7 +2132,7 @@
        "module": "Kallenberg.Kernel.Disintegration"
       }
      ],
-     "qualification": "The σ-finiteness implication is proved, but the density factors through Measure T × T rather than the displayed Measure S × T; zero rows normalize to zero."
+     "qualification": "Uniform σ-finiteness implies joint σ-finiteness. The normalizing density is defined on Measure T × T, so that it depends on the source point only through its row measure. Zero rows normalize to zero."
     },
     {
      "part": "(vii)",
@@ -2265,7 +2273,7 @@
    "item": "3.4",
    "kind": "theorem",
    "topic": "Disintegration of sigma-finite product measures",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
     {
      "part": "(i)",
@@ -2291,12 +2299,25 @@
        "module": "Kallenberg.Kernel.Disintegration"
       }
      ],
-     "qualification": "The kernel is unique almost everywhere for the supporting measure, up to multiplication by a measurable, everywhere positive, finite function of the source point; a.e. finiteness of the kernel is equivalent to σ-finiteness of the first marginal."
+     "qualification": "The kernel is unique almost everywhere for the supporting measure, up to multiplication by a measurable, everywhere positive, finite function of the source point; a.e. finiteness of the kernel is equivalent to σ-finiteness of the first marginal. This gives no common bound for almost all the total masses, see `Kallenberg.exists_sigmaFinite_fst_not_exists_ae_measure_univ_le`."
     },
     {
      "part": "(iii)",
      "variant": "literal",
-     "relationship": "special_case",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_sigmaFinite_fst_not_exists_isMarkovKernel",
+       "module": "Kallenberg.Counterexamples.DegenerateCases"
+      }
+     ],
+     "qualification": "The reading displayed here asks for a probability measure at every source point and allows an empty target. If the source has one point and the target is empty, the zero measure and its marginal are σ-finite, but there is no probability kernel at all."
+    },
+    {
+     "part": "(iii)",
+     "variant": "modified",
+     "relationship": "equivalent",
      "result": "theorem",
      "declarations": [
       {
@@ -2308,7 +2329,7 @@
        "module": "Kallenberg.Kernel.Basic"
       }
      ],
-     "qualification": "σ-finite product measure and first marginal; the target is nonempty, or the source is empty, since an empty target carries no probability measure. The second theorem is the case of finite measures."
+     "qualification": "The target is nonempty, or the source is empty. The measure on S × T and its first marginal are σ-finite. The second theorem is the case of finite measures."
     }
    ]
   },
@@ -2788,7 +2809,7 @@
      "relationship": "none",
      "result": "missing",
      "declarations": [],
-     "qualification": "Not stated in this form. The modified statement integrates over B × T, with a general weight in place of the indicator of a set of Haar measure one, which need not exist."
+     "qualification": "Not stated in this form. The modified statement integrates over G × T with a weight of integral one. For the indicator of a set B of Haar measure one this is an integral over B × T. Such a set need not exist, see `Kallenberg.exists_isVAddStationaryPair_not_exists_measure_eq_one`."
     },
     {
      "part": "(ii)",
@@ -2852,7 +2873,7 @@
        "module": "Kallenberg.Kernel.SectionProducts"
       }
      ],
-     "qualification": "Two pairs that give disintegrations of ρ have the same product on S × T. Products are given by the integrals over the sections (`MeasureTheory.Measure.IsSectionProduct`), and no finiteness is assumed on the pairs or on ρ. To recover it, restrict ρ to B × S × T with 0 < λB < ∞, undo the shifts and divide by λB."
+     "qualification": "Two pairs that disintegrate ρ have the same product on S × T. Products are given by the integrals over the sections (`MeasureTheory.Measure.IsSectionProduct`), and no finiteness is assumed on the pairs or on ρ. To recover the product, restrict ρ to B × S × T with 0 < λB < ∞, undo the shifts and divide by λB."
     },
     {
      "part": "(iv)",
@@ -2880,9 +2901,13 @@
       {
        "name": "ProbabilityTheory.Kernel.IsJointlySigmaFinite.exists_isEquivariant_eq_compProd_compProd_of_equivalent_fst",
        "module": "Kallenberg.Invariance.Disintegration"
+      },
+      {
+       "name": "ProbabilityTheory.Kernel.IsJointlySigmaFinite.isSFiniteKernel_of_isEquivariant",
+       "module": "Kallenberg.Invariance.EquivariantKernels"
       }
      ],
-     "qualification": "Assume the prescribed equivariant ν is jointly σ-finite and s-finite, and λ ⊗ ν is mutually absolutely continuous with the projection of ρ onto G × S. The second kernel can be chosen equivariant, jointly σ-finite and s-finite."
+     "qualification": "Assume the prescribed equivariant ν is jointly σ-finite, and λ ⊗ ν is mutually absolutely continuous with the projection of ρ onto G × S. The kernel ν is then s-finite, by the last declaration. The second kernel can be chosen equivariant, jointly σ-finite and s-finite."
     }
    ]
   },
@@ -3048,7 +3073,7 @@
        "module": "Kallenberg.Invariance.Asymptotic"
       }
      ],
-     "qualification": "Both measures are finite, on finite-dimensional Euclidean space. If the same definition, with its uniform bound on the masses, is applied to locally finite measures, Lebesgue measure is a counterexample: it is absolutely continuous with respect to a Gaussian law (`Kallenberg.not_localInvarianceOfAbsolutelyContinuousForLocallyFinite`)."
+     "qualification": "Both measures are finite, on finite-dimensional Euclidean space. If the same definition, with its uniform bound on the masses, is applied to locally finite measures, Lebesgue measure is a counterexample: it is absolutely continuous with respect to the finite measure with density exp(−x²), which is locally invariant (`Kallenberg.not_localInvarianceOfAbsolutelyContinuousForLocallyFinite`)."
     }
    ]
   },
@@ -3187,7 +3212,7 @@
     {
      "part": "",
      "variant": "literal",
-     "relationship": "equivalent",
+     "relationship": "generalization",
      "result": "theorem",
      "declarations": [
       {
@@ -3733,9 +3758,13 @@
       {
        "name": "Kallenberg.not_forall_distribution_function_iff_boxIncrement_nonpos_fin_one",
        "module": "Kallenberg.Process.LawsAndPaths"
+      },
+      {
+       "name": "Kallenberg.not_exists_tendsto_neg_one_pow_mul_boxIncrement_nonneg",
+       "module": "Kallenberg.Counterexamples.ReferenceMeasures"
       }
      ],
-     "qualification": "The reading displayed here uses the upper-corner sign in each increment; in dimension one this gives F(x) - F(y) on (x, y]. For the Dirac mass at 0, the distribution function has a negative increment in this sense on (-1, 0], so the equivalence fails."
+     "qualification": "The reading displayed here uses the upper-corner sign in each increment, in dimension one F(x) − F(y) on (x, y]. For the Dirac mass at 0, the increment on (−1, 0] is negative. In every odd dimension no function at all satisfies (ii), since the increments over large boxes tend to −1. In even dimensions both signs agree."
     },
     {
      "part": "(ii)",
@@ -3746,9 +3775,13 @@
       {
        "name": "Kallenberg.not_forall_distribution_function_iff_boxIncrement_nonpos_fin_one",
        "module": "Kallenberg.Process.LawsAndPaths"
+      },
+      {
+       "name": "Kallenberg.not_exists_tendsto_neg_one_pow_mul_boxIncrement_nonneg",
+       "module": "Kallenberg.Counterexamples.ReferenceMeasures"
       }
      ],
-     "qualification": "The reading displayed here uses the upper-corner sign in each increment; in dimension one this gives F(x) - F(y) on (x, y]. For the Dirac mass at 0, the distribution function has a negative increment in this sense on (-1, 0], so the equivalence fails."
+     "qualification": "The reading displayed here uses the upper-corner sign in each increment, in dimension one F(x) − F(y) on (x, y]. For the Dirac mass at 0, the increment on (−1, 0] is negative. In every odd dimension no function at all satisfies (ii), since the increments over large boxes tend to −1. In even dimensions both signs agree."
     },
     {
      "part": "(i)",
@@ -4931,20 +4964,20 @@
    "item": "5.32",
    "kind": "proposition",
    "topic": "Measurable representation of limits in probability",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
     {
      "part": "",
      "variant": "literal",
-     "relationship": "unassessed",
-     "result": "definition_only",
+     "relationship": "counterexample",
+     "result": "counterexample",
      "declarations": [
       {
-       "name": "Kallenberg.RepresentationOfLimitsForArbitraryTarget",
-       "module": "Kallenberg.LimitTheorems.StrongLaws"
+       "name": "Kallenberg.exists_completeSpace_not_representationOfLimits",
+       "module": "Kallenberg.Counterexamples.ReferenceMeasures"
       }
      ],
-     "qualification": "Only stated as a proposition, neither proved nor refuted here. The target is a complete metric space with its Borel σ-field, not assumed separable or nonempty, and the maps f_n are measurable. The selected limit is measurable after composition with each random input; joint measurability is not required."
+     "qualification": "The reading displayed here allows any complete metric space as target. Let S be discrete with more points than the continuum, and let the functions give in turn the two coordinates of a point of S × S. They converge exactly on the diagonal, which is not measurable for the product σ-field."
     },
     {
      "part": "",
@@ -4965,20 +4998,20 @@
    "item": "5.33",
    "kind": "corollary",
    "topic": "Measurable limits of processes",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
     {
      "part": "",
      "variant": "literal",
-     "relationship": "unassessed",
-     "result": "definition_only",
+     "relationship": "counterexample",
+     "result": "counterexample",
      "declarations": [
       {
-       "name": "Kallenberg.StrickerYorForArbitraryTarget",
-       "module": "Kallenberg.LimitTheorems.StrongLaws"
+       "name": "Kallenberg.exists_completeSpace_not_strickerYor",
+       "module": "Kallenberg.Counterexamples.ReferenceMeasures"
       }
      ],
-     "qualification": "Only stated as a proposition, neither proved nor refuted here. The target is a complete metric space with its Borel σ-field, not assumed separable or nonempty; the processes are jointly measurable, and P is a probability measure. The selected limit is jointly measurable on A × Ω."
+     "qualification": "The reading displayed here allows any complete metric space as target. The functions of the example for 5.32, as nonrandom processes indexed by S × S, converge exactly on the diagonal, which is not measurable for the product σ-field. The example works on every probability space."
     },
     {
      "part": "",
@@ -5415,11 +5448,28 @@
    "item": "6.13",
    "kind": "theorem",
    "topic": "Lindeberg-Feller Gaussian convergence criterion",
-   "status": "full",
+   "status": "counterexample",
    "rows": [
     {
      "part": "",
      "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.not_lindebergFellerWithoutIndependence",
+       "module": "Kallenberg.LimitTheorems.NullArrays"
+      },
+      {
+       "name": "Kallenberg.exists_tendstoInDistribution_gaussianReal_not_lindeberg",
+       "module": "Kallenberg.Counterexamples.IncrementArrays"
+      }
+     ],
+     "qualification": "The reading displayed here assumes no independence within the rows, and neither implication holds. Cancelling pairs built from one fair sign satisfy the Lindeberg condition, but every row sum is zero. Conversely, take the terms Z/n for a standard normal Z and add rare cancelling terms of size one. Then every row sum is Z, but the Lindeberg condition fails."
+    },
+    {
+     "part": "",
+     "variant": "modified",
      "relationship": "equivalent",
      "result": "theorem",
      "declarations": [
@@ -5428,7 +5478,7 @@
        "module": "Kallenberg.LimitTheorems.NullArrays"
       }
      ],
-     "qualification": "Independence in each row is an explicit hypothesis, with integrability and zero mean; finite rows. The hypothesis is needed: cancelling pairs built from one fair sign satisfy the others (`Kallenberg.not_lindebergFellerWithoutIndependence`)."
+     "qualification": "Independence in each row is an explicit hypothesis, with integrability and zero mean; finite rows."
     }
    ]
   },
@@ -6050,7 +6100,7 @@
    "item": "7.7",
    "kind": "theorem",
    "topic": "Weak convergence and closure of infinitely divisible laws via characteristics",
-   "status": "full",
+   "status": "counterexample",
    "rows": [
     {
      "part": "(i)",
@@ -6081,6 +6131,23 @@
     {
      "part": "(iii)",
      "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.not_tendstoIffOrthantCharacteristicsComponentwiseCutoff",
+       "module": "Kallenberg.InfinitelyDivisible.LevyKhinchin"
+      },
+      {
+       "name": "Kallenberg.exists_tendsto_componentwiseTruncDrift_not_tendsto",
+       "module": "Kallenberg.Counterexamples.IncrementArrays"
+      }
+     ],
+     "qualification": "The reading displayed here truncates at x_i ≤ h for every coordinate, with the condition ν{‖x‖ = h} = 0. In dimension two neither implication holds. The laws can converge while the truncated drifts do not. Conversely, the truncated drifts and the Lévy measures away from zero can converge to those of a law that is not the limit."
+    },
+    {
+     "part": "(iii)",
+     "variant": "modified",
      "relationship": "equivalent",
      "result": "theorem",
      "declarations": [
@@ -6089,7 +6156,7 @@
        "module": "Kallenberg.InfinitelyDivisible.LevyKhinchin"
       }
      ],
-     "qualification": "The cutoff in the truncated drift is the Euclidean one, ‖x‖ ≤ h. If the cutoff becomes x_i ≤ h for every coordinate, with the same condition ν{|x| = h} = 0, there is a counterexample for d = 2 (`Kallenberg.not_tendstoIffOrthantCharacteristicsComponentwiseCutoff`). Vague convergence is tested on functions on the full space, which is equivalent for measures on the orthant."
+     "qualification": "The cutoff in the truncated drift is the Euclidean one, ‖x‖ ≤ h, and the limiting Lévy measure gives no mass to the sphere ‖x‖ = h. Vague convergence is tested on functions on the full space. Every test function on the orthant extends to one of these."
     }
    ]
   },
@@ -7221,7 +7288,7 @@
        "module": "Kallenberg.Martingale.OptionalTimes"
       }
      ],
-     "qualification": "The inclusion and the equality of stopped σ-fields are stated separately; the inclusion needs a second-countable order topology on the index set."
+     "qualification": "The equality of stopped σ-fields holds for every linearly ordered index set. For the inclusion, the theorem assumes that the order topology of the index set is second-countable."
     },
     {
      "part": "(iii)",
@@ -7234,7 +7301,7 @@
        "module": "Kallenberg.Martingale.OptionalTimes"
       }
      ],
-     "qualification": "Requires a second-countable order topology on the index set; states that {σ ≤ τ} belongs to both stopped σ-fields, and that the trace of F_σ on {σ ≤ τ} lies in F_τ."
+     "qualification": "Assumes a second-countable order topology on the index set; states that {σ ≤ τ} belongs to both stopped σ-fields, and that the trace of F_σ on {σ ≤ τ} lies in F_τ."
     },
     {
      "part": "(iv)",
@@ -7247,7 +7314,7 @@
        "module": "Kallenberg.Martingale.OptionalTimes"
       }
      ],
-     "qualification": "Requires a second-countable order topology on the index set; τ is measurable for the ambient stopped σ-field."
+     "qualification": "Assumes a second-countable order topology on the index set; τ is measurable for the ambient stopped σ-field."
     },
     {
      "part": "(v)",
@@ -7260,7 +7327,7 @@
        "module": "Kallenberg.Martingale.OptionalTimes"
       }
      ],
-     "qualification": "Covers constant times t in the index set only; at an endpoint sup T outside the index set the book's F_t is not defined."
+     "qualification": "Covers the constant times t in the index set. The time sup T, when it is not in the index set, is treated in the modified statement."
     },
     {
      "part": "(v)",
@@ -7277,7 +7344,7 @@
        "module": "Kallenberg.Martingale.OptionalTimes"
       }
      ],
-     "qualification": "For t in the index set the stopped σ-field is F_t. At the extra point above every index, which represents sup T when T has no last element, it is the ambient σ-field, which may be strictly larger than the generated terminal σ-field."
+     "qualification": "For t in the index set the stopped σ-field is F_t. At the extra point above every index, which represents sup T when T has no last element, it is the ambient σ-field, which may be strictly larger than the generated terminal σ-field, see `Kallenberg.exists_isStoppingTime_top_iSup_lt_ambientSpace`."
     }
    ]
   },
@@ -9098,9 +9165,26 @@
       {
        "name": "Kallenberg.exists_not_literal_discounted_compensator",
        "module": "Kallenberg.Compensator.Discounted"
+      },
+      {
+       "name": "Kallenberg.exists_isTailDiscountedCompensator_not_unique",
+       "module": "Kallenberg.Counterexamples.JumpSemigroups"
       }
      ],
-     "qualification": "The reading displayed here substitutes the subprobability ζ for μ in formula (5), with denominator ζ([r, ∞) × S). For τ uniform on {1, 2} with one mark, where τ = 1 the compensator is δ₁/2, and no ζ supported on (0, τ] satisfies it."
+     "qualification": "The reading displayed here has the denominator ζ([r, ∞) × S) in formula (5). Take τ uniform on {1, 2}, one mark, and a filtration trivial before 1 that then reveals τ. No ζ supported on (0, τ] satisfies it. For τ = 1 every ζ = cδ₁ with 0 < c ≤ 1 does, so ζ is not unique."
+    },
+    {
+     "part": "(i), (ii) and (v)",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isTailDiscountedCompensator_survivalProcess_ne",
+       "module": "Kallenberg.Counterexamples.JumpSemigroups"
+      }
+     ],
+     "qualification": "The reading displayed here takes ζ from formula (5) with denominator ζ([r, ∞) × S). For τ = 1 with one mark, ζ = δ₁/2 satisfies this formula. Then the identities for ζ and Z in (i), the product formula in (ii) and the equation in (v) all fail at time 1."
     },
     {
      "part": "existence and uniqueness",
@@ -9212,7 +9296,33 @@
        "module": "Kallenberg.Compensator.Discounted"
       }
      ],
-     "qualification": "Under the same reading, the same example has E V_{τ,χ} = 1/2, so the zero-mean conclusion fails; the martingale and maximal-inequality clauses of (ii) are not refuted."
+     "qualification": "Under the same reading, the same example has E V_{τ,χ} = 1/2, so the zero-mean conclusion fails."
+    },
+    {
+     "part": "(ii), maximal inequality",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_mul_eLpNorm_indicator_lt_eLpNorm_iSup_fundamentalProcess",
+       "module": "Kallenberg.Counterexamples.JumpSemigroups"
+      }
+     ],
+     "qualification": "Under the same reading, for no p > 1 is there a constant C, depending only on p, with ‖M*‖_p ≤ C‖V_{τ,χ}‖_p. In the example V = 1, and τ is ∞ with probability q and 1 otherwise. The ratio of the two norms is unbounded as q tends to 0."
+    },
+    {
+     "part": "(i) and (ii), formula (5)",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isTailDiscountedCompensator_fundamentalProcess_not_tendsto",
+       "module": "Kallenberg.Counterexamples.JumpSemigroups"
+      }
+     ],
+     "qualification": "The reading displayed here takes ζ from formula (5) of 10.24 with denominator ζ([r, ∞) × S). For τ = 1 with one mark, V = 1 and ζ = δ₁/2, the limit of M is 0. But V_{τ,χ} is 1 and has mean 1. Here τ is finite."
     },
     {
      "part": "(i)",
@@ -9246,7 +9356,7 @@
        "module": "Kallenberg.Compensator.Discounted"
       }
      ],
-     "qualification": "U is integrable at (τ, χ) on {τ < ∞}; M is a uniformly integrable càdlàg martingale with integrable terminal value of mean 0 and ‖M*‖_p ≤ q‖M_∞‖_p (q conjugate to p > 1); for τ < ∞ a.s., M_∞ = V_{τ,χ}."
+     "qualification": "Assume that U is integrable at (τ, χ) on {τ < ∞}. Then M is a uniformly integrable martingale, almost surely càdlàg, with integrable terminal value of mean 0 and ‖M*‖_p ≤ q‖M_∞‖_p (q conjugate to p > 1). If τ < ∞ a.s., M_∞ = V_{τ,χ} a.s."
     }
    ]
   },
@@ -10667,8 +10777,55 @@
    "item": "12.19",
    "kind": "theorem",
    "topic": "Stationary renewal processes and equilibrium delay",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
+    {
+     "part": "(i)",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.not_exists_isRightShiftStationaryOnHalfLine_delay",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      },
+      {
+       "name": "Kallenberg.exists_isRandomWalk_not_exists_isRightShiftStationaryOnHalfLine_delay",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      }
+     ],
+     "qualification": "The reading displayed here shifts the measure to the right, (θₜξ)(B) = ξ(B − t). Then no nonnegative delay makes a renewal process stationary on [0, ∞), whatever its mean. By `Kallenberg.ae_measure_Ici_eq_zero_of_isRightShiftStationaryOnHalfLine`, a random measure carried by [0, ∞) is stationary in this sense only if it is almost surely zero."
+    },
+    {
+     "part": "(ii)",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.not_isRightShiftStationaryOnHalfLine_occupationMeasure",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      },
+      {
+       "name": "Kallenberg.exists_isRandomWalkFrom_uniform_not_isRightShiftStationaryOnHalfLine",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      }
+     ],
+     "qualification": "With the same right shifts, the process with the delay law ν of (ii) is not stationary, for any spacing law with mean in (0, ∞). For unit spacings and a uniform delay on [0, 1], the intensity on [0, ∞) is Lebesgue measure. But there is a point in [0, 1), and none after a shift by 1."
+    },
+    {
+     "part": "(iii)",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isRandomWalk_equilibriumDelay_eq_not_isPoissonProcess",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      }
+     ],
+     "qualification": "The reading displayed here concerns the given renewal process, started at 0. For exponential spacings the delay law ν of (ii) equals the spacing law μ. But the process has a point at 0, so it is not a Poisson process for any rate. This does not depend on the direction of the shifts."
+    },
     {
      "part": "(i)",
      "variant": "modified",
@@ -10726,8 +10883,25 @@
    "item": "12.20",
    "kind": "corollary",
    "topic": "Stationary occupation measure of a random walk",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
+    {
+     "part": "",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.not_isRightShiftStationaryOnHalfLine_occupationMeasure",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      },
+      {
+       "name": "Kallenberg.exists_isRandomWalkFrom_uniform_not_isRightShiftStationaryOnHalfLine",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      }
+     ],
+     "qualification": "The reading displayed here shifts the measure to the right, (θₜξ)(B) = ξ(B − t). Then the occupation measure is not stationary on [0, ∞), for any step law with mean in (0, ∞) and any initial law. For unit steps and a uniform start on [0, 1], its intensity there is still Lebesgue measure."
+    },
     {
      "part": "",
      "variant": "modified",
@@ -10747,8 +10921,54 @@
    "item": "12.21",
    "kind": "theorem",
    "topic": "Two-sided Blackwell-Feller-Orey renewal theorem",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
+    {
+     "part": "(i)",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.not_tendstoVaguelyInDistribution_translate_occupationMeasure",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      },
+      {
+       "name": "Kallenberg.not_tendstoVaguelyInDistribution_translate_occupationMeasure_zero",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      },
+      {
+       "name": "Kallenberg.exists_mean_pos_not_tendstoVaguely_translate",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      },
+      {
+       "name": "Kallenberg.exists_mean_neg_not_tendstoVaguely_translate",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      }
+     ],
+     "qualification": "The reading displayed here shifts the measure to the right, (θₜξ)(B) = ξ(B − t). For a finite mean m > 0 the shifted measure does not converge in distribution to the occupation measure of 12.20. For a non-arithmetic step law with finite m < 0 it does not converge to zero. The last two declarations give explicit walks."
+    },
+    {
+     "part": "(ii)",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.not_tendstoVaguely_translate_occupationIntensity",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      },
+      {
+       "name": "Kallenberg.exists_mean_pos_not_tendstoVaguely_translate",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      },
+      {
+       "name": "Kallenberg.exists_mean_neg_not_tendstoVaguely_translate",
+       "module": "Kallenberg.Counterexamples.RenewalShifts"
+      }
+     ],
+     "qualification": "With the same right shifts, for every non-arithmetic step law with finite mean m ≠ 0 and every initial law, the shifted intensity does not converge vaguely to (m⁻¹ ∨ 0)λ on [0, ∞). The last two declarations give explicit walks, with steps 1 and √2, and with steps −1 and −√2."
+    },
     {
      "part": "(i)",
      "variant": "modified",
@@ -10991,6 +11211,19 @@
      "qualification": "The reading displayed here uses processes on a given probability space, with a state space whose measurable sets do not separate points. From every state the first jump time is at most 1. On no extension of the space do a chain and clocks satisfy both identities, whatever the kernel. The laws on the canonical path space are not concerned."
     },
     {
+     "part": "(i) or (ii) alone",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isPureJumpPath_not_eq_chain_not_jumpTime_eq_holdingSum",
+       "module": "Kallenberg.Counterexamples.JumpSemigroups"
+      }
+     ],
+     "qualification": "The reading displayed here asks for (i) or (ii) alone, for the same example. From some state, no time-homogeneous Markov chain gives the values of the process between its jumps. From every state, the jump times do not have the form in (ii), for any kernel in place of α, with its chain and exponential clocks. Extensions do not help."
+    },
+    {
      "part": "(i)",
      "variant": "modified",
      "relationship": "equivalent",
@@ -11199,6 +11432,19 @@
      "qualification": "The reading displayed here asks for a representation that holds almost surely, on an extension of the space. On ℤ/2ℤ with the trivial σ-field, one deterministic jump at time 1 gives stationary independent increments. A Poisson clock has no point in [0,1] with positive probability, so there is no such representation. Equality in law is a separate question."
     },
     {
+     "part": "(i) ⇒ (iii)",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_hasOptionalRateKernel_invariant_not_isCompoundPoisson",
+       "module": "Kallenberg.Counterexamples.JumpSemigroups"
+      }
+     ],
+     "qualification": "The reading displayed here and the example are those of (ii) ⇒ (iii). The process is Markov. Its rate kernel with an optional first jump, a unit mass at x + 1 from x, is invariant. On no extension of the space does a compound Poisson representation hold almost surely."
+    },
+    {
      "part": "equivalence",
      "variant": "modified",
      "relationship": "equivalent",
@@ -11247,7 +11493,20 @@
        "module": "Kallenberg.JumpProcess.ContinuousTimeChains"
       }
      ],
-     "qualification": "Standard Borel state space; α arises from a pure-jump Markov semigroup; bounded measurable real f; derivative at 0 is right-sided and the derivative formula is continuous in t."
+     "qualification": "Standard Borel state space; α arises from a pure-jump Markov semigroup; bounded measurable real f; the derivative at 0 is right-sided, and the derivative is continuous in t."
+    },
+    {
+     "part": "differentiability, any state space",
+     "variant": "literal",
+     "relationship": "partial",
+     "result": "theorem",
+     "declarations": [
+      {
+       "name": "Kallenberg.existsUnique_isFiniteMeasure_hasDerivWithinAt_semigroup",
+       "module": "Kallenberg.JumpProcess.SemigroupDifferentiability"
+      }
+     ],
+     "qualification": "For a pure jump family on any measurable space and bounded measurable f, t ↦ T_t f(x) is continuously differentiable on [0, ∞). Its derivative is the integral of T_t f(y) − T_t f(x) for a finite measure in y that depends only on x. Equation (6), with the rate kernel, and measurability in x are not included."
     },
     {
      "part": "",
@@ -11262,9 +11521,13 @@
       {
        "name": "Kallenberg.hasOptionalRateKernel_of_hasRateKernel",
        "module": "Kallenberg.JumpProcess.BackwardEquation"
+      },
+      {
+       "name": "Kallenberg.hasOptionalRateKernel_of_hasRateKernel_of_measurableEq",
+       "module": "Kallenberg.JumpProcess.MeasurableDiagonal"
       }
      ],
-     "qualification": "Any measurable state space. For each starting state we assume a realization in which the first jump time agrees almost surely with a stopping time. For pure jump paths over a standard Borel space, the first jump time is itself a stopping time, see `Kallenberg.isStoppingTime_jumpTime`. This can fail when measurable sets do not separate points, see `Kallenberg.exists_hasTransitionKernels_isPureJumpPath_not_isStoppingTime_jumpTime`."
+     "qualification": "Any measurable state space. For each starting state we assume a realization in which the first jump time agrees almost surely with a stopping time. If the diagonal is measurable, every rate kernel has such realizations. When measurable sets do not separate points, the first jump time need not be a stopping time, see `Kallenberg.exists_hasTransitionKernels_isPureJumpPath_not_isStoppingTime_jumpTime`."
     }
    ]
   },
@@ -11294,7 +11557,7 @@
     {
      "part": "",
      "variant": "modified",
-     "relationship": "equivalent",
+     "relationship": "generalization",
      "result": "theorem",
      "declarations": [
       {
@@ -12701,7 +12964,7 @@
    "item": "15.1",
    "kind": "lemma",
    "topic": "Uniqueness criteria for random measures",
-   "status": "part",
+   "status": "full",
    "rows": [
     {
      "part": "(i)",
@@ -12749,23 +13012,6 @@
     {
      "part": "closing C_S",
      "variant": "literal",
-     "relationship": "special_case",
-     "result": "theorem",
-     "declarations": [
-      {
-       "name": "Kallenberg.identDistrib_of_identDistrib_lintegral_continuous",
-       "module": "Kallenberg.PointProcesses.LaplaceTransforms"
-      },
-      {
-       "name": "Kallenberg.identDistrib_of_integral_expNeg_eq_continuous",
-       "module": "Kallenberg.PointProcesses.LaplaceTransforms"
-      }
-     ],
-     "qualification": "Both criteria use continuous tests with bounded support and values in [0,1]. The space can be pseudometrizable with its Borel σ-field, but every bounded set must lie in a bounded open set. Arbitrary localizations of Polish spaces need not satisfy this."
-    },
-    {
-     "part": "closing C_S",
-     "variant": "modified",
      "relationship": "generalization",
      "result": "theorem",
      "declarations": [
@@ -12778,7 +13024,7 @@
        "module": "Kallenberg.PointProcesses.LaplaceTransforms"
       }
      ],
-     "qualification": "Assume each bounded set lies in a bounded open set. Both criteria work on pseudometrizable spaces with their Borel σ-fields, using continuous tests with bounded support and values in [0,1]."
+     "qualification": "Both criteria use continuous tests with bounded support and values in [0,1]. The space only needs to be pseudometrizable with its Borel σ-field, and each bounded set must lie in a bounded open set. This is automatic for sets bounded in a metric, by which the class C_S is defined, but not in general."
     }
    ]
   },
@@ -13200,15 +13446,15 @@
     {
      "part": "",
      "variant": "literal",
-     "relationship": "partial",
-     "result": "theorem",
+     "relationship": "counterexample",
+     "result": "counterexample",
      "declarations": [
       {
-       "name": "Kallenberg.hasIndepMarkedMasses_iff_isExtendedPoissonProcess",
-       "module": "Kallenberg.PointProcesses.IndependentIncrements"
+       "name": "Kallenberg.not_forall_hasIndepMarkedMasses_of_isExtendedPoissonProcessWithoutIndepOfComplement",
+       "module": "Kallenberg.Counterexamples.ExtendedPoisson"
       }
      ],
-     "qualification": "Independent increments imply the extended Poisson property, hence also the weaker condition requiring independence only among the fixed-site contributions. The displayed equivalence uses joint independence of those contributions and the remaining Poisson process for the converse."
+     "qualification": "The reading displayed here imposes no independence requirement between the fixed-site contributions and the Poisson part. Then the extended Poisson property does not imply independent increments, by the two processes used below for the law determined by the intensity. Independent increments still imply the extended Poisson property."
     },
     {
      "part": "law determined by intensity",
@@ -13289,7 +13535,7 @@
    "item": "15.12",
    "kind": "corollary",
    "topic": "Poisson criteria and stationary exponential renewal",
-   "status": "counterexample",
+   "status": "full",
    "rows": [
     {
      "part": "(i)",
@@ -13333,15 +13579,15 @@
     {
      "part": "(iv)",
      "variant": "literal",
-     "relationship": "counterexample",
-     "result": "counterexample",
+     "relationship": "equivalent",
+     "result": "theorem",
      "declarations": [
       {
-       "name": "Kallenberg.zero_isPoissonProcess_and_pointTime_eq_top",
+       "name": "Kallenberg.stationaryPoissonCriteria_tfae",
        "module": "Kallenberg.PointProcesses.PoissonCriteria"
       }
      ],
-     "qualification": "The reading displayed here requires exponential renewal even for the empty process. This process is stationary and Poisson of rate zero, but it has no first arrival."
+     "qualification": "Conditions (e) and (f) are the two forms of (iv). In (e) every spacing has the same exponential law of positive rate. In (f) this law is prescribed only for spacings after the first arrival. The zero process has rate zero and no first arrival, see `Kallenberg.zero_isPoissonProcess_and_pointTime_eq_top`, and is treated separately in both."
     },
     {
      "part": "(v)",
@@ -13354,24 +13600,7 @@
        "module": "Kallenberg.PointProcesses.PoissonCriteria"
       }
      ],
-     "qualification": "Conditions (a) and (b) give two forms of (i). Conditions (c) and (d) correspond to (ii) and (iii), respectively. Conditions (e) and (f) treat the zero process separately in (iv). Condition (g) is (v), with the usual augmentation of the filtration generated by the counts."
-    },
-    {
-     "part": "(iv)",
-     "variant": "modified",
-     "relationship": "equivalent",
-     "result": "theorem",
-     "declarations": [
-      {
-       "name": "Kallenberg.stationaryPoissonCriteria_tfae",
-       "module": "Kallenberg.PointProcesses.PoissonCriteria"
-      },
-      {
-       "name": "Kallenberg.zero_isPoissonProcess_and_pointTime_eq_top",
-       "module": "Kallenberg.PointProcesses.PoissonCriteria"
-      }
-     ],
-     "qualification": "Both forms of (iv) treat the zero process separately. Otherwise all arrival times are finite almost surely and all spacings are independent. In (e) every spacing has the same exponential law of positive rate. In (f) this law is prescribed only for spacings after the first arrival."
+     "qualification": "Conditions (a) and (b) give two forms of (i). Conditions (c) and (d) correspond to (ii) and (iii), respectively. Condition (g) is (v), with the usual augmentation of the filtration generated by the counts."
     }
    ]
   },
@@ -13379,12 +13608,25 @@
    "item": "15.13",
    "kind": "corollary",
    "topic": "Multivariate Poisson criteria via projection and randomization",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
     {
      "part": "",
      "variant": "literal",
-     "relationship": "special_case",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isPoissonProcess_hasIndepMarkedMasses_not_exists_isRandomization",
+       "module": "Kallenberg.Counterexamples.DegenerateCases"
+      }
+     ],
+     "qualification": "The reading displayed here allows an empty mark space T. If S has one point and T is empty, the zero process satisfies (i) and (ii). But there is no probability kernel from S to T, so (iii) fails."
+    },
+    {
+     "part": "",
+     "variant": "modified",
+     "relationship": "equivalent",
      "result": "theorem",
      "declarations": [
       {
@@ -13561,7 +13803,7 @@
        "module": "Kallenberg.LevyProcesses.RandomTimeChange"
       }
      ],
-     "qualification": "The first assertion expresses cumulative mass using the inverse clock and does not require a point measure. For a finite family of point processes without simultaneous or multiple points, the second uses the forward clocks to obtain independent Poisson processes of rate 1. Both assertions assume compensators of infinite total mass."
+     "qualification": "The first assertion expresses cumulative mass using the inverse clock and does not require a point measure. For a finite family of point processes without simultaneous or multiple points, with compensators for one common filtration, the second uses the forward clocks to obtain independent Poisson processes of rate 1. Both assertions assume compensators of infinite total mass."
     }
    ]
   },
@@ -14075,11 +14317,24 @@
        "module": "Kallenberg.LevyProcesses.IndependentIncrements"
       }
      ],
-     "qualification": "Integrate min(|x|², 1) off fixed sites and sum truncated variances and large-jump probabilities at fixed sites. The individual fixed sites and the remainder contribute independently. Compensation uses the original intensity. Every decomposition gives independent increments. For admissible independent G and η, the possible drifts are precisely deterministic càdlàg functions starting at zero with jumps equal to the truncated means mₛ."
+     "qualification": "Compensation uses the intensity of η, which integrates min(|x|², 1) off fixed sites and has summable truncated variances and large-jump probabilities at fixed sites. Fixed sites and the remainder contribute independently. Every decomposition gives independent increments. For admissible independent G and η, the possible drifts are the deterministic càdlàg functions starting at 0 whose jumps are the truncated means."
     },
     {
      "part": "(ii)",
      "variant": "literal",
+     "relationship": "partial",
+     "result": "theorem",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isMonotoneRepresentation",
+       "module": "Kallenberg.LevyProcesses.IndependentIncrements"
+      }
+     ],
+     "qualification": "Existence of the representation, with η the jump measure of the process. The reading displayed here does not mention that the jumps at fixed times are independent of the other jumps. The theorem gives this independence too. For uniqueness and the converse see the modified statement."
+    },
+    {
+     "part": "(ii)",
+     "variant": "modified",
      "relationship": "generalization",
      "result": "theorem",
      "declarations": [
@@ -14100,7 +14355,7 @@
        "module": "Kallenberg.LevyProcesses.IndependentIncrements"
       }
      ],
-     "qualification": "Monotonicity is assumed almost surely for each pair of times. The representation is unique when η is the jump measure of the process, as in (i), which holds if and only if the drift is continuous. For other choices of η, see `Kallenberg.exists_isMonotoneRepresentation_ne_and_not_ae_eq`. Realization allows any admissible càdlàg drift."
+     "qualification": "In η, the jumps at fixed times and the other jumps are independent. Monotonicity is almost sure for each pair of times. The representation is unique when η is the jump measure of the process, as in (i), that is, when the drift is continuous. Otherwise it need not be, see `Kallenberg.exists_isMonotoneRepresentation_ne_and_not_ae_eq`. Realization allows any admissible càdlàg drift."
     }
    ]
   },
@@ -14284,6 +14539,19 @@
       }
      ],
      "qualification": "The reading displayed here infers independence from vanishing jump products. In one dimension this condition means that the processes never jump together. In the example the jumps at time one are U and 1 − U for a fair Bernoulli variable U, with no other jumps on any path. The processes are dependent."
+    },
+    {
+     "part": "inner product of the jumps",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_inner_pathJump_eq_zero_and_not_indepFun",
+       "module": "Kallenberg.Counterexamples.IncrementArrays"
+      }
+     ],
+     "qualification": "The reading displayed here takes the product of two jump vectors as their inner product, or coordinate by coordinate. For a Poisson process N of rate one, the processes (N, 0) and (0, N) in the plane satisfy this condition and have no jumps at fixed times. They are dependent."
     },
     {
      "part": "",
@@ -14508,8 +14776,21 @@
    "item": "16.13",
    "kind": "lemma",
    "topic": "Conditional increment laws of extended subordinators",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
+    {
+     "part": "finite mean killing time",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_condExp_indicator_sub_eq_not_exists_isKilledSubordinator_pos",
+       "module": "Kallenberg.Counterexamples.DegenerateCases"
+      }
+     ],
+     "qualification": "The reading displayed here requires an exponential killing time with a finite mean, that is a positive rate. The zero process satisfies the condition on the conditional laws, but it is never killed. This holds on every probability space. The zero process is an extended subordinator with rate zero."
+    },
     {
      "part": "",
      "variant": "literal",
@@ -14629,9 +14910,17 @@
       {
        "name": "Kallenberg.exists_isRandomWalkFrom_not_tendstoInMeasure_runningSup_comp_poissonCounting",
        "module": "Kallenberg.LevyProcesses.PoissonizedWalks"
+      },
+      {
+       "name": "Kallenberg.exists_isContinuousInProbability_not_tendstoInMeasure_runningSup_comp_poissonCounting",
+       "module": "Kallenberg.Counterexamples.IncrementArrays"
+      },
+      {
+       "name": "Kallenberg.exists_hasStationaryIncrements_not_tendstoInMeasure_runningSup_comp_poissonCounting",
+       "module": "Kallenberg.Counterexamples.IncrementArrays"
       }
      ],
-     "qualification": "The reading displayed here allows arbitrary starting points. Take the zero limit and, for n ≥ 1, start at one with steps −1/n. The walk reaches zero at step n, yet every copy with the common independent Poisson clock starts at one, even on an extension."
+     "qualification": "The reading displayed here allows arbitrary starting points. For walks from 1 with steps −1/n, n ≥ 1, and the limit 0, every copy starts at 1. For walks from 0 with steps 1/n and the constant limit 1, every copy starts at 0. In the last example all start at 0, but the limit is not continuous in probability."
     },
     {
      "part": "",
@@ -14750,7 +15039,7 @@
     },
     {
      "part": "",
-     "variant": "modified",
+     "variant": "literal",
      "relationship": "generalization",
      "result": "theorem",
      "declarations": [
@@ -14759,7 +15048,7 @@
        "module": "Kallenberg.Semimartingales.TangentialConstruction"
       }
      ],
-     "qualification": "For any semimartingale with a complete, right-continuous filtration, with the characteristics above, the new process starts at zero on a standard extension. Given the characteristics, it has independent increments and is independent of the entire original space. It retains those characteristics in a larger complete, right-continuous filtration that knows them at time zero."
+     "qualification": "For any semimartingale with a complete, right-continuous filtration and its characteristics above, whether the drift is continuous or not, the new process starts at zero on a standard extension. Given the characteristics, it has independent increments and is independent of the entire original space. It retains those characteristics in a larger complete, right-continuous filtration that knows them at time zero."
     }
    ]
   },
@@ -15615,12 +15904,12 @@
    "item": "17.21",
    "kind": "lemma",
    "topic": "Dynkin martingales and Dynkin's formula",
-   "status": "part",
+   "status": "full",
    "rows": [
     {
      "part": "(i)",
      "variant": "literal",
-     "relationship": "special_case",
+     "relationship": "generalization",
      "result": "theorem",
      "declarations": [
       {
@@ -15628,12 +15917,12 @@
        "module": "Kallenberg.Feller.Dynkin"
       }
      ],
-     "qualification": "The canonical process is covered for every initial law. For an arbitrary realization, every path must be right-continuous and X must be Markov with the given kernels relative to the chosen filtration."
+     "qualification": "The initial law and the filtration are arbitrary. X must be Markov with the given kernels relative to this filtration, and every path must be right-continuous. Left limits are not needed. The canonical process is covered for every initial law."
     },
     {
      "part": "(ii)",
      "variant": "literal",
-     "relationship": "special_case",
+     "relationship": "generalization",
      "result": "theorem",
      "declarations": [
       {
@@ -15645,7 +15934,7 @@
        "module": "Kallenberg.Feller.Dynkin"
       }
      ],
-     "qualification": "The formula holds under each canonical law P_x for almost surely bounded optional times. The extension to arbitrary initial laws requires every path to be right-continuous and X to be Markov with the given kernels for the chosen filtration."
+     "qualification": "The formula holds for almost surely bounded optional times, for every process X as in (i), with any initial law and any filtration. The second declaration is the case of the canonical laws P_x."
     }
    ]
   },
@@ -15797,6 +16086,19 @@
      "qualification": "The reading displayed here tests only initial laws that converge in S. On ℕ, for n ≥ 1 only state n moves, jumping to 0 at rate one. The paths converge in distribution to constant paths, but the semigroups do not converge strongly at any positive time. `Kallenberg.tendstoLocallyUniformly_of_fellerPathsTendstoFrom` gives uniform convergence on compact subsets of [0,∞) × S."
     },
     {
+     "part": "(iv) ⇒ (ii), given processes",
+     "variant": "alternative",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isFellerProcess_tendstoInDistribution_not_tendsto",
+       "module": "Kallenberg.Counterexamples.JumpSemigroups"
+      }
+     ],
+     "qualification": "The reading displayed here tests (iv) only for one given sequence of processes, with its own initial laws. On two points, the approximating processes do not move, and the limit jumps from 1 to 0 at rate one. Started at 0, all of them stay there, but the semigroups do not converge strongly at any positive time."
+    },
+    {
      "part": "(i)–(iv)",
      "variant": "modified",
      "relationship": "equivalent",
@@ -15910,6 +16212,19 @@
       }
      ],
      "qualification": "The reading displayed here tests only initial laws that converge in S. On ℕ, for n ≥ 1 only state n moves, jumping to 0 with probability hₙ = 1/(n+1) per step. The paths converge in distribution to constant paths, but (ii) fails for every t > 0. `Kallenberg.tendstoLocallyUniformly_of_markovChainPathsTendstoFrom` gives convergence on compact sets."
+    },
+    {
+     "part": "(iv) ⇒ (ii), given chains",
+     "variant": "alternative",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_markovChain_tendstoInDistribution_not_tendsto",
+       "module": "Kallenberg.Counterexamples.JumpSemigroups"
+      }
+     ],
+     "qualification": "The reading displayed here tests (iv) only for one given sequence of chains, with its own initial laws. On two points, the chains do not move, and the limit jumps from 1 to 0 at rate one. Started at 0, all of them stay there, but (ii) fails for every t > 0."
     },
     {
      "part": "(i)–(iv)",
@@ -16467,37 +16782,24 @@
    "item": "18.13",
    "kind": "corollary",
    "topic": "Dominated convergence for stochastic integrals",
-   "status": "part",
+   "status": "full",
    "rows": [
     {
      "part": "",
      "variant": "literal",
-     "relationship": "special_case",
-     "result": "theorem",
-     "declarations": [
-      {
-       "name": "Kallenberg.tendstoInMeasure_runningSup_integral",
-       "module": "Kallenberg.StochasticCalculus.SemimartingaleIntegral"
-      }
-     ],
-     "qualification": "Convergence and domination are assumed at all times outside one null set. Almost sure convergence at each fixed time alone does not suffice. If the bound U is a continuous semimartingale integrand for X, so are the progressive approximants and limit."
-    },
-    {
-     "part": "",
-     "variant": "modified",
      "relationship": "generalization",
      "result": "theorem",
      "declarations": [
       {
-       "name": "Kallenberg.tendstoInMeasure_runningSup_integral",
+       "name": "Kallenberg.tendstoInMeasure_runningSup_integral_of_ae",
        "module": "Kallenberg.StochasticCalculus.SemimartingaleIntegral"
       },
       {
-       "name": "Kallenberg.tendstoInMeasure_runningSup_integral_of_ae",
+       "name": "Kallenberg.tendstoInMeasure_runningSup_integral",
        "module": "Kallenberg.StochasticCalculus.SemimartingaleIntegral"
       }
      ],
-     "qualification": "For X = M + A, convergence and domination need only hold on almost every path at almost every time with respect to d⟨M⟩ + d|A|. If the bound U is a continuous semimartingale integrand for X, so are the progressive approximants and limit."
+     "qualification": "For X = M + A, convergence and domination need only hold outside one null set, at almost every time with respect to d⟨M⟩ + d|A|. Null sets that depend on the time are not covered. If the bound U is a continuous semimartingale integrand for X, so are the progressive approximants and limit."
     },
     {
      "part": "integrability equivalence",
@@ -16510,7 +16812,7 @@
        "module": "Kallenberg.StochasticCalculus.SemimartingaleIntegral"
       }
      ],
-     "qualification": "For X = M + A, the class L(X) of continuous semimartingale integrands consists of the martingale integrands for M that are also variation integrands for A. Equivalently, a progressive V belongs to L(X) exactly when V² and V are variation integrands for Q and A, respectively."
+     "qualification": "For X = M + A, the class L(X) of continuous semimartingale integrands consists of the martingale integrands for M that are also variation integrands for A. Equivalently, a progressive V belongs to L(X) exactly when V² is a variation integrand for the quadratic variation of M and V is one for A."
     },
     {
      "part": "semimartingale integral decomposition",
@@ -17314,6 +17616,19 @@
      "qualification": "The reading displayed here requires semimartingale integrability through time 1. For a deterministic family satisfying both integral identities, the member at t = ½ can fail to be absolutely integrable against the bridge drift. The improper integral still exists as a limit in probability from below."
     },
     {
+     "part": "(ii), any starting point",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isConditionalBrownianBridge_isSemimartingaleIntegral_not_isBrownianBridgeReal",
+       "module": "Kallenberg.Counterexamples.PathFunctionals"
+      }
+     ],
+     "qualification": "The reading displayed here allows the bridge to start at a ≠ 0. Let Xₜ = a(1 − t)⁺ + βₜ for a bridge β from 0, and let Vᵗ be the indicator of (0, t]. All the integrals exist, but the one for t = 1 equals −a. So they have no version that is a Brownian bridge."
+    },
+    {
      "part": "(ii)",
      "variant": "modified",
      "relationship": "equivalent",
@@ -17346,6 +17661,19 @@
       }
      ],
      "qualification": "The reading displayed here asserts ordinary endpoint integrability for predictable V with finite conditional expected energy given the initial σ-field and ∫₀¹ V dt known at time zero. Even deterministic square-integrable functions can fail absolute integrability against the bridge drift."
+    },
+    {
+     "part": "(i), any starting point",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isConditionalBrownianBridge_isSemimartingaleIntegral_not_ae_eq",
+       "module": "Kallenberg.Counterexamples.PathFunctionals"
+      }
+     ],
+     "qualification": "The reading displayed here allows the bridge to start at a ≠ 0. Let Xₜ = a(1 − t)⁺ + βₜ for a bridge β from 0, and let V = 1. Both integrals exist, but the integral against X is −a and the other one is 0."
     },
     {
      "part": "(i)",
@@ -19907,9 +20235,13 @@
       {
        "name": "Kallenberg.exists_hasDivergence_not_memMalliavinSobolevProcess_of_disjoint",
        "module": "Kallenberg.MalliavinCalculus.DivergenceDomain"
+      },
+      {
+       "name": "Kallenberg.exists_memMalliavinSobolevProcess_of_hasDivergence_of_forall_disjoint",
+       "module": "Kallenberg.MalliavinCalculus.DivergenceDomainEquality"
       }
      ],
-     "qualification": "There are two disjoint sets of positive finite measure. Nothing is asserted when L²(μ) has dimension one. The space L²(μ) need not be separable."
+     "qualification": "The inclusion is strict if there are two disjoint sets of positive finite measure. If no two disjoint measurable sets have positive measure, that is, if L²(μ) has dimension at most one, the two domains are equal. The space L²(μ) need not be separable."
     }
    ]
   },
@@ -20366,9 +20698,13 @@
       {
        "name": "Kallenberg.exists_hasDivergence_gradient_not_exists_bounded_continuous_density",
        "module": "Kallenberg.MalliavinCalculus.MalliavinOperators"
+      },
+      {
+       "name": "Kallenberg.exists_hasDivergence_gradient_not_exists_density_bounded_near_zero",
+       "module": "Kallenberg.Counterexamples.PathFunctionals"
       }
      ],
-     "qualification": "The reading displayed here assumes a divergence for Dξ itself. The density formula uses the divergence of the normalized gradient Dξ/‖Dξ‖². For the cube of a standard normal variable the first divergence exists, the second does not, and the law has no bounded continuous density."
+     "qualification": "The reading displayed here assumes a divergence for Dξ itself. The density formula uses the divergence of the normalized gradient Dξ/‖Dξ‖². For the cube of a standard normal variable the first divergence exists and the second does not. No density of its law is bounded near 0, and no finite density is continuous at 0."
     },
     {
      "part": "",
@@ -20757,7 +21093,7 @@
        "module": "Kallenberg.FunctionalConvergence.PathFunctionals"
       }
      ],
-     "qualification": "Continuity follows if neither the path nor its left-limit function has a local maximum or minimum of value zero at any time in (0, 1]. The measurability of L₀, which uses the path alone, is not covered."
+     "qualification": "Continuity follows if neither the path nor its left-limit function has a local maximum or minimum of value zero at any time in (0, 1]. If only the strict local extremes are excluded, L₀ need not be continuous, see `Kallenberg.exists_forall_strict_localExtr_ne_zero_not_continuousAt_sSup`. The measurability of L₀, which uses the path alone, is not covered."
     },
     {
      "part": "f₃",
@@ -21491,7 +21827,7 @@
        "module": "Kallenberg.FunctionalConvergence.MeasurableDistanceCriteria"
       }
      ],
-     "qualification": "Joint measurability of the distance suffices, as for separable S with its Borel σ-field. More generally, for each n and s ≤ t the distance between Xⁿₛ and Xⁿₜ need only be measurable for the filtration generated by Xⁿ at t. Finite-valued stopping times with a common bound suffice."
+     "qualification": "Joint measurability of the distance suffices, as for separable S with its Borel σ-field. More generally, for each n and s ≤ t the distance between Xⁿₛ and Xⁿₜ need only be measurable for the filtration generated by Xⁿ at t. It suffices to test sequences of finite-valued stopping times, each sequence with a common bound."
     }
    ]
   },
@@ -22522,9 +22858,13 @@
       {
        "name": "Kallenberg.not_hasLargeDeviationPrinciple_with_deriv_mem_l2",
        "module": "Kallenberg.LargeDeviations.PerturbedSystems"
+      },
+      {
+       "name": "Kallenberg.exists_lipschitzWith_not_isGoodRateFunction_with_deriv_mem_l2",
+       "module": "Kallenberg.Counterexamples.PathFunctionals"
       }
      ],
-     "qualification": "The reading displayed here assigns +∞ to paths without a square-integrable Cameron–Martin density on the half-line. For constant drift c ≠ 0, the density f and f − c cannot both be square integrable. The rate is therefore infinite everywhere, and the upper bound for the whole path space would give 0 ≤ −∞."
+     "qualification": "The reading displayed here assigns +∞ to paths without a square-integrable Cameron–Martin density on the half-line. For constant drift c ≠ 0 the rate is then infinite everywhere, and the upper bound for the whole path space would give 0 ≤ −∞. For another drift, bounded and Lipschitz in the plane, the rate is not lower semicontinuous."
     },
     {
      "part": "",
@@ -22537,7 +22877,7 @@
        "module": "Kallenberg.LargeDeviations.PerturbedSystems"
       }
      ],
-     "qualification": "The drift may be globally Lipschitz and unbounded. For each ε > 0 the integral equation holds almost surely at all times. Action is finite exactly for locally absolutely continuous paths starting at zero with ẋ − b(x) in L²(ℝ₊)."
+     "qualification": "The drift may be globally Lipschitz and unbounded. For each ε > 0 the integral equation holds almost surely at all times. The action is finite exactly for the paths with a Cameron–Martin density f such that f − b(x) is in L²(ℝ₊)."
     }
    ]
   },
@@ -22884,7 +23224,7 @@
     {
      "part": "(i)",
      "variant": "literal",
-     "relationship": "equivalent",
+     "relationship": "generalization",
      "result": "theorem",
      "declarations": [
       {
@@ -22903,9 +23243,17 @@
       {
        "name": "Kallenberg.exists_tendsto_eLpNorm_not_tendsto_eLpNorm_average",
        "module": "Kallenberg.ErgodicTheory.DominatedErgodicCounterexample"
+      },
+      {
+       "name": "Kallenberg.exists_tendsto_eLpNorm_dirac_forall_not_tendsto_eLpNorm_average_sub",
+       "module": "Kallenberg.Counterexamples.AveragesAndRotations"
+      },
+      {
+       "name": "Kallenberg.exists_lintegral_iSup_lt_top_forall_not_tendsto_eLpNorm_average_sub",
+       "module": "Kallenberg.Counterexamples.AveragesAndRotations"
       }
      ],
-     "qualification": "The reading displayed here infers joint Lᵖ convergence of averages from joint Lᵖ convergence of the array. With the identity map, spikes in column zero give L² norm one along m=n² despite (i) and joint L² convergence to zero."
+     "qualification": "The reading displayed here infers joint Lᵖ convergence of the averages from that of the array. For every p > 1 it fails even under the integrable envelope of (i), by spikes in column zero. For p = 1 it fails without this envelope, by the constants m in column zero and 0 in the other columns."
     },
     {
      "part": "(ii)",
@@ -23451,18 +23799,28 @@
     {
      "part": "coupling at a common time",
      "variant": "literal",
-     "relationship": "none",
-     "result": "missing",
-     "declarations": [],
-     "qualification": "The standard Borel case with a common time is only proved with jointly measurable shifts."
+     "relationship": "partial",
+     "result": "theorem",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_extension_shift_eq_of_identDistrib_prodMk",
+       "module": "Kallenberg.ErgodicTheory.PathwiseShiftCoupling"
+      }
+     ],
+     "qualification": "Standard Borel space. Each θₜ is measurable, and θₜX(ω) and θₜY(ω) are measurable in (ω, t). If (σ, θ_σX) and (τ, θ_τY) have the same law, then X and a copy of Y on an extension agree almost surely after the shift by σ + δ. No claim is made for δ = 0."
     },
     {
      "part": "coupling at two times",
      "variant": "literal",
-     "relationship": "none",
-     "result": "missing",
-     "declarations": [],
-     "qualification": "The standard Borel case with two times is only proved with jointly measurable shifts."
+     "relationship": "partial",
+     "result": "theorem",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_extension_shift_eq_of_identDistrib_shift",
+       "module": "Kallenberg.ErgodicTheory.PathwiseShiftCoupling"
+      }
+     ],
+     "qualification": "Standard Borel space. Each θₜ is measurable, and θₜX(ω) and θₜY(ω) are measurable in (ω, t). If θ_σX and θ_τY have the same law, then on an extension, for a copy (τ′, Y′) of (τ, Y), θ_{σ+δ}X = θ_{τ′+δ}Y′ almost surely, for some random delay δ ≥ 0. No claim is made for δ = 0."
     },
     {
      "part": "(i)",
@@ -23578,7 +23936,7 @@
    "item": "25.26",
    "kind": "theorem",
    "topic": "Invariant laws and coupling by a random group element",
-   "status": "counterexample",
+   "status": "full",
    "rows": [
     {
      "part": "",
@@ -23591,20 +23949,7 @@
        "module": "Kallenberg.ErgodicTheory.ShiftCoupling"
       }
      ],
-     "qualification": "Equality on the invariant σ-field is equivalent to matching laws after a random group action. The two variables may live on different spaces, with the group element chosen on an extension of the first."
-    },
-    {
-     "part": "",
-     "variant": "alternative",
-     "relationship": "counterexample",
-     "result": "counterexample",
-     "declarations": [
-      {
-       "name": "Kallenberg.exists_eq_on_invariantsSMul_forall_not_identDistrib_smul",
-       "module": "Kallenberg.ErgodicTheory.ShiftCoupling"
-      }
-     ],
-     "qualification": "The reading displayed here requires the group element on the original space of ξ, allowing η on another space. For the two-element group acting on itself, the laws agree on invariant sets, but a singleton space cannot produce the uniform law."
+     "qualification": "Equality on the invariant σ-field is equivalent to matching laws after a random group action. The two variables may live on different spaces, with the group element chosen on an extension of the first. Without extra randomness on the original space of ξ there may be no such group element on it, see `Kallenberg.exists_eq_on_invariantsSMul_forall_not_identDistrib_smul`."
     }
    ]
   },
@@ -24776,7 +25121,7 @@
    "item": "27.3",
    "kind": "corollary",
    "topic": "Uniform coding of exchangeable sequences",
-   "status": "counterexample",
+   "status": "full",
    "rows": [
     {
      "part": "coding",
@@ -24789,20 +25134,7 @@
        "module": "Kallenberg.Exchangeability.CodingFunctions"
       }
      ],
-     "qualification": "The independent uniforms may live on a probability-space extension. The identities hold almost surely simultaneously for all indices."
-    },
-    {
-     "part": "coding",
-     "variant": "alternative",
-     "relationship": "counterexample",
-     "result": "counterexample",
-     "declarations": [
-      {
-       "name": "Kallenberg.exists_isExchangeable_not_exists_measurable_isUniformFamily_ae_eq",
-       "module": "Kallenberg.Exchangeability.CodingFunctions"
-      }
-     ],
-     "qualification": "The reading displayed here requires the uniforms on the original space. A constant sequence on a one-point space is exchangeable, but that space supports no uniform variable."
+     "qualification": "The independent uniforms may live on a probability-space extension. The identities hold almost surely simultaneously for all indices. Without extra randomness on the given probability space there may be no such uniforms on it, see `Kallenberg.exists_isExchangeable_not_exists_measurable_isUniformFamily_ae_eq`."
     },
     {
      "part": "directing measure",
@@ -25418,6 +25750,23 @@
      "qualification": "The reading displayed here permits dependence on Brownian motion. On both time domains for d ≥ 1, set σ to the identity if the first coordinate at time 1 is positive and zero otherwise. The increment over (0,1] loses sign symmetry."
     },
     {
+     "part": "(ii), all times at once",
+     "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isRotatableProcess_forall_not_ae_forall_eq_toEuclideanLin_isBrownianVec",
+       "module": "Kallenberg.Counterexamples.AveragesAndRotations"
+      },
+      {
+       "name": "Kallenberg.exists_isRotatableProcess_forall_not_ae_forall_eq_toEuclideanLin_isBrownianVecOnUnitInterval",
+       "module": "Kallenberg.Counterexamples.AveragesAndRotations"
+      }
+     ],
+     "qualification": "The reading displayed here asks that almost surely the identity hold at all times at once. On both time domains, take a process that is zero except for a spike at one uniform random time. It is rotatable, since each fixed value is almost surely zero. But almost none of its paths are continuous, on any extension."
+    },
+    {
      "part": "(ii)",
      "variant": "modified",
      "relationship": "equivalent",
@@ -25466,10 +25815,23 @@
     {
      "part": "determination of the law",
      "variant": "literal",
-     "relationship": "none",
-     "result": "missing",
-     "declarations": [],
-     "qualification": "No determination of the law of X by that of σσᵀ is proved without independence."
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_mul_transpose_eq_not_identDistrib_toEuclideanLin_isStandardGaussianSequence",
+       "module": "Kallenberg.Counterexamples.AveragesAndRotations"
+      },
+      {
+       "name": "Kallenberg.exists_mul_transpose_eq_not_identDistrib_toEuclideanLin_isBrownianVec",
+       "module": "Kallenberg.Counterexamples.AveragesAndRotations"
+      },
+      {
+       "name": "Kallenberg.exists_mul_transpose_eq_not_identDistrib_toEuclideanLin_isBrownianVecOnUnitInterval",
+       "module": "Kallenberg.Counterexamples.AveragesAndRotations"
+      }
+     ],
+     "qualification": "The reading displayed here permits dependence between the matrix and the Gaussian or Brownian family, and does not assume that X is rotatable. Let σ be 1 or −1 according to the sign of one coordinate of the family, and compare with the constant matrix 1. In both cases σσᵀ = 1, but the laws of X differ."
     },
     {
      "part": "determination of the law",
@@ -25651,7 +26013,7 @@
    "item": "28.3",
    "kind": "theorem",
    "topic": "Equivalence of codings for jointly exchangeable off-diagonal arrays",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
     {
      "part": "(i)",
@@ -25664,7 +26026,7 @@
        "module": "Kallenberg.Exchangeability.ContractableArrays"
       }
      ],
-     "qualification": "For countably separated targets the coupling in (i) is equivalent to (ii). The equivalence with (iii) and (iv) uses almost sure equality. The pointwise reading is not covered."
+     "qualification": "For countably separated targets the coupling in (i) is equivalent to (ii). The equivalence with (iii) and (iv) uses almost sure equality. For equality at every sample point see the counterexamples to (iii) and (iv)."
     },
     {
      "part": "(i)",
@@ -25708,10 +26070,15 @@
     {
      "part": "(iii)",
      "variant": "literal",
-     "relationship": "none",
-     "result": "missing",
-     "declarations": [],
-     "qualification": "For this comparison we read (iii) as requiring pointwise equality after transforming the inputs to both codings. The equivalence is proved for almost sure equality."
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_identDistrib_offDiag_not_exists_forall_eq",
+       "module": "Kallenberg.Counterexamples.DegenerateCases"
+      }
+     ],
+     "qualification": "The reading displayed here asks for equality at every sample point. Let g = 0, and let f(a, x, y, z) be 1 if x = y and 0 otherwise. On the product space (i) and (ii) hold. Where two vertex variables coincide, the two sides of (iii) are 1 and 0, whatever the transformations."
     },
     {
      "part": "(iii)",
@@ -25729,10 +26096,15 @@
     {
      "part": "(iv)",
      "variant": "literal",
-     "relationship": "none",
-     "result": "missing",
-     "declarations": [],
-     "qualification": "For this comparison we read (iv) as requiring pointwise equality after randomizing the inputs to one coding. The equivalence is proved for almost sure equality."
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_identDistrib_offDiag_not_exists_forall_eq",
+       "module": "Kallenberg.Counterexamples.DegenerateCases"
+      }
+     ],
+     "qualification": "The reading displayed here asks for equality at every sample point. The example is that of (iii): conditions (i) and (ii) hold, but where two vertex variables coincide, the two sides of (iv) are 1 and 0, whatever the transformations."
     },
     {
      "part": "(iv)",
@@ -27496,21 +27868,8 @@
    "item": "30.1",
    "kind": "theorem",
    "topic": "Weak Poisson limits for null arrays of point processes",
-   "status": "counterexample",
+   "status": "part",
    "rows": [
-    {
-     "part": "(i) and (ii)",
-     "variant": "literal",
-     "relationship": "counterexample",
-     "result": "counterexample",
-     "declarations": [
-      {
-       "name": "Kallenberg.exists_isNullRandomMeasureArray_ae_not_isBoundedlyFinite_sum",
-       "module": "Kallenberg.ParticleSystems.PoissonSuperpositions"
-      }
-     ],
-     "qualification": "On the reading displayed here, the two count conditions suffice for the row sums to be random measures. Take ξₙⱼ = δₙ on ℝ for every j. Each bounded set is eventually missed, so both conditions hold with λ = 0. Every row sum has infinite mass at n."
-    },
     {
      "part": "(i) and (ii)",
      "variant": "modified",
@@ -27522,7 +27881,7 @@
        "module": "Kallenberg.ParticleSystems.PoissonSuperpositions"
       }
      ],
-     "qualification": "S has a complete separable metric, its Borel σ-field and the metric bounded sets. Each row has an arbitrary countable index set and its sum is almost surely finite on bounded sets. The topologically dissecting semiring contains ∅ and consists of bounded λ-continuity sets. Condition (ii) ranges over all bounded Borel sets."
+     "qualification": "S is a complete separable metric space with its metric bounded sets. Each row is countable and its sum is almost surely finite on bounded sets, which does not follow from the other conditions, see `Kallenberg.exists_isNullRandomMeasureArray_ae_not_isBoundedlyFinite_sum`. The topologically dissecting semiring contains ∅ and consists of bounded λ-continuity sets. Condition (ii) ranges over all bounded Borel sets."
     },
     {
      "part": "one-point space",
@@ -27595,7 +27954,7 @@
        "module": "Kallenberg.ParticleSystems.ArrayLaws"
       }
      ],
-     "qualification": "Formula (1) holds on any measurable space for every measurable nonnegative function, including functions taking the value ∞. The characteristic measure is the law of the original random measure. Its mass at the zero measure contributes nothing to the superposition."
+     "qualification": "Formula (1) holds on any measurable space for every measurable nonnegative function, including functions taking the value ∞. The characteristic measure is the law of the measure-valued map ξ, which need not be locally finite. Its mass at the zero measure contributes nothing to the superposition."
     }
    ]
   },
@@ -27759,24 +28118,11 @@
    "item": "30.8",
    "kind": "corollary",
    "topic": "Characterization of Cox processes by thinning",
-   "status": "counterexample",
+   "status": "full",
    "rows": [
     {
-     "part": "(ii) implies (i)",
-     "variant": "literal",
-     "relationship": "counterexample",
-     "result": "counterexample",
-     "declarations": [
-      {
-       "name": "Kallenberg.exists_forall_isThinning_and_not_isCoxProcess",
-       "module": "Kallenberg.ParticleSystems.CoxThinnings"
-      }
-     ],
-     "qualification": "The reading displayed here requires a directing measure on the given probability space. On a one-point state space, a count with an equal mixture of Poisson laws of means one and two, realized on its space of values, has every required thinning representation in law but has no such directing measure."
-    },
-    {
      "part": "(i) and (ii)",
-     "variant": "modified",
+     "variant": "literal",
      "relationship": "generalization",
      "result": "theorem",
      "declarations": [
@@ -27785,11 +28131,11 @@
        "module": "Kallenberg.ParticleSystems.CoxThinnings"
       }
      ],
-     "qualification": "The directing measure may be realized on an extension. Equivalently, ξ has the law of a Cox process. It suffices to have thinning representations in law for some sequence of retention probabilities tending to zero. Only measurability of the measure-valued map ξ is assumed."
+     "qualification": "For measurable ξ, having the law of a Cox process is equivalent to having a directing measure on an extension. Representations in law for some retention probabilities tending to zero suffice. Without extra randomness on the given probability space there may be no directing measure on it, see `Kallenberg.exists_forall_isThinning_and_not_isCoxProcess`."
     },
     {
      "part": "the thinning parent",
-     "variant": "modified",
+     "variant": "literal",
      "relationship": "generalization",
      "result": "theorem",
      "declarations": [
@@ -27798,7 +28144,7 @@
        "module": "Kallenberg.ParticleSystems.CoxThinnings"
       }
      ],
-     "qualification": "For every parent whose p-thinning has the law of a Cox process directed by η, the parent is Cox on an extension of its probability space. Its directing measure has the law of η/p. This includes p = 1."
+     "qualification": "Let 0 < p ≤ 1. Every parent whose p-thinning has the law of a Cox process directed by η is Cox on an extension of its probability space. Its directing measure has the law of η/p."
     }
    ]
   },
@@ -28012,9 +28358,13 @@
       {
        "name": "Kallenberg.exists_addSubgroup_ne_top_and_isWeaklyAsymptoticallyInvariant_convPower",
        "module": "Kallenberg.ParticleSystems.InvariantScattering"
+      },
+      {
+       "name": "Kallenberg.exists_support_subset_addSubgroup_and_isWeaklyAsymptoticallyInvariant_convPower",
+       "module": "Kallenberg.Counterexamples.IncrementArrays"
       }
      ],
-     "qualification": "The reading displayed here allows arbitrary proper subgroups in the lattice condition. A probability measure on ℝ giving positive mass to every rational number and full mass to ℚ has weakly asymptotically invariant convolution powers."
+     "qualification": "The reading displayed here allows proper Borel subgroups that are not closed in the lattice condition. A probability measure on ℝ giving positive mass to every rational number and full mass to ℚ has weakly asymptotically invariant convolution powers. So has the uniform law on {0, 1, √2}, whose support is contained in the subgroup generated by 1 and √2."
     },
     {
      "part": "(i)",
@@ -28040,7 +28390,7 @@
        "module": "Kallenberg.ParticleSystems.InvariantScattering"
       }
      ],
-     "qualification": "The convolution power with a nonzero absolutely continuous component has positive integer order. Both implications hold, with asymptotic invariance tested in total variation under every fixed translation."
+     "qualification": "The condition is that some convolution power of positive integer order has a nonzero absolutely continuous component. Both implications hold, with asymptotic invariance tested in total variation under every fixed translation."
     }
    ]
   },
@@ -28450,7 +28800,7 @@
    "item": "31.2",
    "kind": "theorem",
    "topic": "Equivariant Palm disintegration and the Haar formula",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
     {
      "part": "(i)",
@@ -28468,10 +28818,15 @@
     {
      "part": "(ii)",
      "variant": "literal",
-     "relationship": "none",
-     "result": "missing",
-     "declarations": [],
-     "qualification": "The unconditional supporting-measure claim for Haar measure is uncovered."
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isSMulStationaryPair_not_isSupportingMeasure",
+       "module": "Kallenberg.Counterexamples.DegenerateCases"
+      }
+     ],
+     "qualification": "The reading displayed here allows the zero random measure. Its intensity is zero, so the Haar measure λ ≠ 0 is not a supporting measure. Nor need there be a set B with λ(B) = 1: on ℤ take twice the counting measure, see `Kallenberg.exists_isVAddStationaryPair_not_exists_measure_eq_one`."
     },
     {
      "part": "(ii)",
@@ -28590,15 +28945,20 @@
    "item": "31.5",
    "kind": "theorem",
    "topic": "Small-set Palm approximations at the origin",
-   "status": "part",
+   "status": "counterexample",
    "rows": [
     {
      "part": "(i)",
      "variant": "literal",
-     "relationship": "none",
-     "result": "missing",
-     "declarations": [],
-     "qualification": "Asymptotic probability ratios allowing an identically zero process are uncovered."
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isVAddStationaryPair_not_tendsto_measure_apply_div",
+       "module": "Kallenberg.Counterexamples.DegenerateCases"
+      }
+     ],
+     "qualification": "The reading displayed here allows the zero process, and 0/0 = 0. The two probabilities and the expected number of points are then zero for all sets of the sequence, balls that shrink to the origin. So their ratios are zero and do not tend to one."
     },
     {
      "part": "(i)",
@@ -28611,7 +28971,7 @@
        "module": "Kallenberg.PalmMeasures.PalmInversion"
       }
      ],
-     "qualification": "Requires positive probability of a nonzero process. Only stationarity of the point process is needed."
+     "qualification": "The theorem assumes positive probability of a nonzero process. Only the point process is assumed stationary, without a mark."
     },
     {
      "part": "(ii)",
@@ -28632,7 +28992,7 @@
        "module": "Kallenberg.PalmMeasures.PalmInversion"
       }
      ],
-     "qualification": "Requires positive probability of a nonzero process and a measurable choice of the sole point on each one-point event. Total variation convergence is for the shifted joint pair, whose projection gives the mark limit."
+     "qualification": "The theorem assumes positive probability of a nonzero process and a measurable choice of the sole point on each one-point event. Total variation convergence is for the shifted joint pair, whose projection gives the mark limit."
     },
     {
      "part": "(iii)",
@@ -28653,7 +29013,7 @@
        "module": "Kallenberg.PalmMeasures.PalmInversion"
       }
      ],
-     "qualification": "The process must be nonzero with positive probability. The test may depend on both the measure and the mark, or on the mark alone. Continuity under shifts at zero is required at every pair with a locally finite measure, including measures that are not point measures."
+     "qualification": "The theorem assumes that the process is nonzero with positive probability. The test may depend on both the measure and the mark, or on the mark alone. Continuity under shifts at zero is required at every pair with a locally finite measure, including measures that are not point measures."
     }
    ]
   },
@@ -29842,7 +30202,7 @@
    "item": "32.16",
    "kind": "lemma",
    "topic": "Transfer of weak solutions to a prescribed Brownian driver",
-   "status": "counterexample",
+   "status": "part",
    "rows": [
     {
      "part": "(i)",
@@ -29855,20 +30215,7 @@
        "module": "Kallenberg.StochasticEquations.FunctionalSolutions"
       }
      ],
-     "qualification": "For a complete right-continuous receiving filtration, one process on a surjective measure-preserving extension serves all three parts. Given the initial value and full Brownian path, it is independent of the pulled-back σ-field generated by the receiving filtration."
-    },
-    {
-     "part": "(i)",
-     "variant": "alternative",
-     "relationship": "counterexample",
-     "result": "counterexample",
-     "declarations": [
-      {
-       "name": "Kallenberg.exists_solution_not_transferable_without_extension",
-       "module": "Kallenberg.StochasticEquations.FunctionalSolutions"
-      }
-     ],
-     "qualification": "The reading displayed here asks only to match the joint law of solution and driver without extending the receiving space. For dX = 𝟙{X ≠ 0} dt starting at zero, a fair coin independent of the driver chooses between the paths 0 and t. Completed Wiener space has no such coin independent of its coordinate process."
+     "qualification": "For a complete right-continuous receiving filtration, one process on a surjective measure-preserving extension serves all three parts. Given the initial value and full Brownian path, it is independent of the pulled-back σ-field generated by the receiving filtration. Without extra randomness on the receiving space there may be no transferred solution on it, see `Kallenberg.exists_solution_not_transferable_without_extension`."
     },
     {
      "part": "(ii)",
@@ -30187,10 +30534,15 @@
     {
      "part": "(ii)",
      "variant": "literal",
-     "relationship": "none",
-     "result": "missing",
-     "declarations": [],
-     "qualification": "Not covered with the conditions on the support and on the interior masses alone: the theorem below also asks that the interval fit the measure at its endpoints."
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isDiffusion_isSpeedMeasure_not_isRegularDiffusion",
+       "module": "Kallenberg.Counterexamples.PathFunctionals"
+      }
+     ],
+     "qualification": "The reading displayed here asks nothing at the endpoints. On I = [0, ∞), add to Lebesgue measure masses 2ᵏ at 2⁻ᵏ for k ≥ 0 and infinite mass at 0. Time-changed Brownian motions form a diffusion with this speed measure. From x > 0 it almost surely never reaches 0, and no regular diffusion in I has measure ν."
     },
     {
      "part": "(ii)",
@@ -30216,7 +30568,7 @@
        "module": "Kallenberg.OneDimensionalDiffusions.ClockLaws"
       }
      ],
-     "qualification": "Brownian motion on ℝ has Lebesgue speed measure. The theorem also gives regularity, natural scale and recurrence. `Kallenberg.levelClock_volume` shows that the clock equals elapsed time and the time-changed process equals the original process."
+     "qualification": "Brownian motion on ℝ has Lebesgue speed measure. The theorem also gives regularity, natural scale and recurrence. `Kallenberg.levelClock_volume` shows that almost surely, at all times, the clock equals elapsed time and the time-changed process equals the original process."
     },
     {
      "part": "Driftless equation density",
@@ -30671,7 +31023,7 @@
        "module": "Kallenberg.PotentialTheory.FeynmanKac"
       }
      ],
-     "qualification": "Any locally compact second-countable Hausdorff Feller state space, with killing allowed. Each section lies in the generator domain. Time differentiation is in the supremum norm, from the right at zero. Spatial smoothness is uncovered."
+     "qualification": "Any locally compact second-countable Hausdorff Feller state space, with killing allowed. Each section lies in the generator domain. Time differentiation is in the supremum norm, from the right at zero. The function need not be differentiable in space, even if A is a differential operator on smooth functions with compact support, see `Kallenberg.exists_feynmanKacTransition_not_differentiableAt_not_isCauchySolutionOn`."
     }
    ]
   },
@@ -30705,7 +31057,7 @@
        "module": "Kallenberg.PotentialTheory.CauchyUniqueness"
       }
      ],
-     "qualification": "For one common ε > 0, each smooth compactly supported datum must admit a bounded classical solution on [0, ε]. This tests fewer functions than C₀^∞ with all derivatives vanishing at infinity. The time and first two spatial derivatives are jointly continuous, with one-sided time derivatives at the endpoints. Uniqueness holds for every initial law."
+     "qualification": "The theorem assumes that, for one common ε > 0, each smooth compactly supported datum admits a bounded classical solution on [0, ε]. The time and first two spatial derivatives are jointly continuous, with one-sided time derivatives at the endpoints. Uniqueness holds for every initial law."
     }
    ]
   },
@@ -31989,7 +32341,7 @@
        "module": "Kallenberg.StochasticGeometry.ProjectedCharacteristics"
       }
      ],
-     "qualification": "For any given solution before its lifetime, with the induced metric and its Riemannian connection. Isotropy is expressed intrinsically through quadratic variations of functions with equal gradient norms. At times announcing the lifetime, the stopped Riemannian quadratic variation equals dim(S) times the stopped original rate C. The ambient covariance formula is proved separately."
+     "qualification": "For any given solution before its lifetime, with the induced metric and its Riemannian connection. Isotropy is expressed intrinsically through quadratic variations of functions with equal gradient norms. At times announcing the lifetime, the stopped Riemannian quadratic variation equals dim(S) times the stopped original rate C. For the ambient covariance formula see `Kallenberg.IsStratonovichProjectionBefore.isSemimartingaleCovariation`."
     },
     {
      "part": "(iv)",
@@ -32834,11 +33186,24 @@
    "item": "35.25",
    "kind": "theorem",
    "topic": "Lévy processes and left-invariant local characteristics",
-   "status": "full",
+   "status": "counterexample",
    "rows": [
     {
      "part": "",
      "variant": "literal",
+     "relationship": "counterexample",
+     "result": "counterexample",
+     "declarations": [
+      {
+       "name": "Kallenberg.exists_isContinuousLeftLevyProcess_induced_and_not_isLeftInvariantVectorField",
+       "module": "Kallenberg.StochasticGeometry.InvariantDiffusions"
+      }
+     ],
+     "qualification": "In the reading displayed here, the increments are independent of the past of X itself, and the local rates are taken in a larger filtration. The local drift of a Lévy process then need not come from a left-invariant field. Conversely, if both rates come from left-invariant fields, then X is a Lévy process."
+    },
+    {
+     "part": "",
+     "variant": "modified",
      "relationship": "equivalent",
      "result": "theorem",
      "declarations": [
@@ -32847,7 +33212,7 @@
        "module": "Kallenberg.StochasticGeometry.InvariantDiffusions"
       }
      ],
-     "qualification": "The given right-continuous complete filtration serves both for the rates and for independence of Xₛ⁻¹Xₜ from the past at s. The drift uses the Riemannian connection of the left-invariant metric. Both identities hold almost surely for almost every time. For independence only in the induced filtration see `Kallenberg.exists_isContinuousLeftLevyProcess_induced_and_not_isLeftInvariantVectorField`."
+     "qualification": "One right-continuous complete filtration serves both for the rates and for independence of Xₛ⁻¹Xₜ from the past at s. The drift uses the Riemannian connection of the left-invariant metric. Almost surely, the rates agree with the values of the fields at Xₜ for almost every t."
     }
    ]
   },
@@ -33650,11 +34015,11 @@
    "item": "A4.5",
    "kind": "lemma",
    "topic": "Orthogonal decomposition and projection onto a closed subspace",
-   "status": "full",
+   "status": "part",
    "rows": [
     {
      "part": "(i)",
-     "variant": "literal",
+     "variant": "modified",
      "relationship": "generalization",
      "result": "theorem",
      "declarations": [

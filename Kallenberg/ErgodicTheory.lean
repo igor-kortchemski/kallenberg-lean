@@ -33,6 +33,7 @@ public import Kallenberg.ErgodicTheory.L1LinftyContractions
 public import Kallenberg.ErgodicTheory.OperatorErgodic
 public import Kallenberg.ErgodicTheory.OperatorErgodicTheorem
 public import Kallenberg.ErgodicTheory.PartialTransfers
+public import Kallenberg.ErgodicTheory.PathwiseShiftCoupling
 public import Kallenberg.ErgodicTheory.PointwiseErgodicTheorem
 public import Kallenberg.ErgodicTheory.RatioErgodic
 public import Kallenberg.ErgodicTheory.RatioLimit

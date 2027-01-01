@@ -6,6 +6,7 @@ Authors: Igor Kortchemski
 module
 
 public import Kallenberg.Measure.Basic
+public import Kallenberg.Measure.ConvolutionSymmetry
 public import Kallenberg.Measure.Definitions
 public import Kallenberg.Measure.DefinitionsFactorialMeasure
 public import Kallenberg.Measure.DefinitionsRegularOuterMeasure

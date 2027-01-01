@@ -18,8 +18,8 @@ public import Kallenberg.Internal.LimitTheorems.ImportsStrongLaws
 
 Sequences are indexed from 0: `range n` contains the first `n` observations. For 5.32 and 5.33 the
 literal reading, for a complete target that need not be separable, is also written as a proposition;
-it is neither proved nor disproved here. The theorems assume a nonempty separable complete target.
--/
+`Kallenberg.Counterexamples.ReferenceMeasures` shows that it fails for some targets that are not
+separable. The theorems assume a nonempty separable complete target. -/
 
 @[expose] public section
 
@@ -546,10 +546,12 @@ theorem Kallenberg.skorohodDudley
 
 end Coupling
 
-/-- [kallenberg2021], Proposition 5.32, literal reading, as a proposition, neither proved nor
-disproved here: a measurable set of laws detects convergence in probability and supports a universal
-selector. The target is a complete metric space with its Borel σ-field; it need not be separable,
-and the selector need not be jointly measurable. -/
+/-- [kallenberg2021], Proposition 5.32, literal reading, as a proposition; it fails for some
+complete metric spaces, see `Kallenberg.exists_completeSpace_not_representationOfLimits`, and holds
+for nonempty separable ones, see `Kallenberg.representationOfLimits`: a measurable set of laws
+detects convergence in probability and supports a universal selector. The target is a complete
+metric space with its Borel σ-field; it need not be separable, and the selector need not be jointly
+measurable. -/
 def Kallenberg.RepresentationOfLimitsForArbitraryTarget {S : Type u} [MetricSpace S]
     [MeasurableSpace S] [BorelSpace S] [CompleteSpace S] {U : Type v} [MeasurableSpace U]
     (f : ℕ → U × ProbabilityMeasure U → S) (_hf : ∀ n, Measurable (f n)) : Prop :=
@@ -674,10 +676,11 @@ theorem Kallenberg.representationOfLimits [SeparableSpace S] [Nonempty S] :
     exact (Measure.map_apply hξ (hsets n)).symm
 end RepresentationOfLimits
 
-/-- [kallenberg2021], Corollary 5.33, literal reading, as a proposition, neither proved nor
-disproved here: the parameters admitting a probability limit form a measurable set and have a
-jointly measurable limit process. The target is a complete metric space with its Borel σ-field; it
-need not be separable. -/
+/-- [kallenberg2021], Corollary 5.33, literal reading, as a proposition; it fails for some complete
+metric spaces, see `Kallenberg.exists_completeSpace_not_strickerYor`, and holds for nonempty
+separable ones, see `Kallenberg.strickerYor`: the parameters admitting a probability limit form a
+measurable set and have a jointly measurable limit process. The target is a complete metric space
+with its Borel σ-field; it need not be separable. -/
 def Kallenberg.StrickerYorForArbitraryTarget {S : Type*} [MetricSpace S] [MeasurableSpace S]
     [BorelSpace S] [CompleteSpace S] {T Ω : Type*} [MeasurableSpace T] [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] (X : ℕ → T × Ω → S)

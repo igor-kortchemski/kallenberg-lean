@@ -14,6 +14,7 @@ public import Kallenberg.MalliavinCalculus.ChaosKernels
 public import Kallenberg.MalliavinCalculus.CommutationAtTimes
 public import Kallenberg.MalliavinCalculus.CylinderCalculus
 public import Kallenberg.MalliavinCalculus.DivergenceDomain
+public import Kallenberg.MalliavinCalculus.DivergenceDomainEquality
 public import Kallenberg.MalliavinCalculus.GaussianConditioning
 public import Kallenberg.MalliavinCalculus.GaussianDynamics
 public import Kallenberg.MalliavinCalculus.GaussianEvolution

@@ -95,13 +95,13 @@ section Harmonic
 manifold `(S, ρ)` with Hessian connection `D` to the manifold `S'` with Hessian connection `D'`. The
 following are equivalent. (i) `φ` is harmonic for `ρ`, `D` and `D'`. (ii) `φ(B)` is a martingale for
 `D'` before `ζ` for every Brownian motion `B` for `ρ` and `D` with a lifetime `ζ` that is almost
-surely positive. (iii) `φ(M)` is a martingale for `D'` for every isotropic martingale `M` for `ρ`
-and `D` defined for all times. Both process tests range over filtered probability spaces satisfying
-the usual conditions. In (ii) the initial value is arbitrary and the lifetime need not be maximal. A
-test using only Brownian motions defined for all times can be vacuous, see
-`Kallenberg.not_isHarmonicMap_and_forall_isManifoldBrownianMotion`. The Brownian motions stopped at
-times announcing their lifetime give isotropic martingales defined for all times for use in (iii).
--/
+surely positive and announced by optional times. (iii) `φ(M)` is a martingale for `D'` for every
+isotropic martingale `M` for `ρ` and `D` defined for all times. Both process tests range over
+filtered probability spaces satisfying the usual conditions. In (ii) the initial value is arbitrary
+and the lifetime need not be maximal. A test using only Brownian motions defined for all times can
+be vacuous, see `Kallenberg.not_isHarmonicMap_and_forall_isManifoldBrownianMotion`. The Brownian
+motions stopped at times announcing their lifetime give isotropic martingales defined for all times
+for use in (iii). -/
 theorem isHarmonicMap_tfae {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {S : Type*} [TopologicalSpace S] [ChartedSpace H S] [IsManifold I ∞ S] [BoundarylessManifold I S] [T2Space S]
     [SecondCountableTopology S] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {H' : Type*} [TopologicalSpace H']

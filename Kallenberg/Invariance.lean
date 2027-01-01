@@ -7,6 +7,7 @@ module
 
 public import Kallenberg.Invariance.Asymptotic
 public import Kallenberg.Invariance.Disintegration
+public import Kallenberg.Invariance.EquivariantKernels
 public import Kallenberg.Invariance.ErgodicMixtures
 public import Kallenberg.Invariance.Groups
 public import Kallenberg.Invariance.InvariantKernelProducts

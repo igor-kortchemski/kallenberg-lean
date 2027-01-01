@@ -159,9 +159,8 @@ structure IsExtendedPoissonProcess [Bornology S] [Bornology T] (ξ : Ω → Meas
 
 /-- [kallenberg2021], before Theorem 15.10: a weaker notion of extended Poisson process. Only the
 contributions of the fixed sites are independent; there is no condition on their dependence on the
-rest of the process. Used only in
-`exists_isExtendedPoissonProcessWithoutIndepOfComplement_not_identDistrib`, which shows that this
-notion does not determine the law. -/
+rest of the process. See `exists_isExtendedPoissonProcessWithoutIndepOfComplement_not_identDistrib`,
+which shows that this notion does not determine the law. -/
 structure IsExtendedPoissonProcessWithoutIndepOfComplement [Bornology S] [Bornology T] (ξ : Ω → Measure (S × T)) (P : Measure Ω) : Prop where
   isMarkedPointProcess : IsMarkedPointProcess ξ P
   isPoissonProcess_compl : IsPoissonProcess (fun ω ↦ (ξ ω).restrict ((P.bind ξ).fixedSitesᶜ ×ˢ Set.univ))

@@ -90,9 +90,10 @@ theorem isStronglyErgodic_tfae {κ : ℝ≥0 → Kernel S S}
   exact Kallenberg.Internal.ErgodicTheory.isStronglyErgodic_tfae hmeas hP
 
 /-- [kallenberg2021], Theorem 26.10 (Orey), in continuous time, on other path spaces: the same
-equivalence for any Markov family whose shifts are surjective and whose filtration generates the
-σ-field, for example on the space of right-continuous paths with left limits. The transition kernels
-are `P_x(X_t ∈ ·)`. -/
+equivalence for any Markov family whose shifts are surjective, whose filtration generates the
+σ-field, and whose transition kernels are measurable in the pair of the time and the state, for
+example on the space of right-continuous paths with left limits. The transition kernels are
+`P_x(X_t ∈ ·)`. -/
 theorem isStronglyErgodic_of_isMarkovFamily_tfae {Ω : Type*} {m : MeasurableSpace Ω} {X : ℝ≥0 → Ω → S} {𝓕 : Filtration ℝ≥0 m}
     {θ : ℝ≥0 → Ω → Ω} {P : Kernel S Ω} (hP : IsMarkovFamily X 𝓕 θ P) (h𝓕 : ⨆ t, 𝓕 t = m) (hθ : ∀ t, Function.Surjective (θ t))
     (hmeas : ∀ B, MeasurableSet B → Measurable fun p : ℝ≥0 × S ↦ P p.2 {ω | X p.1 ω ∈ B}) :
